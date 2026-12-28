@@ -46,15 +46,24 @@ Not assumed: reflexivity, no time loops, dimension, topology.
 Not assumed: smoothness, linear directions, convex cones, `vel` being the derivative of `pos`.
 Not included: time orientation.
 
-## Level 6: flat slices, unit lapse (not yet compiled)
+## Level 6: flat slices, unit lapse
+
+Compiled, except Theorem 2 itself, which is stated with `sorry`. Results marked (T2) are proved
+as implications from Theorem 2.
 
 | Hypothesis | Evidence |
 |---|---|
-| Falloff of the shift | counterexample `β = x` (drafted in Lean, not yet compiled) |
+| Falloff of the shift | counterexample: `expansion_positive` (`β = x` has `ρ > 0` everywhere) |
 | Unit lapse, for total energy | by hand: a curl-free shift with `N` large where the divergence term is negative |
-| Unit lapse, for the sign at each point | not needed (drafted, not yet compiled) |
+| Unit lapse, for "`ρ ≥ 0` implies `ρ = 0`" | not needed: `density_zero_any_lapse_of_theorem2` (T2), any `N` that is never zero |
 | Flat slices | by hand: positively curved slices with zero shift have `ρ > 0` |
+| One shift direction (Theorem 1) | counterexample: `expansion_positive` |
+| `κ > 0` | used, only for signs |
 | `C²` | used; `C¹` is probably enough |
+
+Theorem 1 needs only that the partial derivatives exist. The hypotheses of Theorems 1 and 2 are
+met by an explicit smooth bubble whose energy density is negative somewhere
+(`bubble_exists_negative`). For "`ρ ≥ 0` implies `ρ = 0`", only flat space is shown to qualify.
 
 ## Generalizations of the handoff's own steps
 

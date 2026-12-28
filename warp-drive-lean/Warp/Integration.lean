@@ -1,6 +1,5 @@
 import Warp.Geometry
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # Layer 4: integration

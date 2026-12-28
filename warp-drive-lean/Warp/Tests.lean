@@ -17,8 +17,9 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ## Flat space -/
 
+omit [Fintype n] in
 theorem flat_hasShiftGradient : HasShiftGradient (fun (_ : Space n) (_ : n) => 0) fun _ => 0 :=
-  fun _ _ _ => hasLineDerivAt_const ..
+  fun _ _ _ => hasLineDerivAt_const' ..
 
 theorem flat_density {κ : ℝ} (hκ : κ ≠ 0) (ρ : Space n → ℝ)
     (hρ : IsEulerianDensity κ (fun _ => 0) (fun _ => 1) (fun _ => 0) ρ) (x : Space n) :
@@ -57,11 +58,11 @@ theorem alcubierre_hasShiftGradient (a : n) (v : ℝ) {f f' : ℝ → ℝ}
     HasShiftGradient (alcubierre a v f) (alcubierreGrad a v f') := by
   intro x i j
   by_cases hj : j = a
-  · simp only [alcubierre, shiftAlong, alcubierreGrad, Matrix.of_apply, if_pos hj]
+  · simp only [alcubierre, shiftAlong, alcubierreGrad, Matrix.of_apply, ite_eq_left hj]
     by_cases hx : x = 0
     · subst hx
       have hc : HasLineDerivAt ℝ (fun _ : Space n => v * f 0) 0 0 (EuclideanSpace.single i 1) :=
-        hasLineDerivAt_const ..
+        hasLineDerivAt_const' ..
       have := hc.congr_of_eventuallyEq (f₁ := fun y : Space n => v * f ‖y‖) (by
         filter_upwards [Metric.ball_mem_nhds (0 : Space n) hε] with y hy
         rw [h0 ‖y‖ (norm_nonneg y) (by simpa using hy)])
@@ -71,8 +72,8 @@ theorem alcubierre_hasShiftGradient (a : n) (v : ℝ) {f f' : ℝ → ℝ}
       have h2 : HasDerivAt f (f' ‖x‖) ‖x + (0 : ℝ) • EuclideanSpace.single i (1 : ℝ)‖ := by
         simpa using hf _ hr
       exact (HasDerivAt.comp (0 : ℝ) h2 h1).const_mul v
-  · simp only [alcubierre, shiftAlong, alcubierreGrad, Matrix.of_apply, if_neg hj]
-    exact hasLineDerivAt_const ..
+  · simp only [alcubierre, shiftAlong, alcubierreGrad, Matrix.of_apply, ite_eq_right hj]
+    exact hasLineDerivAt_const' ..
 
 /-- The Alcubierre energy density in any dimension, with `κ` symbolic. -/
 theorem alcubierre_density (κ : ℝ) (a : n) (v : ℝ) {f f' : ℝ → ℝ}
@@ -83,9 +84,9 @@ theorem alcubierre_density (κ : ℝ) (a : n) (v : ℝ) {f f' : ℝ → ℝ}
     2 * κ * ρ x
       = -(1 / 2) * (v ^ 2 * f' ‖x‖ ^ 2 * (∑ i ∈ Finset.univ.erase a, x i ^ 2) / ‖x‖ ^ 2) := by
   rw [theorem1 κ a _ _ ρ (alcubierre_hasShiftGradient a v hf hε h0) hρ x]
-  simp only [alcubierreGrad, Matrix.of_apply, if_true, mul_pow, div_pow]
-  rw [Finset.mul_sum, Finset.sum_div]
+  simp only [alcubierreGrad, Matrix.of_apply, ite_true, mul_pow, div_pow]
   congr 1
+  rw [Finset.mul_sum, Finset.sum_div]
   exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- The formula in the handoff: three dimensions, `κ = 8π`. -/
@@ -133,7 +134,7 @@ theorem bubble_hasShiftGradient (a : n) (v : ℝ) :
 theorem bubble_contDiff (a : n) (v : ℝ) (j : n) :
     ContDiff ℝ 2 fun x => alcubierre a v profile x j := by
   by_cases hj : j = a
-  · simp only [alcubierre, shiftAlong, if_pos hj]
+  · simp only [alcubierre, shiftAlong, ite_eq_left hj]
     refine contDiff_const.mul (contDiff_iff_contDiffAt.mpr fun x => ?_)
     by_cases hx : x = 0
     · subst hx
@@ -141,7 +142,7 @@ theorem bubble_contDiff (a : n) (v : ℝ) (j : n) :
       filter_upwards [Metric.ball_mem_nhds (0 : Space n) one_pos] with y hy
       exact profile_eq_one (by simpa using (Metric.mem_ball.mp hy).le)
     · exact profile_contDiff.contDiffAt.comp x (contDiffAt_norm ℝ hx)
-  · simp only [alcubierre, shiftAlong, if_neg hj]
+  · simp only [alcubierre, shiftAlong, ite_eq_right hj]
     exact contDiff_const
 
 theorem bubble_hasCompactSupport (a : n) (v : ℝ) (j : n) :
@@ -186,7 +187,8 @@ single-direction hypothesis of Theorem 1. -/
 
 theorem expansion_hasShiftGradient : HasShiftGradient (fun (x : Space n) j => x j) fun _ => 1 := by
   intro x i j
-  have h := (EuclideanSpace.proj (𝕜 := ℝ) (β := fun _ : n => ℝ) j).hasFDerivAt (x := x)
+  have h : HasFDerivAt (fun y : Space n => y j) (EuclideanSpace.proj j : Space n →L[ℝ] ℝ) x :=
+    (EuclideanSpace.proj j : Space n →L[ℝ] ℝ).hasFDerivAt
   convert h.hasLineDerivAt (EuclideanSpace.single i 1) using 1
   simp [Matrix.one_apply, eq_comm]
 

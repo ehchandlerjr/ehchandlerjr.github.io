@@ -22,7 +22,8 @@ theorem hamiltonian_neg (R : ℝ) (K : Matrix n n ℝ) : hamiltonian R (-K) = ha
 /-- Second formulation: `K_ij K^ij` as the explicit sum over components. -/
 theorem hamiltonian_eq_sum (R : ℝ) (K : Matrix n n ℝ) :
     hamiltonian R K = R + (∑ i, K i i) ^ 2 - ∑ i, ∑ j, K i j ^ 2 := by
-  simp [hamiltonian, trace_mul_transpose_self, trace, sq]
+  rw [hamiltonian, trace_mul_transpose_self]
+  simp only [trace, diag_apply, sq]
 
 theorem curlSq_nonneg (A : Matrix n n ℝ) : 0 ≤ curlSq A :=
   mul_nonneg (by norm_num) (trace_mul_transpose_self_nonneg _)
@@ -63,7 +64,8 @@ theorem hamiltonian_flat_lapse (N : ℝ) (A : Matrix n n ℝ) :
 /-- In three dimensions `curlSq` is the squared length of the usual curl. -/
 theorem curlSq_fin_three (A : Matrix (Fin 3) (Fin 3) ℝ) :
     curlSq A = (A 1 2 - A 2 1) ^ 2 + (A 2 0 - A 0 2) ^ 2 + (A 0 1 - A 1 0) ^ 2 := by
-  simp [curlSq, trace_mul_transpose_self, Fin.sum_univ_three]
+  rw [curlSq, trace_mul_transpose_self]
+  simp only [Fin.sum_univ_three, Matrix.sub_apply, Matrix.transpose_apply]
   ring
 
 /-- Theorem 1 as pure algebra: only column `a` of the gradient is nonzero. -/
@@ -93,14 +95,19 @@ end Pointwise
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
+omit [Fintype n] [DecidableEq n] in
+theorem hasLineDerivAt_const' (c : ℝ) (x v : Space n) :
+    HasLineDerivAt ℝ (fun _ : Space n => c) 0 x v := by
+  simpa [HasLineDerivAt] using hasDerivAt_const (0 : ℝ) c
+
 /-- **Theorem 1**, proved. -/
 theorem theorem1 : Theorem1 n := by
   intro κ a b A ρ hA hρ x
   rw [hρ x]
   refine hamiltonian_single_column a (A x) fun i j hj => ?_
   have h := hA x i j
-  simp only [shiftAlong, if_neg hj] at h
-  exact h.unique (hasLineDerivAt_const ..)
+  simp only [shiftAlong, ite_eq_right hj] at h
+  exact h.unique (hasLineDerivAt_const' ..)
 
 /-- Theorem 1 with the sign: `κ > 0` forces `ρ ≤ 0` at every point. -/
 theorem theorem1_nonpos {κ : ℝ} (hκ : 0 < κ) (a : n) (b : Space n → ℝ)
