@@ -38,6 +38,7 @@ devices need negative energy, and having more positive energy does not help.
 | Reactor design: more reaction time per outside second | A region of faster time | Faster than the far outside needs negative energy or tension in the cases covered here; other cases not checked |
 | Lenses and telescopes | Bent light paths | Positive mass does this (known) |
 | Hiding an object | Light steered around it | A published geometry exists (arXiv 1108.3793); not analysed here |
+| Faster messages through an extra dimension | Our space is a bent sheet in a larger one | Positive energy is enough (**proved here** in a simple setting); only gravity can use it, and the effect is tiny. See `BOUNDARIES.md` |
 | Shortcuts (wormholes) | Two places joined | Needs exotic matter under broad conditions (known, Hochberg and Visser) |
 | Shielding from gravity's stretching | Flat interior | A hollow shell adds no pull of its own inside (known), but does not block outside pulls |
 

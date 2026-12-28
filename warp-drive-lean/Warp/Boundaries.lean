@@ -66,4 +66,22 @@ theorem torsion_boundary {α c n : ℝ} (hα : 0 < α) (hn : 0 < n) :
     nlinarith [mul_le_mul_of_nonneg_left (not_lt.mp hc) h2.le]
   · nlinarith [mul_lt_mul_of_pos_left h h2]
 
+/-! ## One extra field with any energy law `P(X)`
+
+`X > 0` is the kinetic term of a field that changes in time.  `P'` and `P''` are derivatives of the
+law at `X`.  Small waves of the field have kinetic coefficient `P' + 2 X P''` and gradient
+coefficient `P'`.  A light ray sees energy `P' s²`, with `s` the slope of the field along the ray. -/
+
+/-- **Healthy fields focus light.**  If the waves have positive kinetic and gradient coefficients
+(no ghost, no runaway growth), no light ray sees negative energy.  The kinetic condition alone is
+not enough: `ghostfree_not_enough`. -/
+theorem healthy_field_focuses {P₁ s : ℝ} (gradient : 0 < P₁) : 0 ≤ P₁ * s ^ 2 := by positivity
+
+/-- Negative energy without a ghost is possible, but then the waves grow without limit:
+their squared speed `P' / (P' + 2 X P'')` is negative. -/
+theorem ghostfree_not_enough {X P₁ P₂ s : ℝ} (hs : s ≠ 0) (kinetic : 0 < P₁ + 2 * X * P₂)
+    (neg : P₁ * s ^ 2 < 0) : P₁ / (P₁ + 2 * X * P₂) < 0 := by
+  have : 0 < s ^ 2 := by positivity
+  exact div_neg_of_neg_of_pos (by nlinarith) kinetic
+
 end Warp

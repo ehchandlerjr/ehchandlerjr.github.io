@@ -136,6 +136,16 @@ that the Eulerian test cannot rule bubbles out. It does not check any other obse
 
 See `BOUNDARIES.md` for the map.
 
+## Extra dimension: `ExtraDimension.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Larger space flat; sheet thin, static, mirror-symmetric | used; general sheets are argued only locally in the literature |
+| Bending equals energy (`rayEnergy`) | Israel's junction condition, checked symbolically at a point; not derived in Lean |
+| Every light ray sees strictly positive energy | used; with zero energy a flat sheet has no shortcut |
+| Signals exist that leave the sheet | physical input: gravity does in these models, matter and light do not |
+| Height bounded below (`flat_of_rayEnergy_nonneg`) | needed: `bowl_positive` is unbounded and bent |
+
 ## Thermodynamics: `Thermo/`
 
 | Hypothesis | Used for | Evidence |

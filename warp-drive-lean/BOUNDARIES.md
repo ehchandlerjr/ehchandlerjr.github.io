@@ -11,7 +11,56 @@ is not the same as possible.
 | One extra field (scalar-tensor), coupling `ω` | `ω ≥ -3/2`: every light ray is focused | `ω < -3/2`, where the field itself has negative energy; or `φ` reaching zero | `scalarTensor_boundary`, proved |
 | Twisting spacetime (Einstein-Cartan) | Below about 8e31 K | Above it | `torsion_boundary`, proved; number computed for a hot plasma |
 | Quantum negative energy | Walls thicker than about 100 Planck lengths (times speed over c), for the Alcubierre shape | Thinner walls | Known estimate (Pfenning and Ford) |
-| Beyond-Horndeski theories | nothing found | Light rays can be defocused without the usual instability; full stability is debated | Literature, not checked here |
+| Extra dimension, our space a sheet in it | Sheet flat far away, static, flat larger space, no negative energy: no shortcut | **Shortcuts proved to exist** when every light ray sees positive energy | `shortcut_of_positive_energy`, `flat_of_rayEnergy_nonneg`, proved |
+| Extra dimension, size against trip length | Trips much longer than the extra dimension: saving is negligible (see below) | Trips as short as the extra dimension, below about 0.05 mm | Estimate |
+| One extra field with energy law `P(X)` | Waves with neither ghosts nor runaway growth | Unhealthy waves | `healthy_field_focuses`, `ghostfree_not_enough`, proved |
+| Galileons (extra field with second derivatives in its law) | Stable, static, round wormholes | Negative energy itself: possible without obvious sickness | Literature (Rubakov, 1601.06566) |
+| Beyond-Horndeski theories | nothing found | Light rays can be defocused without the usual instability; full stability is debated | Literature (Mironov, Rubakov and Volkova, 1812.07022, who say their stability check is incomplete) |
+
+## The first "yes": shortcuts through an extra dimension
+
+Suppose our space is a thin sheet in a larger space. Light and matter are stuck to the sheet, and
+gravity is not. Energy on the sheet bends it. A bent sheet has a straight line beneath it, shorter than
+any path along it.
+
+**Proved** (`Warp/ExtraDimension.lean`): if every light ray on the sheet sees positive energy, then
+every two different points have such a shortcut. Nothing goes faster than light locally. In four
+dimensions positive energy blocks shortcuts; here it creates them. `bowl_shortcut` is an explicit
+example, and `numerics/sheet_shortcut.py` finds savings of up to 30% for strongly bent bowls.
+
+The idea is not new: Ishihara (gr-qc/0007070) argued it locally for general sheets, and Caldwell and
+Langlois (gr-qc/0103070) measured it for expanding universes.
+
+**What it does not give:**
+
+- **You cannot ride it.** In these models people and light are stuck to the sheet. Only gravity takes
+  the shortcut. It is a faster message, not a faster ship.
+- **It is not a device in this setting.** If the sheet is flat far away it must be flat everywhere
+  (`flat_of_rayEnergy_nonneg`). Isolated objects need a curved larger space, where only Ishihara's
+  local argument is available.
+- **The matter is unusual.** To stay still in this setting it must pull sideways strongly (for an even
+  bend, tension equal to 2/3 of its energy density). It has positive energy for all observers, but it
+  is not dust or gas.
+- **The larger space is assumed.** Nobody has seen an extra dimension.
+- **The effect is tiny.** Gravity tests reach about 0.05 mm without finding one (2002.11761). With
+  that size, and as much energy as a region can hold before it collapses, the estimated saving is
+  about `(size of dimension / length of trip)² / 100`: 3 parts in 10^11 for a metre.
+
+## Which theories are still credible
+
+In 2017 gravitational waves and light from the same event arrived within about two seconds after 130
+million years, so gravity and light travel at the same speed to about 1 part in 10^15.
+
+| Family | Status | Helps with shortcuts? |
+|---|---|---|
+| Einstein | Passes | No, without negative energy |
+| `f(R)`, simple scalar-tensor | Passes if tuned to hide in the solar system | No, while the field stays healthy |
+| Horndeski and DHOST with varying gravity speed | Mostly ruled out as dark energy by the 2017 event | Not needed further |
+| Horndeski and DHOST with gravity at light speed | Allowed | Negative energy possible; no stable shortcut known to us |
+| Einstein-Aether, Horava, TeVeS | Severely restricted by the 2017 event | Not checked |
+| Twisting spacetime (Einstein-Cartan) | Passes; differs only at extreme density | Only where the theory is not trusted |
+| Extra dimension (Randall-Sundrum) | Allowed if smaller than about 0.05 mm | **Yes, for gravity, by a tiny amount** |
+| Quantum fields with Einstein's gravity | Our best current physics | Wormholes yes, but slower than going around (2008.06618). Shortcuts are excluded if a conjectured energy condition holds (0705.3193) |
 
 ## Notes
 

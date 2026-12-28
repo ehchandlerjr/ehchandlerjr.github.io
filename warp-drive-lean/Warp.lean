@@ -12,5 +12,6 @@ import Warp.Localized
 import Warp.AnyGravity
 import Warp.LightRays
 import Warp.Boundaries
+import Warp.ExtraDimension
 import Warp.Integration
 import Warp.Tests
