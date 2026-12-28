@@ -125,6 +125,17 @@ condition, with an extra generic condition.
 `any_bubble_positive` takes the curvature `R` and the shift gradient as given functions. It shows
 that the Eulerian test cannot rule bubbles out. It does not check any other observer.
 
+## Modified gravity: `Boundaries.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| `ω ≥ -3/2` | needed and enough: `scalarTensor_boundary` is an "if and only if" |
+| `φ > 0` | used; other signs not explored |
+| Field equations and the rescaling formula | hypotheses; the rescaling formula was checked symbolically in four dimensions |
+| Torsion adds `-α n²` to energy and pressure | taken from the literature on unpolarised spin fluids |
+
+See `BOUNDARIES.md` for the map.
+
 ## Thermodynamics: `Thermo/`
 
 | Hypothesis | Used for | Evidence |
