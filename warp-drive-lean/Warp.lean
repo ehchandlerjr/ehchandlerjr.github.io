@@ -1,4 +1,7 @@
 import Warp.Foundation
+import Warp.Causal
+import Warp.Cones
+import Warp.Conformal
 import Warp.Algebra
 import Warp.Statements
 import Warp.Geometry
