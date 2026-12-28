@@ -75,6 +75,12 @@ for every such bubble, whatever its shape. For `v = c` and `r` close to `R = 100
 three Jupiter masses. It is a floor, not an estimate: real designs need far more, and the constant
 is probably not the best possible. It counts energy seen by one family of observers.
 
+## Changing the law of gravity
+
+The price of a warp bubble comes from its shape, not from Einstein's equation (`demand_bound`).
+Another law of gravity can only change who pays it. If ordinary matter is nowhere negative, the
+extra part of the law must pay the full amount (`extra_pays`).
+
 ## Not explored yet
 
 - Curved space that is moving or stretched unequally. This is where a warp bubble inside ordinary
@@ -82,4 +88,4 @@ is probably not the best possible. It counts energy seen by one family of observ
 - Space whose shape changes in time, such as gravitational waves. (A shift that changes in time is
   already covered: the warp results hold at each instant.)
 - All observers at once, for warp bubbles.
-- Rotation, rough geometry, other laws of gravity.
+- Rotation, rough geometry, and which specific laws of gravity can pay.

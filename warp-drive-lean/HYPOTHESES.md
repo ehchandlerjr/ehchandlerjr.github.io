@@ -89,6 +89,19 @@ two or more dimensions: that is `shift_eq_zero_of_density_nonneg`.
 | Space stretched equally in all directions, at rest (`curved_box_trivial`) | used; the positive mass theorem suggests it can be dropped |
 | The field equations | hypotheses, checked symbolically against the 4D Einstein tensor |
 
+## Any law of gravity: `AnyGravity.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| None about gravity (`demand_bound`) | the minimum price of a bubble is a fact about its shape |
+| The law has the form `matter + extra = demand` (`extra_pays`) | used; laws where the split into matter and extra is ambiguous need a choice here |
+| Matter nowhere negative | used |
+| Flat slices, unit lapse, zero outside a ball | as for the original bound |
+
+`curvature_covers_iff` holds for any slicing, but only rearranges the constraint at one point.
+Santiago, Schuster and Visser (arXiv 2105.03079) already make the general point that the
+geometric form of the obstruction survives a change of field equations.
+
 ## Thermodynamics: `Thermo/`
 
 | Hypothesis | Used for | Evidence |
