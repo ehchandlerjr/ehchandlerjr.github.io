@@ -49,14 +49,13 @@ motion, because it allows travel into the past (found in review).
 
 ## Level 6: flat slices, unit lapse
 
-Compiled, except Theorem 2 itself, which is stated with `sorry`. Results marked (T2) are proved
-as implications from Theorem 2.
+Everything here is proved in Lean; there is no `sorry`.
 
 | Hypothesis | Evidence |
 |---|---|
 | Falloff of the shift | counterexample: `expansion_positive` (`β = x` has `ρ > 0` everywhere) |
 | Unit lapse, for total energy | by hand: a curl-free shift with `N` large where the divergence term is negative |
-| Unit lapse, for "`ρ ≥ 0` implies `ρ = 0`" | not needed: `density_zero_any_lapse_of_theorem2` (T2), any `N` that is never zero |
+| Unit lapse, for "`ρ ≥ 0` implies `ρ = 0`" | not needed: `density_zero_any_lapse_of_theorem2` any `N` that is never zero; `shift_eq_zero_any_lapse` is stronger |
 | Flat slices | by hand: positively curved slices with zero shift have `ρ > 0` |
 | One shift direction (Theorem 1) | counterexample: `expansion_positive` |
 | `κ > 0` | used, only for signs |
@@ -64,7 +63,16 @@ as implications from Theorem 2.
 
 Theorem 1 needs only that the partial derivatives exist. The hypotheses of Theorems 1 and 2 are
 met by an explicit smooth bubble whose energy density is negative somewhere
-(`bubble_exists_negative`). For "`ρ ≥ 0` implies `ρ = 0`", only flat space is shown to qualify.
+(`bubble_exists_negative`). For "`ρ ≥ 0` everywhere", only zero shift qualifies in
+two or more dimensions: that is `shift_eq_zero_of_density_nonneg`.
+
+| Hypothesis of the newer results | Evidence |
+|---|---|
+| Weight `φ` | none beyond `C²`; `master_identity` holds for all |
+| Two or more dimensions (zero shift) | by hand: in one dimension `ρ = 0` for every shift |
+| Zero outside radius `R` (minimum energy) | used; the reviewer sketches slower falloff for the zero-shift result only |
+| Nowhere-negative source (`localized_eq_zero`) | counterexample without it: `localized_device_exists` |
+| Field equation (`timeChamber_trivial`) | hypothesis; checked symbolically against the 4D Einstein tensor, not derived in Lean |
 
 ## Generalizations of the handoff's own steps
 
@@ -73,7 +81,9 @@ met by an explicit smooth bubble whose energy density is negative somewhere
 
 ## Known limits (from the literature review, `REVIEW.md`)
 
-- The energy results of level 6 are known; the target theorems were chosen in advance.
+- Theorems 1 and 2 are known; they were chosen in advance. The zero-shift theorem and the minimum
+  negative energy were not found in the literature. Not checked: Gauthier, Gravel and Melanson,
+  "New Lower Bounds for Warp Drive Energy" (2002), which could not be read.
 - Levels 0 to 2 are mathematically trivial and are not used by the energy files.
 - `IsEulerianDensity` takes the Hamiltonian constraint as a definition. No spacetime metric or
   Einstein tensor appears in Lean.

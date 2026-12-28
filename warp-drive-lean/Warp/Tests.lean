@@ -1,4 +1,5 @@
 import Warp.Geometry
+import Warp.Localized
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -203,5 +204,23 @@ theorem expansion_positive {κ : ℝ} (hκ : 0 < κ) (ρ : Space (Fin 3) → ℝ
   by_contra hc
   have := mul_nonneg (mul_pos two_pos hκ).le (neg_nonneg.mpr (not_lt.mp hc))
   linarith
+
+/-! ## Localized devices exist if both signs of source are allowed -/
+
+/-- There is a smooth effect that is `1` at the centre and zero outside radius `2`.  By
+`localized_eq_zero` its source must be negative somewhere. -/
+theorem localized_device_exists [Nonempty n] :
+    ∃ u : Space n → ℝ, ContDiff ℝ 2 u ∧ HasCompactSupport u ∧ u 0 = 1 ∧ ∃ x, lap u x < 0 := by
+  obtain ⟨a⟩ := ‹Nonempty n›
+  have hc := bubble_contDiff a 1 a
+  have hs := bubble_hasCompactSupport a 1 a
+  have h1 : (fun x : Space n => alcubierre a 1 profile x a) 0 = 1 := by
+    simp [alcubierre, shiftAlong, profile_eq_one]
+  refine ⟨_, hc, hs, h1, ?_⟩
+  by_contra hne
+  have : Nonempty n := ⟨a⟩
+  have h0 := localized_eq_zero hc hs fun x => not_lt.mp fun h => hne ⟨x, h⟩
+  rw [h0] at h1
+  simp at h1
 
 end Warp

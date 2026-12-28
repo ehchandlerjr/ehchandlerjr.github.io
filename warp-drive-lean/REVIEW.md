@@ -1,3 +1,6 @@
+> Written before Theorem 2, the zero-shift theorem (E1) and the minimum negative energy were
+> proved in Lean. Statements below that these are unproved are out of date.
+
 # VERDICT (referee)
 Steps 1-2 were written before any content of eval/phase2 was seen. (A phase2 read was attempted once too early, before this file existed; it was refused and returned nothing.)
 Papers: SSV=2105.03079, SS=2309.10072, BBV=2602.16495, FH=2104.06488, Nat=gr-qc/0110086.
