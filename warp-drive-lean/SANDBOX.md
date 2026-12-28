@@ -81,11 +81,21 @@ The price of a warp bubble comes from its shape, not from Einstein's equation (`
 Another law of gravity can only change who pays it. If ordinary matter is nowhere negative, the
 extra part of the law must pay the full amount (`extra_pays`).
 
+## The most general bubble
+
+- **Nothing at all outside, anything inside:** ordinary matter cannot do it. This is known, from the
+  positive mass theorem (for matter obeying the dominant energy condition).
+- **Free clock rates:** the usual energy test stops working. Any bubble at any speed can pass it
+  (`any_bubble_positive`). A region where clocks run ten times faster lets light through ten times
+  faster and shows zero energy density (`highway_density`). So a "positive energy" claim based on
+  that test alone says little; light rays and other observers have to be checked.
+- **Light rays do see it:** with flat space and normal clock rates, no bubble that starts and stops
+  passes the light-ray test, however it moves (`shift_eq_zero_of_lightSum_nonneg`).
+- **What is left:** bubbles with a pull outside, tested by every observer.
+
 ## Not explored yet
 
-- Curved space that is moving or stretched unequally. This is where a warp bubble inside ordinary
-  matter would live.
+- Bubbles in curved space with a pull outside, tested by every observer.
 - Space whose shape changes in time, such as gravitational waves. (A shift that changes in time is
   already covered: the warp results hold at each instant.)
-- All observers at once, for warp bubbles.
 - Rotation, rough geometry, and which specific laws of gravity can pay.

@@ -102,6 +102,29 @@ two or more dimensions: that is `shift_eq_zero_of_density_nonneg`.
 Santiago, Schuster and Visser (arXiv 2105.03079) already make the general point that the
 geometric form of the obstruction survives a change of field equations.
 
+## General bubbles: `LightRays.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Lapse fixed at one, when testing with Eulerian energy density | needed: `highway_density` and `any_bubble_positive` pass that test once the lapse is free |
+| Light-ray sum nowhere negative (`shift_eq_zero_of_lightSum_nonneg`) | used; weaker than asking `0 ≤ ρ` and `0 ≤ ρ + Tᵢᵢ` separately |
+| Shift starts, stops and stays in a bounded region | used; allows any change in time |
+| Flat slices, unit lapse in the light-ray theorem | used; not known here whether it can be dropped |
+| Formula for `lightSum` | checked symbolically in three dimensions against the 4D Einstein tensor, not derived in Lean |
+
+**Known already:** Santiago, Schuster and Visser (arXiv 2105.03079, section 7) prove that generic
+flat-slice, unit-lapse drives violate the null energy condition, by following the expansion along
+observers. The proof here is different (weighted integrals); the conclusion is not claimed as new.
+
+**The fully general boxed-in case is settled in the literature, not in Lean.** Any slicing, lapse,
+shift and curvature: if spacetime is exactly flat outside a world tube and matter obeys the dominant
+energy condition, then it is flat everywhere, by the positive mass theorem (stated by Gao and Wald,
+gr-qc/0007021, section 1). They credit Olum with the no-time-advance result under the null energy
+condition, with an extra generic condition.
+
+`any_bubble_positive` takes the curvature `R` and the shift gradient as given functions. It shows
+that the Eulerian test cannot rule bubbles out. It does not check any other observer.
+
 ## Thermodynamics: `Thermo/`
 
 | Hypothesis | Used for | Evidence |
