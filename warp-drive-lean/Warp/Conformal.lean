@@ -12,8 +12,9 @@ namespace Warp.Cones
 
 variable {E R : Type*} {T : E → Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The light cone of `g`: directions that are not spacelike.  (Time orientation is not
-included; it would be an additional input.) -/
+/-- Directions of `g` that are not spacelike: BOTH halves of the light cone, and the zero
+direction.  **Do not use this as the `C` of `Reach`:** with ordinary paths one could then move
+into the past, and everything would reach everything.  Use `futureCone`. -/
 def cone (g : ∀ x, T x → R) : ∀ x, T x → Prop := fun x d => g x d ≤ 0
 
 /-- **Rescaling by any positive factor, varying arbitrarily from event to event, leaves every
@@ -23,6 +24,17 @@ theorem cone_rescale (g : ∀ x, T x → R) (Ω : E → R) (hΩ : ∀ x, 0 < Ω 
   funext x d
   refine propext ⟨fun h => ?_, fun h => mul_nonpos_of_nonneg_of_nonpos (hΩ x).le h⟩
   exact not_lt.mp fun hg => (mul_pos (hΩ x) hg).not_ge h
+
+/-- The future half of the light cone.  `τ` is the time orientation, an extra input that `g`
+does not supply: `0 < τ x d` says that `d` points to the future. -/
+def futureCone (g τ : ∀ x, T x → R) : ∀ x, T x → Prop := fun x d => g x d ≤ 0 ∧ 0 < τ x d
+
+/-- Future cones are unchanged by rescaling too. -/
+theorem futureCone_rescale (g τ : ∀ x, T x → R) (Ω : E → R) (hΩ : ∀ x, 0 < Ω x) :
+    futureCone (fun x d => Ω x * g x d) τ = futureCone g τ := by
+  have h := cone_rescale g Ω hΩ
+  funext x d
+  exact congrArg (· ∧ 0 < τ x d) (congrFun (congrFun h x) d)
 
 /-- So nothing built from light cones, including every level 1 question, can tell `g` from its
 rescalings. -/

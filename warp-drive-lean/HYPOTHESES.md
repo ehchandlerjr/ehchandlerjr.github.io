@@ -27,7 +27,7 @@ Removed after the first draft, because they were hidden assumptions:
 | A relation "can influence" | Lets the question be asked | Parameter |
 | A second relation to compare with | "Faster" has a meaning | Definition; `Beats` is a comparison |
 | An identification of events between the two worlds | Same | Parameter. Counterexamples to leaving it implicit: `drift_fakes_speedup`, `clock_setting_fakes_speedup` |
-| A class `Adm` of admissible identifications | Makes the claim independent of labels | **Eliminated**: theorems describe the exact set `Beats r b` of identifications; any `Adm` can be chosen afterwards (`robustlyBeats_iff_subset`, `beats_relabel`) |
+| A class `Adm` of admissible identifications | Makes the claim independent of labels | **Still an open choice.** Results can be stated as the set `Beats r b` and `Adm` chosen later, but that postpones the choice, it does not remove it. `robustlyBeats_iff_subset` only unfolds the definition, and an empty `Adm` makes `RobustlyBeats` trivially true |
 | Transitivity of the comparison | No local speed-up implies no global one | **exact**: `local_to_global_iff_trans` |
 | Excluded middle | Speed-up is the same as "fails to carry influence to influence" | used, as an explicit hypothesis: `beats_iff_not_preserves` |
 | Double-negation elimination | "Does not beat" gives "within" | used: `within_of_not_beats` |
@@ -44,7 +44,8 @@ Not assumed: reflexivity, no time loops, dimension, topology.
 | `Ω > 0` | Rescaling preserves cones | used |
 
 Not assumed: smoothness, linear directions, convex cones, `vel` being the derivative of `pos`.
-Not included: time orientation.
+Time orientation is a further input: `futureCone`. The unoriented `cone` must not be used for
+motion, because it allows travel into the past (found in review).
 
 ## Level 6: flat slices, unit lapse
 
@@ -69,3 +70,10 @@ met by an explicit smooth bubble whose energy density is negative somewhere
 
 - Layer 1: `CommRing` weakened to `NonUnitalNonAssocRing` (compiled).
 - Layer 2: commutativity removed (compiled).
+
+## Known limits (from the literature review, `REVIEW.md`)
+
+- The energy results of level 6 are known; the target theorems were chosen in advance.
+- Levels 0 to 2 are mathematically trivial and are not used by the energy files.
+- `IsEulerianDensity` takes the Hamiltonian constraint as a definition. No spacetime metric or
+  Einstein tensor appears in Lean.
