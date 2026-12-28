@@ -31,7 +31,7 @@ devices need negative energy, and having more positive energy does not help.
 | Use | What it asks of space and time | What is known |
 |---|---|---|
 | Warp drive | A moving bubble | Flat slices: needs negative energy, at least the amount below (**proved here**) |
-| Time chamber (slow or fast time inside) | Time runs at a different rate inside | Flat slices, no outside effect: needs negative energy or strong tension (**proved here**). With an outside pull allowed: a heavy hollow shell slows time inside, using ordinary matter (known) |
+| Time chamber (slow or fast time inside) | Time runs at a different rate inside | Flat slices, no outside effect: some light ray must see negative energy (**proved here**, `timeChamber_null`). With an outside pull allowed: a heavy hollow shell slows time inside, using ordinary matter (known) |
 | Artificial or cancelled gravity in a room (architecture) | A controlled pull inside, nothing outside | Same theorem in Newton's gravity: impossible with only positive mass (**proved here**). With an outside pull allowed: possible with a lot of ordinary mass |
 | Holding up buildings, moving loads (civil engineering) | A chosen pull over a region | Same as above |
 | Reactor design: squeezing or confining plasma by gravity | A strong inward pull | Positive mass does this; it is how stars work. The amount is the problem |
@@ -57,7 +57,12 @@ That is the main difference between electrical engineering and metric engineerin
 depend on how much energy you have.
 
 So there are three ways out: allow an effect outside the box, find sources of the other sign, or
-remove a fence the theorem relies on (curved space, changing in time, another law of gravity).
+remove a fence the theorem relies on.
+
+**Curving space does not help by itself.** If space is stretched equally in all directions, at
+rest, and only inside a box, the same theorem applies (`curved_box_trivial`). **Removing the box
+does help:** `well_source` is an explicit effect, strongest at the centre and fading with
+distance, whose source is positive everywhere. So the box is what blocks these devices.
 
 ## The number
 
@@ -72,5 +77,9 @@ is probably not the best possible. It counts energy seen by one family of observ
 
 ## Not explored yet
 
-Curved space, effects that change in time (gravitational waves), rotation, all observers at once,
-rough geometry, other laws of gravity.
+- Curved space that is moving or stretched unequally. This is where a warp bubble inside ordinary
+  matter would live.
+- Space whose shape changes in time, such as gravitational waves. (A shift that changes in time is
+  already covered: the warp results hold at each instant.)
+- All observers at once, for warp bubbles.
+- Rotation, rough geometry, other laws of gravity.

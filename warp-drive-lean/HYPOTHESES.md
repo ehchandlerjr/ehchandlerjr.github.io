@@ -79,6 +79,31 @@ two or more dimensions: that is `shift_eq_zero_of_density_nonneg`.
 - Layer 1: `CommRing` weakened to `NonUnitalNonAssocRing` (compiled).
 - Layer 2: commutativity removed (compiled).
 
+## Curved space and time chambers: `Localized.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Effect zero outside a bounded region | counterexample in three dimensions: `well_source` (positive source, nonzero effect) |
+| No light ray along a coordinate direction sees negative energy (`timeChamber_null`) | used |
+| Two or more dimensions (`timeChamber_null`) | used |
+| Space stretched equally in all directions, at rest (`curved_box_trivial`) | used; the positive mass theorem suggests it can be dropped |
+| The field equations | hypotheses, checked symbolically against the 4D Einstein tensor |
+
+## Thermodynamics: `Thermo/`
+
+| Hypothesis | Used for | Evidence |
+|---|---|---|
+| Reflexive | everything | used |
+| Transitive | comparing entropies; **not** needed for entropy to exist | used |
+| Side by side (`Consistent`), any size (`Scales`) | everything | used |
+| Small helpers do not matter (`Stable`) | everything | used |
+| `x` can be compared with every reference mixture | entropy exists | used; Lieb and Yngvason derive this from more physical assumptions |
+| Minimum not at the end of the reaction | `∑ ν μ = 0` | used |
+| Positive activities, `RT > 0` | mass action | used |
+| `μ = μ₀ + RT log a + w` | mass action | definition; all non-ideal behaviour goes into `a` or `w` |
+
+These results are known mathematics, formalized. Not claimed as new.
+
 ## Known limits (from the literature review, `REVIEW.md`)
 
 - Theorems 1 and 2 are known; they were chosen in advance. The zero-shift theorem and the minimum

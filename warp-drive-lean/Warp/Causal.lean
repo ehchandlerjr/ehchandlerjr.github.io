@@ -1,7 +1,9 @@
+import Trunk.Reach
+
 /-!
 # Level 1: which events can influence which
 
-No imports.  A causal structure is only a relation: `r p q` means "`p` can influence `q`".
+Imports only the trunk.  A causal structure is only a relation: `r p q` means "`p` can influence `q`".
 Not assumed: transitivity, reflexivity, absence of time loops, dimension, topology, continuity,
 or that events form a set of any particular size.  Where one of these is needed it is a named
 hypothesis.  Excluded middle is not assumed either; the one place Lean uses it is inside the
@@ -141,10 +143,7 @@ theorem robustlyBeats_nontrivial :
 
 /-! ## What transitivity buys -/
 
-/-- Influence passed along a finite chain of steps. -/
-inductive Chain (s : E → E → Prop) : E → E → Prop
-  | step {p q} : s p q → Chain s p q
-  | cons {p q t} : s p q → Chain s q t → Chain s p t
+open Trunk (Chain)
 
 /-- **Transitivity is exactly what makes "no local speed-up" imply "no global speed-up".**
 This is an equivalence, so here the hypothesis is necessary, not merely used. -/
@@ -157,5 +156,12 @@ theorem local_to_global_iff_trans (b : E → E → Prop) :
     induction hc with
     | step h => exact hs _ _ h
     | cons h _ ih => exact ht _ _ _ (hs _ _ h) ih
+
+/-- **No return to the past**, the trunk theorem read for spacetime: if a clock never runs
+backwards along an influence, no chain of influences reaches an earlier reading. -/
+theorem no_return {influences : E → E → Prop} (clock : E → Int)
+    (h : ∀ p q, influences p q → clock p ≤ clock q) {p q : E} (hq : clock q < clock p) :
+    ¬ Chain influences p q :=
+  Trunk.unreachable (le := (· ≤ ·)) (fun _ _ _ => Int.le_trans) clock h (Int.not_le.mpr hq)
 
 end Warp.Causal

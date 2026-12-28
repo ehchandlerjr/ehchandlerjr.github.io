@@ -1,0 +1,16 @@
+# One trunk, several branches
+
+Lean 4 proofs that start with as few assumptions as possible and add each one only when a proof
+needs it. No `sorry`. Lean and Mathlib v4.37.1.
+
+| Folder | What it is |
+|---|---|
+| `Trunk/` | "This can lead to that". Nothing goes in until two branches use it |
+| `Warp/` | Space, time and gravity: warp bubbles, time chambers, other localized devices |
+| `Thermo/` | Entropy from "can be turned into"; chemical equilibrium at charged surfaces |
+
+- `SANDBOX.md`: plain-language map of what could be built, and what blocks it
+- `HYPOTHESES.md`: every assumption and the evidence that it is needed
+- `REVIEW.md`: comparison with the published literature
+
+Build: `lake exe cache get && lake build`

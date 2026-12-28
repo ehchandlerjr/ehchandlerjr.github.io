@@ -1,4 +1,5 @@
 import Warp.Bound
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # One theorem for every device whose effect stays inside a box
@@ -119,5 +120,104 @@ theorem timeChamber_trivial [Nonempty n] {κ : ℝ} (hκ : 0 ≤ κ) {N ρ S : S
   have := congrFun h x
   simp only [Pi.zero_apply] at this
   linarith
+
+/-- **Time chamber, tested only with light rays.**  The weakest standard energy condition asks that
+no light ray see negative energy.  Along direction `i` that says `0 ≤ ΔN - ∂ᵢ∂ᵢN` here.  Asking it
+for the coordinate directions alone already forces normal time everywhere. -/
+theorem timeChamber_null (hn : 2 ≤ Fintype.card n) {N : Space n → ℝ}
+    (hN : ContDiff ℝ 2 fun x => N x - 1) (hs : HasCompactSupport fun x => N x - 1)
+    (null : ∀ i x, 0 ≤ lap (fun y => N y - 1) x - pd i (pd i fun y => N y - 1) x)
+    (x : Space n) : N x = 1 := by
+  have : Nonempty n := Fintype.card_pos_iff.mp (by omega)
+  have h := localized_eq_zero hN hs fun x => by
+    have hsum := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => null i x
+    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hsum
+    change 0 ≤ _ - lap (fun y => N y - 1) x at hsum
+    have hn' : (2 : ℝ) ≤ Fintype.card n := by exact_mod_cast hn
+    by_contra hc
+    have hc' := not_le.mp hc
+    nlinarith
+  have := congrFun h x
+  simp only [Pi.zero_apply] at this
+  linarith
+
+/-! ## Curved space -/
+
+/-- **Curved space, still boxed in.**  Space is stretched by the factor `ψ²` in every direction,
+not moving, in three dimensions.  Einstein's equation then says `κ ρ ψ⁵ = -4 Δψ`.  If the stretching
+stops outside a bounded region and energy is nowhere negative, there is no stretching at all.
+A special case of the positive mass theorem, by the same argument as every other device here. -/
+theorem curved_box_trivial [Nonempty n] {κ : ℝ} (hκ : 0 ≤ κ) {ψ ρ : Space n → ℝ}
+    (hψ : ContDiff ℝ 2 fun x => ψ x - 1) (hs : HasCompactSupport fun x => ψ x - 1)
+    (hpos : ∀ x, 0 ≤ ψ x)
+    (field : ∀ x, κ * ρ x * ψ x ^ 5 = -4 * lap (fun y => ψ y - 1) x)
+    (energy : ∀ x, 0 ≤ ρ x) (x : Space n) : ψ x = 1 := by
+  have hl : ∀ (u : Space n → ℝ), ContDiff ℝ 2 u → ∀ x, lap (fun y => -1 * u y) x = -lap u x := by
+    intro u hu x
+    have h1 : ∀ i, pd i (fun y => -1 * u y) = fun y => -1 * pd i u y := fun i => by
+      funext y
+      rw [pd_mul contDiff_const (hu.of_le one_le_two)]
+      simp [pd]
+    have h2 : ∀ i, pd i (fun y => -1 * pd i u y) x = -1 * pd i (pd i u) x := fun i => by
+      rw [pd_mul contDiff_const (contDiff_pd hu i)]
+      simp [pd]
+    simp only [lap, h1, h2]
+    rw [← Finset.mul_sum, neg_one_mul]
+  have h := localized_eq_zero (u := fun x => -1 * (ψ x - 1)) (contDiff_const.mul hψ) hs.mul_left
+    fun x => by
+      rw [hl _ hψ]
+      have := field x
+      have h3 : 0 ≤ κ * ρ x * ψ x ^ 5 :=
+        mul_nonneg (mul_nonneg hκ (energy x)) (pow_nonneg (hpos x) 5)
+      linarith
+  have := congrFun h x
+  simp only [Pi.zero_apply] at this
+  linarith
+
+/-! ## Taking the box away -/
+
+/-- A gentle well that fades out but never quite stops: `(1 + r²)^(-1/2)`. -/
+noncomputable def well (x : Space (Fin 3)) : ℝ := (1 + rsq x) ^ (-(1 / 2) : ℝ)
+
+/-- **Without the box, positive sources are enough.**  This effect is strongest at the centre and
+its source has one sign everywhere: `-Δu = 3 (1 + r²)^(-5/2) > 0`.  So the box, not the amount of
+energy, is what blocks such devices. -/
+theorem well_source (x : Space (Fin 3)) :
+    lap well x = -3 * (1 + rsq x) ^ (-(5 / 2) : ℝ) := by
+  have hpos : ∀ y : Space (Fin 3), 0 < 1 + rsq y := fun y => by
+    have : 0 ≤ rsq y := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+    linarith
+  have hd : ∀ (a : ℝ) (i : Fin 3) (y : Space (Fin 3)),
+      pd i (fun z => (1 + rsq z) ^ a) y = 2 * a * y i * (1 + rsq y) ^ (a - 1) := by
+    intro a i y
+    have h1 : HasFDerivAt (fun z : Space (Fin 3) => 1 + rsq z) (fderiv ℝ rsq y) y :=
+      ((contDiff_rsq.differentiable two_ne_zero) y).hasFDerivAt.const_add 1
+    have h2 := h1.rpow_const (p := a) (Or.inl (hpos y).ne')
+    have h3 : fderiv ℝ rsq y (EuclideanSpace.single i 1) = 2 * y i := congrFun (pd_rsq i) y
+    rw [pd, h2.fderiv]
+    simp [h3]; ring
+  have hc : ∀ a : ℝ, ContDiff ℝ 1 fun z : Space (Fin 3) => (1 + rsq z) ^ a := fun a =>
+    (contDiff_const.add (contDiff_rsq.of_le one_le_two)).rpow_const_of_ne fun y => (hpos y).ne'
+  have h1 : ∀ i, pd i well = fun y => (-1 * y i) * (1 + rsq y) ^ (-(3 / 2) : ℝ) := fun i => by
+    funext y
+    change pd i (fun z => (1 + rsq z) ^ (-(1 / 2) : ℝ)) y = _
+    rw [hd]; norm_num
+  have hcoord : ∀ i : Fin 3, ContDiff ℝ 1 fun y : Space (Fin 3) => -1 * y i := fun i =>
+    contDiff_const.mul (EuclideanSpace.proj i : Space (Fin 3) →L[ℝ] ℝ).contDiff
+  have h2 : ∀ i, pd i (pd i well) x = 3 * (x i * x i) * (1 + rsq x) ^ (-(5 / 2) : ℝ)
+      - (1 + rsq x) ^ (-(3 / 2) : ℝ) := fun i => by
+    have h4 : pd i (fun y : Space (Fin 3) => -1 * y i) x = -1 := by
+      have hp : ContDiff ℝ 1 fun y : Space (Fin 3) => y i :=
+        (EuclideanSpace.proj i : Space (Fin 3) →L[ℝ] ℝ).contDiff
+      rw [pd_mul contDiff_const hp, pd_coord]
+      simp [pd]
+    rw [h1, pd_mul (hcoord i) (hc _), hd, h4]
+    norm_num; ring
+  have h5 : (1 + rsq x) ^ (-(3 / 2) : ℝ) = (1 + rsq x) * (1 + rsq x) ^ (-(5 / 2) : ℝ) := by
+    nth_rw 2 [← Real.rpow_one (1 + rsq x)]
+    rw [← Real.rpow_add (hpos x)]; norm_num
+  simp only [lap, h2, Fin.sum_univ_three, h5]
+  have h6 : rsq x = x 0 * x 0 + x 1 * x 1 + x 2 * x 2 := by simp [rsq, Fin.sum_univ_three]
+  rw [h6]; ring
 
 end Warp
