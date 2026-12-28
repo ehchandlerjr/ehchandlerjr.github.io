@@ -1,6 +1,6 @@
 # Numerical check, not a proof. Our space is the bowl y = -K|x|^2/2 in flat space (c = 1).
 # Time along the sheet (shortest path, found numerically) against the straight line below it.
-# Then the largest saving in a Randall-Sundrum-type world, as an order-of-magnitude estimate.
+# Then the largest saving in a Randall-Sundrum-type world, as a rough estimate.
 import numpy as np
 from scipy.optimize import minimize
 rng = np.random.default_rng(0)
@@ -16,8 +16,9 @@ def times(K, L, off, n=40):
 print(" K*L   offset  sheet/line - 1   (KL)^2/24")
 for KL, off in ((.1, 0), (.3, 0), (1, 0), (1, .5), (3, 0)):
     a, b = times(KL, 1., off); print(f"{KL:4.1f} {off:6.1f} {a/b-1:14.6f} {KL**2/24:12.6f}")
-print("\nMost that can be saved before the region would collapse, extra dimension l = 50 micrometres:")
-G8pi, l = 2.0766e-43, 5e-5            # 8 pi G / c^4 in SI
-for L in (1e-4, 1e-2, 1, 1e4):
-    energy = 1/(G8pi*L**2); K = G8pi*l*energy/2
-    print(f"trip {L:8g} m: fraction saved {(K*L)**2/24:.1e}")
+print("\nRough size at the edge of collapse (2GM/Rc^2 = 1, ball of diameter L), warped dimension of")
+print("curvature length l = 50 micrometres. Flat-space bend with a warped-space constant: trust only the scaling.")
+l = 5e-5                              # kappa*rho = 12/L^2; K = kappa*l*rho/6 (even bend) or /2 (one direction)
+for L in (1e-2, 1, 1e4):
+    even, one = [(l*12/L**2/d*L)**2/24 for d in (6, 2)]
+    print(f"trip {L:8g} m: fraction saved {even:.0e} (even bend) to {one:.0e} (one direction)")

@@ -75,16 +75,18 @@ def inside (f : E → ℝ) : Set (Bulk E) := {z | z.snd ≤ f z.fst}
 /-- `P` to `Q` has a **shortcut**: the straight line runs through the part that exists, and
 anything confined to the sheet arrives later by at least a fixed `Δ > 0`. -/
 def HasShortcut (f : E → ℝ) (P Q : Bulk E) : Prop :=
-  segment ℝ P Q ⊆ inside f ∧ ∃ Δ > 0, ∀ T ≥ 0, ∀ γ : ℝ → Bulk E,
+  P ∈ sheet f ∧ Q ∈ sheet f ∧ segment ℝ P Q ⊆ inside f ∧ ∃ Δ > 0, ∀ T ≥ 0, ∀ γ : ℝ → Bulk E,
     (∀ s t, dist (γ s) (γ t) ≤ |s - t|) → (∀ t, γ t ∈ sheet f) → γ 0 = P → γ T = Q →
       dist P Q + Δ ≤ T
 
-/-- **A sheet that bends the right way has shortcuts between ALL pairs of points.** -/
-theorem shortcut_of_strictConcave {f : E → ℝ} (hf : StrictConcaveOn ℝ Set.univ f)
-    (hc : Continuous f) {p q : E} (hpq : p ≠ q) : HasShortcut f (lift f p) (lift f q) := by
-  constructor
+/-- **One strict bend is enough.**  The sheet may be straight in places: if it never bends the
+wrong way and lies strictly above the midpoint of `p` and `q`, there is a shortcut between them. -/
+theorem shortcut_of_midpoint {f : E → ℝ} (hf : ConcaveOn ℝ Set.univ f) (hc : Continuous f)
+    {p q : E} (strict : (f p + f q) / 2 < f (midpoint ℝ p q)) :
+    HasShortcut f (lift f p) (lift f q) := by
+  refine ⟨rfl, rfl, ?_, ?_⟩
   · rintro z ⟨a, b, ha, hb, hab, rfl⟩
-    have := hf.concaveOn.2 (Set.mem_univ p) (Set.mem_univ q) ha hb hab
+    have := hf.2 (Set.mem_univ p) (Set.mem_univ q) ha hb hab
     simpa [inside, lift] using this
   · set m := midpoint ℝ (lift f p) (lift f q)
     have closed : IsClosed (sheet f) := by
@@ -93,11 +95,9 @@ theorem shortcut_of_strictConcave {f : E → ℝ} (hf : StrictConcaveOn ℝ Set.
       · exact hc.comp (WithLp.prod_continuous_ofLp 2 E ℝ).fst
     have hm : m ∉ sheet f := by
       intro h
-      have := hf.2 (Set.mem_univ p) (Set.mem_univ q) hpq (show (0 : ℝ) < 1 / 2 by norm_num)
-        (show (0 : ℝ) < 1 / 2 by norm_num) (by norm_num)
       have e : m.snd = f m.fst := h
-      simp only [m, midpoint_eq_smul_add, lift] at e
-      simp [smul_add] at e this
+      simp only [m, midpoint_eq_smul_add, lift] at e strict
+      simp at e strict
       linarith
     have hne : (sheet f).Nonempty := ⟨lift f p, rfl⟩
     set δ := Metric.infDist m (sheet f)
@@ -112,6 +112,98 @@ theorem shortcut_of_strictConcave {f : E → ℝ} (hf : StrictConcaveOn ℝ Set.
       have := Real.sqrt_le_sqrt h
       rw [Real.sqrt_sq hT] at this
       linarith
+
+/-- **A sheet that bends the right way everywhere has shortcuts between ALL pairs of points.** -/
+theorem shortcut_of_strictConcave {f : E → ℝ} (hf : StrictConcaveOn ℝ Set.univ f)
+    (hc : Continuous f) {p q : E} (hpq : p ≠ q) : HasShortcut f (lift f p) (lift f q) := by
+  refine shortcut_of_midpoint hf.concaveOn hc ?_
+  have := hf.2 (Set.mem_univ p) (Set.mem_univ q) hpq (show (0 : ℝ) < 1 / 2 by norm_num)
+    (show (0 : ℝ) < 1 / 2 by norm_num) (by norm_num)
+  rw [midpoint_eq_smul_add, smul_add]
+  simp only [smul_eq_mul, one_div] at this
+  simp only [invOf_eq_inv]
+  linarith
+
+theorem clamp_le (L s t : ℝ) : |max 0 (min s L) - max 0 (min t L)| ≤ |s - t| := by
+  have h1 : |max 0 (min s L) - max 0 (min t L)| ≤ |min s L - min t L| := by
+    rw [max_comm 0, max_comm 0]; exact abs_max_sub_max_le_abs _ _ _
+  have h2 := abs_min_sub_min_le_max s L t L
+  rw [sub_self, abs_zero, max_eq_left (abs_nonneg _)] at h2
+  exact h1.trans h2
+
+/-- A sheet of constant height has no shortcuts: walking straight along it is already fastest. -/
+theorem no_shortcut_of_const (c : ℝ) (P Q : Bulk E) : ¬ HasShortcut (fun _ : E => c) P Q := by
+  rintro ⟨hP, hQ, -, Δ, hΔ, h⟩
+  rcases eq_or_ne P Q with rfl | hne
+  · have := h 0 le_rfl (fun _ => P) (fun s t => by simp) (fun _ => hP) rfl rfl
+    simp at this; linarith
+  have hL : 0 < dist P Q := dist_pos.mpr hne
+  set u : ℝ → ℝ := fun t => max 0 (min t (dist P Q))
+  have hu : ∀ s t, |u s - u t| ≤ |s - t| := fun s t => clamp_le _ s t
+  have hu0 : u 0 = 0 := by simp only [u]; rw [min_eq_left hL.le, max_self]
+  have hu1 : u (dist P Q) = dist P Q := by simp only [u]; rw [min_self, max_eq_right hL.le]
+  clear_value u
+  have := h (dist P Q) hL.le (fun t => P + (u t / dist P Q) • (Q - P)) (fun s t => by
+      rw [dist_add_left, dist_eq_norm, ← sub_smul, norm_smul, ← dist_eq_norm Q P, dist_comm Q P,
+        Real.norm_eq_abs, ← sub_div, abs_div, abs_of_pos hL, div_mul_cancel₀ _ hL.ne']
+      exact hu s t) (fun t => by
+      have hP' : P.snd = c := hP
+      have hQ' : Q.snd = c := hQ
+      simp [sheet, hP', hQ'])
+    (by simp [hu0]) (by simp [hu1, div_self hL.ne'])
+  linarith
+
+/-! ### A wall of matter -/
+
+/-- A straight fold: the sheet settles to a flat half-space on each side of a wall. -/
+noncomputable def fold (e x : E) : ℝ := -√(1 + inner ℝ e x ^ 2)
+
+theorem sqrt_convex {a b s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) :
+    √(1 + (s * a + t * b) ^ 2) ≤ s * √(1 + a ^ 2) + t * √(1 + b ^ 2) := by
+  have ha := Real.sq_sqrt (show 0 ≤ 1 + a ^ 2 by positivity)
+  have hb := Real.sq_sqrt (show 0 ≤ 1 + b ^ 2 by positivity)
+  have hab : 1 + a * b ≤ √(1 + a ^ 2) * √(1 + b ^ 2) := by
+    rw [← Real.sqrt_mul (by positivity)]
+    exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg (a - b)])
+  refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
+  have h1 := mul_le_mul_of_nonneg_left hab (mul_nonneg hs ht)
+  have h2 : s = 1 - t := by linarith
+  have e : (s * √(1 + a ^ 2) + t * √(1 + b ^ 2)) ^ 2 = s ^ 2 * (1 + a ^ 2) + t ^ 2 * (1 + b ^ 2)
+      + 2 * (s * t * (√(1 + a ^ 2) * √(1 + b ^ 2))) := by
+    rw [← ha, ← hb]; simp only [Real.sqrt_sq (Real.sqrt_nonneg _)]; ring
+  rw [e]
+  have : 1 + (s * a + t * b) ^ 2 = s ^ 2 * (1 + a ^ 2) + t ^ 2 * (1 + b ^ 2)
+      + 2 * (s * t * (1 + a * b)) := by rw [h2]; ring
+  linarith
+
+theorem fold_concave (e : E) : ConcaveOn ℝ Set.univ (fold e) := by
+  refine ⟨convex_univ, fun p _ q _ a b ha hb hab => ?_⟩
+  have := sqrt_convex (a := inner ℝ e p) (b := inner ℝ e q) ha hb hab
+  simp only [fold, inner_add_right, inner_smul_right, smul_eq_mul]
+  linarith
+
+/-- **Shortcuts past a wall.**  The wall's matter fades away on both sides, yet any two points at
+different depths have a shortcut. -/
+theorem fold_shortcut {e p q : E} (h : inner ℝ e p ≠ inner ℝ e q) :
+    HasShortcut (fold e) (lift (fold e) p) (lift (fold e) q) := by
+  refine shortcut_of_midpoint (fold_concave e) (by unfold fold; fun_prop) ?_
+  set a := inner ℝ e p
+  set b := inner ℝ e q
+  have hm : inner ℝ e (midpoint ℝ p q) = (a + b) / 2 := by
+    rw [midpoint_eq_smul_add, inner_smul_right, inner_add_right, invOf_eq_inv]; ring
+  change (-√(1 + a ^ 2) + -√(1 + b ^ 2)) / 2 < -√(1 + inner ℝ e (midpoint ℝ p q) ^ 2)
+  rw [hm]
+  have ha := Real.sq_sqrt (show 0 ≤ 1 + a ^ 2 by positivity)
+  have hb := Real.sq_sqrt (show 0 ≤ 1 + b ^ 2 by positivity)
+  have hab : 1 + a * b < √(1 + a ^ 2) * √(1 + b ^ 2) := by
+    rw [← Real.sqrt_mul (by positivity)]
+    refine Real.lt_sqrt_of_sq_lt ?_
+    have : 0 < (a - b) ^ 2 := by have := sub_ne_zero.mpr h; positivity
+    nlinarith
+  have : √(1 + ((a + b) / 2) ^ 2) < (√(1 + a ^ 2) + √(1 + b ^ 2)) / 2 := by
+    rw [Real.sqrt_lt' (by positivity)]
+    nlinarith
+  linarith
 
 /-! ## Positive energy bends it the right way -/
 
@@ -191,8 +283,9 @@ theorem bowl_shortcut {p q : E} (hpq : p ≠ q) :
 
 /-! ## The fence -/
 
-/-- **It cannot be tucked away.**  In this static flat setting, if no light ray sees negative
-energy and the sheet's height is bounded below (for example, flat far away), it is flat everywhere. -/
+/-- A sheet that never bends the wrong way, and whose height is bounded below, is level.  This covers
+a compact object: a sheet that settles to one and the same level in every direction.  It does not
+cover `fold`, whose two sides tilt. -/
 theorem flat_of_bounded {f : E → ℝ} (hf : ConcaveOn ℝ Set.univ f) {m : ℝ} (hm : ∀ x, m ≤ f x)
     (p q : E) : f p = f q := by
   have key : ∀ p q : E, f p ≤ f q := by
@@ -226,7 +319,7 @@ theorem flat_of_bounded {f : E → ℝ} (hf : ConcaveOn ℝ Set.univ f) {m : ℝ
   exact le_antisymm (key p q) (key q p)
 
 /-- The fence in terms of energy: no light ray sees negative energy, and the height is bounded
-below.  Then the sheet is flat, and there are no shortcuts. -/
+below.  Then the sheet is level, so there are no shortcuts (`no_shortcut_of_const`). -/
 theorem flat_of_rayEnergy_nonneg {f : E → ℝ} (hf : ContDiff ℝ 2 f)
     (h : ∀ x v, 0 ≤ rayEnergy f x v) {m : ℝ} (hm : ∀ x, m ≤ f x) (p q : E) : f p = f q := by
   refine flat_of_bounded ⟨convex_univ, fun p _ q _ a b ha hb hab => ?_⟩ hm p q

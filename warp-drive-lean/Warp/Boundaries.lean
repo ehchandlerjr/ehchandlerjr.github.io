@@ -72,9 +72,9 @@ theorem torsion_boundary {α c n : ℝ} (hα : 0 < α) (hn : 0 < n) :
 law at `X`.  Small waves of the field have kinetic coefficient `P' + 2 X P''` and gradient
 coefficient `P'`.  A light ray sees energy `P' s²`, with `s` the slope of the field along the ray. -/
 
-/-- **Healthy fields focus light.**  If the waves have positive kinetic and gradient coefficients
-(no ghost, no runaway growth), no light ray sees negative energy.  The kinetic condition alone is
-not enough: `ghostfree_not_enough`. -/
+/-- **No runaway growth, no negative energy.**  One line of algebra: the gradient coefficient and the
+light-ray energy are both multiples of `P'`.  The physics is in accepting those standard formulas.
+The kinetic condition alone is not enough: `ghostfree_not_enough`. -/
 theorem healthy_field_focuses {P₁ s : ℝ} (gradient : 0 < P₁) : 0 ≤ P₁ * s ^ 2 := by positivity
 
 /-- Negative energy without a ghost is possible, but then the waves grow without limit:

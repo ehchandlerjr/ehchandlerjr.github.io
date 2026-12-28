@@ -142,9 +142,9 @@ See `BOUNDARIES.md` for the map.
 |---|---|
 | Larger space flat; sheet thin, static, mirror-symmetric | used; general sheets are argued only locally in the literature |
 | Bending equals energy (`rayEnergy`) | Israel's junction condition, checked symbolically at a point; not derived in Lean |
-| Every light ray sees strictly positive energy | used; with zero energy a flat sheet has no shortcut |
+| Every light ray sees strictly positive energy | sufficient, not necessary: `fold_shortcut` has none in some directions. A level sheet has no shortcut: `no_shortcut_of_const` |
 | Signals exist that leave the sheet | physical input: gravity does in these models, matter and light do not |
-| Height bounded below (`flat_of_rayEnergy_nonneg`) | needed: `bowl_positive` is unbounded and bent |
+| Height bounded below (`flat_of_rayEnergy_nonneg`) | needed: the bowl and the fold are unbounded and bent |
 
 ## Thermodynamics: `Thermo/`
 
