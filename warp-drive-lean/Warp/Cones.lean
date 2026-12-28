@@ -26,6 +26,22 @@ them. -/
 def Reach (C : ∀ x, T x → Prop) (p q : E) : Prop :=
   ∃ γ, src γ = p ∧ tgt γ = q ∧ ∀ t, C _ (vel γ t)
 
+/-- **Two unrelated worlds, any identification `f` of their events.**  The first is faster
+exactly when some allowed path in it has no allowed counterpart joining the matching events.
+The worlds may differ in events, directions, paths and parameters. -/
+theorem beats_iff_unmatched_path {E₀ : Sort u} {T₀ : E₀ → Sort v} {P₀ : Sort w} {I₀ : Sort x}
+    (src₀ tgt₀ : P₀ → E₀) (pos₀ : P₀ → I₀ → E₀) (vel₀ : ∀ γ t, T₀ (pos₀ γ t))
+    (C : ∀ x, T x → Prop) (C₀ : ∀ x, T₀ x → Prop) (f : E → E₀) :
+    Causal.Beats (Reach src tgt pos vel C) (Reach src₀ tgt₀ pos₀ vel₀ C₀) f ↔
+      ∃ γ, (∀ t, C _ (vel γ t)) ∧
+        ∀ γ₀, src₀ γ₀ = f (src γ) → tgt₀ γ₀ = f (tgt γ) → ¬ ∀ t, C₀ _ (vel₀ γ₀ t) := by
+  constructor
+  · intro ⟨p, q, ⟨γ, hs, ht, hC⟩, hb⟩
+    subst hs ht
+    exact ⟨γ, hC, fun γ₀ h₁ h₂ h => hb ⟨γ₀, h₁, h₂, h⟩⟩
+  · intro ⟨γ, hC, h⟩
+    exact ⟨src γ, tgt γ, ⟨γ, rfl, rfl, hC⟩, fun ⟨γ₀, h₁, h₂, h'⟩ => h γ₀ h₁ h₂ h'⟩
+
 /-- Wider cones allow at least as much influence. -/
 theorem reach_mono {C C₀ : ∀ x, T x → Prop} (h : ∀ x d, C x d → C₀ x d) :
     Causal.Within (Reach src tgt pos vel C) (Reach src tgt pos vel C₀) :=

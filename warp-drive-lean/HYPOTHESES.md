@@ -27,8 +27,9 @@ Removed after the first draft, because they were hidden assumptions:
 | A relation "can influence" | Lets the question be asked | Parameter |
 | A second relation to compare with | "Faster" has a meaning | Definition; `Beats` is a comparison |
 | An identification of events between the two worlds | Same | Parameter. Counterexamples to leaving it implicit: `drift_fakes_speedup`, `clock_setting_fakes_speedup` |
-| A class `Adm` of admissible identifications | Makes the claim independent of labels | **Open choice**, kept symbolic |
+| A class `Adm` of admissible identifications | Makes the claim independent of labels | **Eliminated**: theorems describe the exact set `Beats r b` of identifications; any `Adm` can be chosen afterwards (`robustlyBeats_iff_subset`, `beats_relabel`) |
 | Transitivity of the comparison | No local speed-up implies no global one | **exact**: `local_to_global_iff_trans` |
+| Excluded middle | Speed-up is the same as "fails to carry influence to influence" | used, as an explicit hypothesis: `beats_iff_not_preserves` |
 | Double-negation elimination | "Does not beat" gives "within" | used: `within_of_not_beats` |
 
 Not assumed: reflexivity, no time loops, dimension, topology.
@@ -39,7 +40,7 @@ Not assumed: reflexivity, no time loops, dimension, topology.
 |---|---|---|
 | Directions `T x`, paths with positions and velocities | Influence comes from motion | Parameters |
 | A condition `C x` on directions | Light cones | Parameter |
-| Both worlds share events, directions and paths (`f = id`) | Speed-up requires tipped cones | used; **not yet generalized** |
+| Both worlds share events, directions and paths (`f = id`) | "Speed-up requires tipped cones" can be stated | Only for that corollary; the general form `beats_iff_unmatched_path` is **exact** and allows two unrelated worlds |
 | `Ω > 0` | Rescaling preserves cones | used |
 
 Not assumed: smoothness, linear directions, convex cones, `vel` being the derivative of `pos`.

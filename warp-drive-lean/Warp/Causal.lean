@@ -47,6 +47,37 @@ theorem RobustlyBeats.mono {Adm Adm' : (E → E₀) → Prop} {r : E → E → P
     RobustlyBeats Adm' r b :=
   fun f hf => h f (ha f hf)
 
+/-! ### No choice of `Adm` is ever needed
+
+`Beats r b` is itself a condition on identifications: the exact set of those under which `r` is
+faster.  Results can be stated about that set, and any choice of `Adm` made afterwards. -/
+
+/-- A robust speed-up for `Adm` says exactly that `Adm` lies inside the set `Beats r b`. -/
+theorem robustlyBeats_iff_subset {Adm : (E → E₀) → Prop} {r : E → E → Prop}
+    {b : E₀ → E₀ → Prop} : RobustlyBeats Adm r b ↔ ∀ f, Adm f → Beats r b f := Iff.rfl
+
+/-- The set is exactly the identifications that fail to carry influence to influence.
+Excluded middle is needed for this, so it is an explicit hypothesis. -/
+theorem beats_iff_not_preserves (em : ∀ a : Prop, a ∨ ¬ a) {r : E → E → Prop}
+    {b : E₀ → E₀ → Prop} {f : E → E₀} :
+    Beats r b f ↔ ¬ ∀ p q, r p q → b (f p) (f q) := by
+  refine ⟨fun h hp => not_beats_of_preserves hp h, fun h => ?_⟩
+  refine (em (Beats r b f)).elim id fun hn => (h fun p q hr => ?_).elim
+  exact (em (b (f p) (f q))).elim id fun hb => (hn ⟨p, q, hr, hb⟩).elim
+
+/-- The set does not depend on how events are named: relabelling the first world by `g` just
+composes identifications with `g`.  Only surjectivity of `g` is needed. -/
+theorem beats_relabel {E' : Sort v} (g : E' → E) (hg : ∀ p, ∃ p', g p' = p)
+    (r : E → E → Prop) (b : E₀ → E₀ → Prop) (f : E → E₀) :
+    Beats (fun p q => r (g p) (g q)) b (fun p => f (g p)) ↔ Beats r b f := by
+  constructor
+  · intro ⟨p, q, hr, hb⟩
+    exact ⟨g p, g q, hr, hb⟩
+  · intro ⟨p, q, hr, hb⟩
+    obtain ⟨p', rfl⟩ := hg p
+    obtain ⟨q', rfl⟩ := hg q
+    exact ⟨p', q', hr, hb⟩
+
 /-- "Does not beat" gives back "within" only if influence in `b` satisfies double-negation
 elimination.  Classical logic would hide this hypothesis. -/
 theorem within_of_not_beats {r b : E → E → Prop} (dne : ∀ p q, ¬¬ b p q → b p q)
