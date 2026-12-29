@@ -16,6 +16,7 @@ needs it. No `sorry`. Lean and Mathlib v4.37.1.
 - `ADSORPTION.md`: metal ions competing for a surface, one assumption at a time
 - `LAZAR.md`: the "element 115" propulsion claims tested against nuclear physics
 - `OLD_IDEAS.md`: old rivals of QCD, and a new test of "strong gravity"
+- `HIDDEN_FORCES.md`: how strong an undiscovered force could still be
 - `HYPOTHESES.md`: every assumption and the evidence that it is needed
 - `REVIEW.md`: comparison with the published literature
 
