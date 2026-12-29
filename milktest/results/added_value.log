@@ -1,0 +1,10 @@
+/home/user/ehchandlerjr.github.io/milktest/code/hazard.py:18: RuntimeWarning: invalid value encountered in scalar subtract
+  b = b + s * step; d = new - cur; cur, p, I = new, p2, I2
+/home/user/ehchandlerjr.github.io/milktest/code/added_value.py:28: RuntimeWarning: invalid value encountered in scalar subtract
+  b, d = b + s * st, new - cur; cur, p, I = new, p2, I2
+/home/user/ehchandlerjr.github.io/milktest/code/hazard.py:18: RuntimeWarning: invalid value encountered in scalar subtract
+  b = b + s * step; d = new - cur; cur, p, I = new, p2, I2
+/home/user/ehchandlerjr.github.io/milktest/code/added_value.py:28: RuntimeWarning: invalid value encountered in scalar subtract
+  b, d = b + s * st, new - cur; cur, p, I = new, p2, I2
+3731 fits; share p<=.05 0.059
+random controls 0.07

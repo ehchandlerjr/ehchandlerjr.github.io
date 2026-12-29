@@ -1,0 +1,27 @@
+outcome OUTCOME_A_clustered
+pair sequences 148610 tested 132015 | raw p<=.05: 0.0711 | all-control sequences: 0.0756 | maxT<=.05: 0 min maxT 0.735252949410118
+   random_056 > random_131 3/8 vs 3% p 0.0002 maxT 0.794
+   random_118 > random_131 3/8 vs 3% p 0.0002 maxT 0.866
+   epstein:document_release > random_131 3/8 vs 3% p 0.0002 maxT 0.941
+   fr:defense_department:rule > negotiation:iran 3/8 vs 4% p 0.0002 maxT 0.994
+   random_187 > random_131 3/8 vs 4% p 0.0002 maxT 0.996
+   random_118 > fr:interior_department:proposed_rule 6/8 vs 15% p 0.0002 maxT 0.999
+   random_118 > fr:corporation_for_national_and_community_service:notice 3/8 vs 4% p 0.0002 maxT 0.999
+   random_118 > fr:consumer_product_safety_commission:notice 6/8 vs 16% p 0.0002 maxT 1.000
+   random_116 > personnel:departure_announced_senior_official 2/7 vs 2% p 0.0002 maxT 1.000
+   random_187 > fr:interior_department:rule 4/8 vs 8% p 0.0002 maxT 1.000
+   random_118 > fr:national_aeronautics_and_space_administration:notice 6/8 vs 17% p 0.0002 maxT 1.000
+   epstein:executive_statement > fr:securities_and_exchange_commission:rule 5/8 vs 13% p 0.0002 maxT 1.000
+triple sequences 97290 tested 81045 | raw p<=.05: 0.0689 | all-control sequences: 0.118 | maxT<=.05: 0 min maxT 0.8928214357128574
+   ctl_awards_show > evacuation > leader_meeting 2/7 vs 2% p 0.0002 maxT 0.928
+   ctl_mcdonalds_launch > negotiation > posts 4/8 vs 6% p 0.0002 maxT 0.960
+   ctl_awards_show > evacuation > foreign_trip 2/7 vs 2% p 0.0002 maxT 0.981
+   ctl_awards_show > evacuation > market_oil 2/7 vs 2% p 0.0002 maxT 0.997
+   ctl_movie_release > ctl_sports_final > disaster_declaration 4/8 vs 9% p 0.0002 maxT 1.000
+   ctl_mcdonalds_launch > economic_release > talks_failed 3/8 vs 4% p 0.0004 maxT 0.988
+   ctl_mcdonalds_launch > presidential_document > talks_failed 3/8 vs 4% p 0.0004 maxT 0.995
+   ctl_awards_show > evacuation > leader_call 2/7 vs 2% p 0.0004 maxT 0.998
+   ctl_awards_show > evacuation > personnel 2/7 vs 3% p 0.0004 maxT 1.000
+   us_buildup > rollcall_house > epstein 6/8 vs 24% p 0.0004 maxT 1.000
+   ctl_movie_release > attack_on_us_forces > us_buildup 4/8 vs 7% p 0.0006 maxT 0.979
+   us_buildup > disaster_declaration > control_dairy 3/8 vs 4% p 0.0006 maxT 0.990

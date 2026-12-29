@@ -8,9 +8,11 @@ R = pathlib.Path(__file__).resolve().parents[1]; D0, D1 = date(2025, 1, 20), dat
 ix = lambda d: (date.fromisoformat(d) - D0).days
 rd = lambda p: csv.DictReader((gzip.open if p.endswith("gz") else open)(R / p, "rt", encoding="utf-8"))
 ser, ends, starts, holes, events = collections.defaultdict(collections.Counter), {}, {}, {}, []
+example = {}
 def put(name, fam, d, row=None, src=""):
     if not d or not (0 <= ix(d) < N): return
-    ser[(name, fam)][ix(d)] += 1
+    ser[(name, fam)][ix(d)] += 1; r = row or globals().get("x")  # x is the row being read in the loops below
+    if isinstance(r, dict) and r.get("source_url") and (name, d) not in example: example[(name, d)] = (" ".join(r["description"].split())[:260], r["source_url"])
     if row: events.append([d, name, fam, src, row.get("actor", ""), " ".join(row["description"].split())[:300], row["source_url"], row.get("source_url_2", ""), row["confidence"]])
 def cov(fam, a=None, b=None, hole=()): starts[fam], ends[fam], holes[fam] = a, b, hole
 doj_start, vetoed = None, set()
@@ -44,7 +46,7 @@ for f in ("iran", "strikes_other"):
         if not d: continue
         c = "Iran" if f == "iran" else x["country"]; put(t, "military" if t == "us_strike" else t, d, x, f); put(f"{t}:{slug(c)}", "military" if t == "us_strike" else t, d)
         if t in ("negotiation", "ceasefire") and re.search("cancel|collaps|breakdown|refus|reject|suspend|postpone|expired|stalled", x["subtype"]): put("talks_failed", "talks_failed", d)
-for x in rd("data/clean/boat_strikes_militarytimes.csv"): x["confidence"] = "high: two sources"; x["description"] = x["text"]; put("us_strike", "military", x["date"], x, "boats"); put("us_strike:boats", "military", x["date"])
+for x in rd("data/clean/boat_strikes_militarytimes.csv"): x["confidence"] = "medium: one published list per row"; x["description"] = x["text"]; put("us_strike", "military", x["date"], x, "boats"); put("us_strike:boats", "military", x["date"])
 O = json.loads((R / "data/clean/outcomes.json").read_text())
 for k in ("A_primary", "A_loose", "A_quiet30"):
     for x in O[k]: put("OUTCOME_" + k, "military", x[0])
@@ -116,6 +118,8 @@ with open(R / "results/series_key.csv", "w", newline="") as f:
     for i, k in enumerate(allk): w.writerow([f"S{i:04d}", *k, int(k[1].startswith(("ctl_", "control_")) or k[0] in ("news_dairy_burst", "news_mcdonalds_burst")), int(X[i].sum()), sum(ser[k].values()) if k in ser else int(X[i].sum()), int(C[i].sum())])
 with gzip.open(R / "data/clean/core_events.csv.gz", "wt", newline="", encoding="utf-8") as f:
     w = csv.writer(f); w.writerow("date series family source actor description source_url source_url_2 confidence".split()); w.writerows(sorted(events))
+with gzip.open(R / "data/clean/series_examples.csv.gz", "wt", newline="", encoding="utf-8") as f:  # one sourced example per series and day, for timelines
+    w = csv.writer(f); w.writerow("series date description source_url".split()); w.writerows([a, b, *v] for (a, b), v in sorted(example.items()))
 fams = sorted({k[1] for k in allk if k[1] != "ctl_random"}); mon = [(D0 + timedelta(i)).strftime("%Y-%m") for i in range(N)]
 with open(R / "results/coverage_matrix.csv", "w", newline="") as f:
     w = csv.writer(f); M = sorted(set(mon)); w.writerow(["family"] + M)

@@ -1,0 +1,40 @@
+tests 40,920; false-positive rate on independent AR series 0.047; raw p<=.05 0.061; survive BY: 30, of which at nonzero lag 1
+        scale                  first                  second  lag       r    n         p_raw          p_BY
+25040   daily           sp500_change              vix_change    0 -0.8576  482  4.427481e-79  2.028517e-73
+8814    daily         gdelt_us_fight  gdelt_force_against_us    0  0.6147  682  5.400915e-58  1.237255e-52
+26687   daily            n_fr_notice               n_fr_rule    0  0.4176  701  2.021722e-28  3.087607e-23
+27114   daily              n_fr_rule      n_fr_proposed_rule    0  0.4115  701  1.202489e-27  1.377346e-22
+26748   daily            n_fr_notice      n_fr_proposed_rule    0  0.3987  701  4.760537e-26  4.362223e-21
+28151   daily  n_control_post_office                  n_bill    0  0.3879  701  9.591716e-25  7.324314e-20
+28334   daily      n_rollcall_senate                  n_bill    0  0.3480  701  3.151344e-20  2.062622e-15
+7289    daily       gdelt_us_assault  gdelt_force_against_us    0  0.3491  682  7.789771e-20  4.461250e-15
+28273   daily       n_rollcall_house                  n_bill    0  0.3141  701  9.010981e-17  4.587240e-12
+24491   daily             oil_change           ust10y_change    0  0.3801  469  1.833203e-16  8.399093e-12
+39448  weekly           sp500_change              vix_change    0 -0.8007   99  1.631547e-15  6.795613e-11
+32266  weekly         gdelt_us_fight  gdelt_force_against_us    0  0.7737   97  2.542822e-14  9.708600e-10
+5459    daily        gdelt_us_coerce        gdelt_us_consult    0 -0.2634  682  6.014931e-12  2.119870e-07
+26809   daily            n_fr_notice                   n_doj    0  0.2581  701  8.338271e-12  2.728788e-07
+7045    daily       gdelt_us_assault        gdelt_us_consult    0 -0.2563  682  2.164556e-11  6.611492e-07
+27175   daily              n_fr_rule                   n_doj    0  0.2451  701  8.559862e-11  2.451143e-06
+17964   daily         news_us_strike               news_iran    0  0.2473  642  3.703537e-10  9.981357e-06
+10278   daily       gdelt_us_consult  gdelt_force_against_us    0 -0.2335  682  1.083421e-09  2.749381e-05
+8570    daily         gdelt_us_fight        gdelt_us_consult    0 -0.2331  682  1.140162e-09  2.749381e-05
+27480   daily     n_fr_proposed_rule                   n_doj    0  0.2225  701  3.833805e-09  8.782575e-05
+       scale              first  second  lag       r    n     p_raw      p_BY
+28335  daily  n_rollcall_senate  n_bill    1  0.1819  700  0.000001  0.024795
+
+Epstein, strongest
+        scale                   first             second  lag       r    n     p_raw      p_BY
+30193  weekly  gdelt_us_force_posture       news_epstein    6  0.4195   85  0.000110  0.941517
+17824   daily            news_epstein  n_rollcall_senate  -18  0.1546  624  0.000113  0.941517
+36073  weekly            news_epstein      ust10y_change    0 -0.3336   93  0.001295  1.000000
+17796   daily            news_epstein   n_rollcall_house   15 -0.1240  642  0.001672  1.000000
+8893    daily          gdelt_us_fight       news_epstein   18 -0.1260  607  0.001900  1.000000
+35963  weekly            news_epstein        trump_posts   -2  0.3226   91  0.002088  1.000000
+17049   daily            news_epstein         news_dairy    0 -0.1200  642  0.002354  1.000000
+36189  weekly            news_epstein              n_doj    8 -0.3180   90  0.002558  1.000000
+5764    daily         gdelt_us_coerce       news_epstein    0  0.1207  624  0.002561  1.000000
+15570   daily  gdelt_force_against_us       news_epstein  -15 -0.1198  624  0.002775  1.000000
+17153   daily            news_epstein        trump_posts  -18  0.1188  624  0.002993  1.000000
+17869   daily            news_epstein  n_rollcall_senate   27 -0.1166  642  0.003136  1.000000
+controls: raw rate 0.065 survive BY 1

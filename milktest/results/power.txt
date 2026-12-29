@@ -1,0 +1,37 @@
+To pass maxT a series needs z >= 5.80; to pass minP, raw p < 0.0001
+  lag 0-1: 141 of 515 series could not pass maxT even with a perfect record; minP 89
+  lag 1-3: 171 of 515 series could not pass maxT even with a perfect record; minP 104
+  lag 1-7: 277 of 515 series could not pass maxT even with a perfect record; minP 192
+  lag 1-14: 377 of 515 series could not pass maxT even with a perfect record; minP 288
+  lag 1-30: 461 of 515 series could not pass maxT even with a perfect record; minP 385
+  lag 1-60: 507 of 515 series could not pass maxT even with a perfect record; minP 476
+  lag 1-90: 508 of 515 series could not pass maxT even with a perfect record; minP 500
+   | 0.05 | one test, p<=.05 | 3 | 0.056 | 0.111 | 0.264 | 0.609 | 6.48
+   | 0.05 | maxT | 5 | 0.001 | 0.004 | 0.024 | 0.158 | 9.94
+   | 0.05 | minP | 6 | 0.0 | 0.001 | 0.005 | 0.054 | 11.56
+   | 0.1 | one test, p<=.05 | 4 | 0.092 | 0.205 | 0.507 | 0.927 | 4.14
+   | 0.1 | maxT | 8 | 0.0 | 0.001 | 0.009 | 0.194 | 7.32
+   | 0.1 | minP | 7 | 0.001 | 0.004 | 0.039 | 0.387 | 6.56
+   | 0.2 | one test, p<=.05 | 6 | 0.118 | 0.335 | 0.842 | 1.0 | 2.9
+   | 0.2 | maxT | 11 | 0.0 | 0.0 | 0.02 | 1.0 | 4.66
+   | 0.2 | minP | 9 | 0.002 | 0.015 | 0.225 | 1.0 | 4.02
+   | 0.3 | one test, p<=.05 | 7 | 0.261 | 0.665 | 0.999 | n/a (over 100%) | 2.2
+   | 0.3 | maxT | impossible | 0.0 | 0.0 | 0.0 | n/a (over 100%) | none
+   | 0.3 | minP | 11 | 0.001 | 0.02 | 0.659 | n/a (over 100%) | 3.12
+   | 0.5 | one test, p<=.05 | 10 | 0.391 | 1.0 | n/a (over 100%) | n/a (over 100%) | 1.74
+   | 0.5 | maxT | impossible | 0.0 | 0.0 | n/a (over 100%) | n/a (over 100%) | none
+   | 0.5 | minP | impossible | 0.0 | 0.0 | n/a (over 100%) | n/a (over 100%) | none
+   | 0.7 | one test, p<=.05 | 12 | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | 1.42
+   | 0.7 | maxT | impossible | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | none
+   | 0.7 | minP | impossible | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | none
+   | 0.95 | one test, p<=.05 | impossible | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | none
+   | 0.95 | maxT | impossible | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | none
+   | 0.95 | minP | impossible | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | n/a (over 100%) | none
+epstein detectable at ['0-1']
+epstein:document_release detectable at ['0-1', '1-3', '1-7', '1-14']
+control_dairy detectable at ['0-1', '1-3', '1-7', '1-14']
+mcdonalds_launch detectable at ['0-1', '1-3', '1-7']
+control_post_office detectable at ['0-1', '1-3']
+us_buildup detectable at ['0-1', '1-3', '1-7']
+attack_on_us_forces detectable at ['0-1', '1-3', '1-7']
+talks_failed detectable at ['0-1', '1-3', '1-7', '1-14', '1-30']
