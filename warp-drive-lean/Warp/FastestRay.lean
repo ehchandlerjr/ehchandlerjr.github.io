@@ -14,7 +14,7 @@ import Mathlib.Analysis.Matrix.Normed
 
 Follow one light ray with parameter `s`.  Rays starting next to it from a common front spread apart or
 come together at a rate `θ s`.  The ray can be the fastest route only while `θ` stays finite: once
-neighbouring rays cross, a quicker route exists.
+neighbouring rays cross, a quicker route exists.  The converse fails: a distant route may win first.
 
 `r s` is the focusing strength of the geometry along the ray (the Ricci curvature in the direction of
 the ray).  No law of gravity is assumed: `r` is geometry.  A law enters only when a limit on energy is
@@ -63,7 +63,7 @@ structure Front (n : ℝ) (r θ : ℝ → ℝ) (I : Set ℝ) : Prop where
 
 /-! ## 2. A shortcut from door to door -/
 
-/-- **A finite shortcut needs a finite stretch of negative `r`.**  If the front leaves flat or closing
+/-- **Beating the neighbours between two doors needs a negative stretch.**  If the front leaves flat or closing
 and arrives opening, the total of `r` over that stretch is negative, by at least the opening rate. -/
 theorem door_to_door {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (h : Front n r θ (Icc 0 L))
     (start : θ 0 ≤ 0) : ∫ s in (0 : ℝ)..L, r s ≤ -θ L := by
@@ -209,7 +209,7 @@ theorem forever_total (hr : Continuous r) (ir : Integrable r) (h : Front n r θ 
     integral_nonneg fun s => div_nonneg (sq_nonneg _) h.dim.le
   linarith
 
-/-- **And if the total is exactly zero, nothing happens along it at all.** -/
+/-- **And if the total is not negative, there is no net focusing anywhere along it.** -/
 theorem forever_rigid (hr : Continuous r) (ir : Integrable r) (h : Front n r θ univ)
     (h0 : 0 ≤ ∫ s, r s) : θ = 0 ∧ r = 0 := by
   have hn := h.dim
@@ -279,12 +279,12 @@ theorem Limited.total_nonneg (hr : Continuous r) (ir : Integrable r) (h : Limite
   filter_upwards [eventually_gt_atTop 0] with L hL
   exact h _ (wide_test hL)
 
-/-- **However weak the limit, a ray that is fastest for ever has nothing on it.** -/
+/-- **However weak the limit, a ray that is fastest for ever has `r = 0` throughout.** -/
 theorem Limited.no_forever_fastest (hr : Continuous r) (ir : Integrable r) (h : Limited κ r)
     (front : Front n r θ univ) : r = 0 :=
   (forever_rigid hr ir front (h.total_nonneg hr ir)).2
 
-/-- **The bill comes nearby.**  A door-to-door shortcut under such a limit needs positive `r` outside the
+/-- **The bill.**  An opening front between two doors under such a limit needs positive `r` outside the
 stretch, wherever a weight that is `1` on the stretch reaches: at least the opening rate less
 `κ ∫ g'²`. -/
 theorem Limited.payback {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (h : Limited κ r)
@@ -299,7 +299,25 @@ theorem Limited.payback {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (h : Limite
   rw [h3] at h1
   linarith
 
-/-- **Finite shortcuts survive.**  For every strength `κ > 0`, some profile obeys the limit, is zero
+/-- **Over the whole ray the bill is paid in full**, whatever the strength of the limit. -/
+theorem Limited.full_payback {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (ir : Integrable r)
+    (h : Limited κ r) (front : Front n r θ (Icc 0 L)) (start : θ 0 ≤ 0) :
+    θ L ≤ ∫ s in (Icc 0 L)ᶜ, r s := by
+  have h1 := h.total_nonneg hr ir
+  have h2 := door_to_door hL hr front start
+  rw [← integral_add_compl measurableSet_Icc ir, integral_Icc_eq_integral_Ioc,
+    ← intervalIntegral.integral_of_le hL] at h1
+  linarith
+
+/-- **So with nothing positive outside the doors, no such shortcut exists**, whatever the strength. -/
+theorem Limited.flat_outside {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (ir : Integrable r)
+    (h : Limited κ r) (front : Front n r θ (Icc 0 L)) (start : θ 0 ≤ 0)
+    (out : ∀ s ∉ Icc 0 L, r s ≤ 0) : θ L ≤ 0 :=
+  (h.full_payback hL hr ir front start).trans
+    (setIntegral_nonpos measurableSet_Icc.compl fun s hs => out s hs)
+
+/-- **An opening front survives.**  This is necessary for a shortcut, not sufficient: no arrival times
+are compared.  For every strength `κ > 0`, some profile obeys the limit, is zero
 outside a bounded stretch, and still lets a front leave flat and arrive opening. -/
 theorem finite_survives (hκ : 0 < κ) (hn : 0 < n) : ∃ r θ : ℝ → ℝ, Continuous r ∧
     HasCompactSupport r ∧ Limited κ r ∧ Front n r θ (Icc 0 1) ∧ θ 0 = 0 ∧ 0 < θ 1 := by
@@ -369,7 +387,7 @@ theorem finite_survives (hκ : 0 < κ) (hn : 0 < n) : ∃ r θ : ℝ → ℝ, Co
 
 /-! ## 5. What has to fail -/
 
-/-- **What a ray that is fastest for ever costs.**  Either nothing at all happens along it, or the total
+/-- **What a ray that is fastest for ever costs.**  Either `r = 0` all along it, or the total
 of `r` is strictly negative and no limit of this kind holds, whatever its strength. -/
 theorem what_must_fail (hr : Continuous r) (ir : Integrable r) (front : Front n r θ univ) :
     r = 0 ∨ (∫ s, r s < 0 ∧ ∀ κ, ¬ Limited κ r) := by
@@ -391,8 +409,8 @@ theorem extra_must_pay {matter extra : ℝ → ℝ} (hr : Continuous r) (ir : In
     exact integral_congr_ae (.of_forall fun s => by simp only [law s]; ring)
   linarith
 
-/-- **Geometry alone does not forbid it.**  The profile `r = -n / (1 + s²)²` lets a ray stay fastest
-for ever.  With `n = 2` this is the curvature met by a light ray going straight through Ellis's
+/-- **Geometry alone does not forbid it.**  The profile `r = -n / (1 + s²)²` lets a front exist
+along the whole ray.  With `n = 2` this is the curvature met by a light ray going straight through Ellis's
 wormhole. -/
 theorem forever_possible (hn : 0 < n) : ∃ r θ : ℝ → ℝ, Continuous r ∧ Integrable r ∧
     Front n r θ univ ∧ r ≠ 0 := by

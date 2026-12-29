@@ -166,11 +166,20 @@ See `BOUNDARIES.md` for the map.
 | Neighbouring straight rays obey `B' = -B² - R` | geometry; taken as the starting point, not derived from a metric in Lean |
 | The front has no twist | used (`focusing_rule`); true of wavefronts |
 | A fastest ray never crosses its neighbours, so a front exists along it | known, not proved here |
-| The front leaves flat and arrives opening (`door_to_door`) | Olum's definition of superluminal travel gives this |
+| The front leaves flat and arrives opening (`door_to_door`) | Olum's definition gives only "arrives not closing"; strict opening, or his generic condition, is extra |
 | `r` is continuous with a finite total | used for the "for ever" theorems |
 | The limit holds at every length (`Limited`) | hypothesis; proposed for quantum fields only over short lengths |
+| Beating light going around flat surroundings forces a ray that is fastest for ever | known type of argument, not in Lean |
 | No law of gravity | none used; `extra_must_pay` names what another law must supply |
 | Not vacuous | `forever_possible`, `finite_survives` |
+
+## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Every point can be reached from every other | used. Without it, infinitely many routes can have no best time |
+| Travel times do not depend on when the trip starts | built into `w`; a real limitation for moving devices |
+| Steps reversible with positive rates (`detailed_balance_iff`) | used |
 
 ## Thermodynamics: `Thermo/`
 

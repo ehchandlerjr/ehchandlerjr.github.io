@@ -12,8 +12,9 @@ is not the same as possible.
 | Twisting spacetime (Einstein-Cartan) | Below about 10^32 K | Above it | `torsion_boundary` proves the crossing point; the formulas for spin and hot matter are assumed |
 | Any theory with the reshaping symmetry, one space dimension: its number `a` | `a < 0`: an infinite battery. `a = 0`: no negative energy at all | `a > 0`: negative energy unavoidable, with an exact limit | `Theory.number_nonneg`, `nonneg_of_zero`, `exists_negative`, `limit`, `limit_sharp`, proved |
 | How long a bubble's deepest negative energy lasts, any shape (`C`: the theory's strength) | Longer than about `3 C^(1/4) √(Planck length × R / v)`: for radius 100 m and one simple free field, 2e-16 m of light travel | Shorter flickers, or a theory with far larger `C` | `duration_allowed`, proved from an assumed limit on density held for a time |
-| A light ray that stays fastest for ever, any law of gravity | Any limit of the light-ray kind, however weak, unless nothing at all happens along the ray | No such limit, and a strictly negative total | `what_must_fail`, proved |
-| A shortcut between two doors a finite distance apart, any law of gravity | Nothing negative between the doors | A negative stretch between them, with positive energy close by. No limit of that kind is strong enough to forbid it | `door_to_door`, `finite_survives`, `payback`, proved |
+| A light ray that stays fastest for ever, any law of gravity | Any limit of the light-ray kind, however weak, unless `r = 0` all along the ray | No such limit, and a strictly negative total | `what_must_fail`, proved |
+| A signal that beats its neighbours between two doors, any law of gravity | Nothing negative between the doors; or no positive focusing outside them to pay it back, if any limit of that kind holds | A negative stretch paid back outside | `door_to_door`, `flat_outside`, `finite_survives`, proved |
+| Time machines from shortcuts, unchanging network | Clocks can be reset so that nothing arrives before it leaves | A round trip with negative total, for example two shortcuts close together | `no_time_machine_iff`, `two_shortcuts`, proved |
 | Quantum negative energy | Walls thicker than about 100 Planck lengths (times speed over c), for the Alcubierre shape | Thinner walls | Known estimate (Pfenning and Ford) |
 | Extra dimension, our space a sheet in it (gravity signals only) | Compact object: sheet level in every direction far away, static, flat larger space, no negative energy | **Shortcuts proved to exist** past a straight wall of matter, or wherever energy is positive everywhere | `fold_shortcut`, `shortcut_of_positive_energy`, `flat_of_rayEnergy_nonneg` |
 | Extra dimension, size against trip length | Nothing | The saving is tiny but not zero for trips much longer than the dimension's curvature length | Rough estimate |
@@ -110,44 +111,59 @@ neither permits nor rules out faster than light in general.
 
 ## The light-ray question
 
-`Warp/FastestRay.lean`. Follow one light ray. Rays starting beside it spread apart or come together at a
-rate `θ`. The ray can be the fastest route only while it does not cross its neighbours (known; Olum,
-gr-qc/9805003, uses this). Let `r` be how strongly the geometry focuses light along the ray. **No law of
-gravity is used**, only the geometry of neighbouring straight rays (`focusing_rule`).
+`Warp/FastestRay.lean`. **Beating the light next to you is not the same as beating light that goes around.**
+The second is what faster than light usually means.
 
-The answer depends on what is meant by a shortcut.
+Follow one light ray. Rays starting beside it spread apart or come together at a rate `θ`. The ray can be the
+fastest route only while it does not cross its neighbours (known; used by Olum, gr-qc/9805003). Let `r` be how
+strongly the geometry focuses light along the ray. **No law of gravity is used**, only the geometry of
+neighbouring straight rays (`focusing_rule`). So `r` is focusing, not energy, until a law links them.
 
-| | Between two doors | Fastest for ever, in both directions |
+| | Beats neighbouring rays between two doors | Fastest for ever, in both directions |
 |---|---|---|
-| Needs | A negative total of `r` between the doors (`door_to_door`) | A negative total along the whole ray, or nothing happening at all (`forever_rigid`) |
-| Does a limit on negative energy forbid it? | **No**, however strong the limit (`finite_survives`) | **Yes**, however weak the limit (`no_forever_fastest`) |
-| The price | Positive energy nearby (`payback`) | Every limit of this kind must fail (`what_must_fail`) |
+| Needs | A negative total of `r` between the doors, if it arrives opening (`door_to_door`) | A strictly negative total along the whole ray, or `r = 0` throughout (`forever_rigid`) |
+| Does a limit on `r` forbid it? | Only if no positive focusing outside pays it back (`flat_outside`). With payback, this test alone does not forbid it for any `κ > 0` (`finite_survives`), but the effect in our example shrinks with `κ` | Yes, however weak the limit (`no_forever_fastest`) |
 
-A "limit" here means `∫ r g² ≥ -κ ∫ g'²` for every smooth weight `g`, with any strength `κ`. Freivogel and
-Krommydas proposed this form for quantum fields with gravity (1807.03808, eq. 37). They propose it
-only for stretches shorter than the curvature of space, and the "for ever" column needs it at every length.
+A "limit" here means `∫ r g² ≥ -κ ∫ g'²` for every smooth weight `g`. For a finite limit, the payback comes within a
+distance of about `2κ/θ` of the doors, `θ` the opening rate (`payback`), and in full over the whole ray (`full_payback`).
 
-Neither column is empty: `forever_possible` gives a ray that stays fastest for ever. Its profile is the one a
-light ray meets going straight through Ellis's wormhole.
+**In ordinary surroundings the first column leads to the second.** Suppose space is flat and empty away from
+the device, spacetime is complete and has no time machines or edges, and the signal beats light going
+around. Then the head start stays the same however far away the trip begins and ends, so the fastest rays between more and more
+distant points must keep using the device. In the limit there is a ray that is fastest for ever, and
+the right-hand column applies. This is a known type of argument (Penrose, Sorkin and Woolgar, gr-qc/9301015; Gao and Wald); **it is
+not in Lean.**
 
-**What would have to fail for a shortcut that lasts for ever.** One of these:
+**So a shortcut that beats light going around needs one of these:**
 
-1. The limit on negative energy, at every strength. On a fixed curved background, quantum fields are known
-   to break even the averaged version (Urban and Olum, 1002.4689). With gravity responding properly no
-   violation is known to us, and it is conjectured that there is none (Graham and Olum, 0705.3193). It is proved for
-   one simple field when curvature is small (Kontou and Olum, 1507.00297).
-2. The link between energy and geometry. In another law of gravity the extra terms must then have a negative
-   total themselves (`extra_must_pay`).
-3. The ray is not complete: it ends, or began, at an edge of spacetime.
-4. The total does not converge, as when something is met again and again along the ray.
+1. **Every such limit fails.** In fact it is enough to break the weaker rule that the total along a complete
+   fastest ray is not negative. That rule is conjectured to hold when gravity responds
+   properly (Graham and Olum, 0705.3193).
+   - It is broken on some fixed curved backgrounds (Urban and Olum, 1002.4689).
+   - A related result is proved for one simple field, as a small disturbance of a slightly curved background that has no
+     negative energy itself (Kontou and Olum, 1507.00297).
+   - Fields coupled directly to curvature can break it at Planck-scale values. Whether a self-consistent version
+     holds for them is open (same paper).
+2. **Another law of gravity**, whose extra terms then have a negative total themselves (`extra_must_pay`).
+3. **`r = 0` all along the fastest ray.** Then nothing focuses, and a finer condition is needed to exclude it.
+4. **No fastest ray exists**, because spacetime has edges, holes or time machines.
+5. **The ray is incomplete, the total does not converge, or `r` is not a continuous function** (thin shells).
+6. **Signals do not follow the light of one spacetime**, as with the extra-dimension sheet above.
+7. **The device never ends**, or its surroundings are not flat.
 
-**For doors a finite distance apart there is no such obstacle.** What is not shown is that a real field can supply
-the negative stretch, or that a whole spacetime can be built around it. A profile along one ray is not a device.
-Freivogel and Krommydas estimate that their limit keeps the effect small.
+**Known example of the first column:** between the plates of a Casimir device light rays spread apart, and the
+middle ray beats its neighbours (Olum). The plates' own mass was left out, and it is not shown that this beats light going around.
 
-These arguments are the classical focusing arguments (Raychaudhuri, Penrose, Tipler, Borde, Olum). What we
-add is a checked version with no law of gravity, and the comparison of the two columns. We have not searched
-for earlier versions of that comparison.
+**The proposed limit.** Freivogel and Krommydas (1807.03808, eq. 37) propose a limit of this form for quantum
+fields with gravity. It relies on a shortest length; without one, there is no limit over a finite stretch. They
+propose it only for fastest rays and regions small against the curvature, and expect it to fail over long
+distances near an evaporating black hole. It is a proposal, not a theorem.
+
+**Example of the second column:** `forever_possible` gives a front along a whole ray. Its profile is the one met going straight through
+Ellis's wormhole. A profile along one ray is not a device.
+
+These are the classical focusing arguments (Raychaudhuri, Penrose, Tipler, Borde, Olum). What we add is a
+checked version with no law of gravity.
 
 ## Is string theory, M-theory or K-theory useful here?
 
@@ -157,16 +173,43 @@ for earlier versions of that comparison.
 - It gives the periodic table of topological insulators for electrons that do not interact (Kitaev, 0901.2686).
   Such materials are observed, for example Bi2Se3.
 - It cannot set the sizes here: `κ` and `r` vary continuously, and K-theory is blind to continuous change.
-- For adsorption on surfaces it may matter. Calculations suggest that the surface electrons of Bi2Se3
-  change how strongly CO and O2 bind to a gold layer on it (Chen and others, Phys. Rev. Lett. 107, 056804). Experiments are fewer.
+- For adsorption, K-theory can say that certain surface electrons must exist. It does not predict binding. Separate
+  calculations suggest those electrons matter: oxygen binds more strongly to Au, Ag, Cu, Pt and Pd clusters on
+  Bi2Se3, though that does not always make a better catalyst (Xiao and others, 1509.02484).
 
-**String theory: borrow results, do not assume it.** It has not been confirmed by experiment. Two parts bear on this map:
-- *A test for other laws of gravity.* Changing how gravitons interact at short distance generally lets signals
-  arrive early. Repairing this takes an infinite tower of new heavy particles, as string theory has (Camanho, Edelstein,
-  Maldacena and Zhiboedov, 1407.5597).
-- *Extra dimensions.* The sheet model above came from that work, but our theorems use only geometry.
+**String theory: borrow results, do not assume it.** It has not been confirmed by experiment.
+- *A test for other laws of gravity.* In weakly coupled gravity, extra short-distance terms in how gravitons interact
+  let signals arrive early. Particles of spin 2 or less cannot repair this; an infinite tower of heavier, higher-spin ones can,
+  as in string theory (Camanho, Edelstein, Maldacena and Zhiboedov, 1407.5597).
+- *Holography.* In that setting signals through the interior should not beat signals along the edge, which is a
+  shortcut theorem of the same kind (same paper, section 5). Not used here yet.
+- *Extra dimensions.* The sheet model was motivated by string theory, but our theorems use only geometry.
 
-**M-theory:** nothing we need from it yet. Its extra dimension is already covered by the sheet theorems.
+**M-theory:** nothing we use. Our sheet theorems do not cover it: they assume one extra dimension and a flat larger space.
+
+## Does unusual mathematics earn a place?
+
+The test: it must prove something, or expose a hidden assumption, that the usual tools did not. We tried one.
+
+**Path costs (min-plus algebra): yes.** `Trunk/Clock.lean` has points, steps and a number on each step, and nothing
+else. One theorem about round trips gives:
+- *Time machines.* Shortcuts make one exactly when some round trip arrives before it left. Otherwise clocks can be reset so that nothing
+  arrives before it leaves (`no_time_machine_iff`). One shortcut is harmless if every way back takes at least as
+  long as the time it saves (`one_shortcut`). Two can be enough (`two_shortcuts`). This assumes travel times that do not change,
+  and that every place can be reached from every other.
+- *Chemistry.* The condition for reaction rates to fit an equilibrium, due to Wegscheider, and to Kolmogorov
+  for Markov chains (`Thermo/Cycles.lean`).
+
+The mathematics is old (shortest paths with no negative cycle). Stating both as one theorem is what we add; we have not
+searched properly for earlier versions.
+
+| Other candidates | Known use nearby | Worth trying here? |
+|---|---|---|
+| Galois connections | "Assume more, allow less" is one. So is "everything that cannot signal to this region" (Casini, gr-qc/0205013, without that name) | Yes: which regions a shortcut merges |
+| Formal concept analysis | Already used to compare more than 44 theories of spacetime and gravity (Espinosa Aldama and Casanueva López, Theoria 2023) | Yes: run it on the table at the top, to show gaps |
+| Order theory (domains) | Spacetime rebuilt from cause and effect alone (Martin and Panangaden, gr-qc/0407094) | Yes: shortcuts with no geometry assumed |
+| Operads, open networks | Reaction networks built from parts (Baez and Pollard, 1704.02051) | Perhaps: joining devices together |
+| Lambek calculus, Bayesian hypergraphs | none looked for | No clear question for them yet |
 
 ## Which theories are still credible
 
