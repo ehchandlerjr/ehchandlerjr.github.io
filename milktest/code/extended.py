@@ -48,7 +48,7 @@ for i, k in enumerate(names): X[i, list(S[k])] = 1; C[i, :max(0, ix(doj0))] = k 
 wd = np.array([(D0 + timedelta(i)).weekday() for i in range(N)]); st = wd + 7 * rec; adm = np.zeros(N, np.int64); adm[ix("2021-01-20"):] = 1; adm[ix("2025-01-20"):] = 2
 rng = np.random.default_rng(20250120); pick = rng.choice(len(names), 60); Z = np.stack([sim_segments(np.flatnonzero(X[p]), st, adm, 1, 500 + j, 1)[0] for j, p in enumerate(pick)]); names += [f"random_{j}" for j in range(60)]; X = np.vstack([X, Z]); C = np.vstack([C, np.ones_like(Z)])
 ctl = [k.startswith(("control_", "mcd", "movie", "sports", "awards", "product", "full_moon", "random")) for k in names]; out = []
-ofile = open(R / "results/extended_scan.csv", "w", newline=""); w = csv.writer(ofile); w.writerow("outcome period name is_control n_days lag hits eligible expected_rate lift p_raw p_maxT p_minP".split())
+ofile = open(R / "results/extended_scan.csv" if __name__ == "__main__" else "/dev/null", "w", newline=""); w = csv.writer(ofile); w.writerow("outcome period name is_control n_days lag hits eligible expected_rate lift p_raw p_maxT p_minP".split())
 P = {"trump1": adm == 0, "biden": adm == 1, "trump2": adm == 2, "before_2025": adm < 2, "pooled": adm >= 0}
 for on in ("OUT_primary", "OUT_all_major"):
     y = np.zeros(N, np.uint8); y[list(S[on])] = 1

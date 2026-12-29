@@ -6,7 +6,7 @@ def lines(p, rows): p.write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=F
 def nz(v, k=3): return None if v is None or (isinstance(v, float) and np.isnan(v)) else round(float(v), k)
 def nice(n): 
     f = {"control_post_office": "post office naming", "control_dairy": "dairy bills", "mcdonalds_launch": "McDonald's launches", "epstein": "Epstein news", "us_buildup": "military buildups", "attack_on_us_forces": "attacks on U.S. forces", "talks_failed": "failed talks", "doj": "Justice Dept. releases", "news_epstein_burst": "Epstein headline bursts", "epstein:document_release": "Epstein document releases"}
-    return f.get(n) or n.replace("fr:", "Fed. Register: ").replace("_", " ")
+    return f.get(n) or n.replace(":", ": ").replace("fr: ", "Fed. Register: ").replace("_", " ")
 rows = []
 for _, r in D.iterrows():
     padj = r.session_p_minP if not np.isnan(r.session_p_minP) else r.session_p_maxT
@@ -23,3 +23,6 @@ lines(O / "volcano.json", [dict(a=r.precursor, b=r.outcome, L=nz(r.lift, 2), p=f
 B = pd.read_csv(R / "results/bursts.csv"); ev = pd.read_csv(R / "data/clean/core_events.csv.gz", usecols=["date", "family"]); fams = {"epstein": "Epstein news", "us_buildup": "Buildups", "attack_on_us_forces": "Attacks on U.S. forces", "negotiation": "Negotiations", "ctl_mcdonalds_launch": "McDonald's launches", "control_dairy": "Dairy bills", "control_post_office": "Post office naming"}
 on = json.load(open(R / "data/clean/outcomes.json")); (O / "timeline.json").write_text(json.dumps(dict(lanes=[dict(n=v, c=int(k.startswith(("ctl", "control"))), d=sorted({(date.fromisoformat(d) - D0).days for d in ev[ev.family == k].date})) for k, v in fams.items()], strikes=[(date.fromisoformat(d) - D0).days for d in on["B"]], onsets=[[x[0], x[1]] for x in on["A_primary"]], bursts=B.values.tolist()), default=str))
 print("volcano drawn from", n, "pairs;", {f.name: f.stat().st_size // 1024 for f in O.iterdir()})
+
+t = re.search(r"TOTAL ordered pair-by-lag tests: ([\d,]+)", (R / "results/pairs_table.txt").read_text()).group(1)
+(O / "meta.json").write_text(json.dumps(dict(tests_text=f"{int(t.replace(',', '')) / 1e6:.1f}M", pooled_p="0.03")))
