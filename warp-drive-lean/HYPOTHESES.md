@@ -272,6 +272,16 @@ contexts, Chu spaces and institutions.
 | Each step takes a fixed time, whatever the others do; triangle inequality outside | used in `ratio`, `saving`, `chain`; true only if devices do not disturb each other |
 | `chain_limit`: delays of separate masses add | weak gravity, put in by hand; devices well apart (`L` much larger than `ρ`), in a row, all alike |
 
+## Filling the best places first: `Trunk/Fill.lean`, `Warp/Best.lean`, `Thermo/Sites.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Value of a place does not depend on what is elsewhere | used; true in weak gravity, and for surface sites only without interactions between neighbours |
+| A cap `q` on the density | used; no physical value is claimed |
+| Head start = sum of `4 log(R/b)` over the light front, total mass zero, positive part on the rim | from `HeadStart.lean` and `Moving.lean`, put in by hand |
+| `best_eq` takes the disc's total as given | follows from `π w² q = E`; not proved separately |
+| `strongest_first` compares total binding only | coldest limit; mixing entropy is left out |
+
 ## Slow-clock trip: `Trip.lean`
 
 | Hypothesis | Evidence |

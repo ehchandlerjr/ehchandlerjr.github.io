@@ -340,6 +340,20 @@ gravity and any kind of device with a fixed travel time.
 `numerics/network.py`, for devices of one Jupiter mass, 100 m radius and 100 m head start: one device beats flat-space light over up to 10 million km, any chain over at most 13.6 million km. The most
 a chain can save there grows as the devices are packed closer: 28 km with 5,000 of them, 2,800 km (9 milliseconds) with 500,000.
 
+## The best possible arrangement
+
+In `Trunk/Fill.lean` and `Warp/Best.lean`. A thin thread of negative energy is cheap only because nothing so far limits how tightly it can be packed. Put in a cap: at most `q` per unit area of
+the light front. Weak gravity, total mass zero, device radius `R`, negative part `E`.
+
+**The best head start is exactly `4E (log(R/w) + 1/2)`, where `w` is the radius of the disc that `E` fills at the cap** (`best_le`, `best_eq`). A full disc around the path with the positive part on the
+rim reaches it, and no arrangement does better. The proof is by duality: a single number, the price of one more unit of negative energy, certifies the limit for every arrangement at once.
+
+**An example of what a cap does.** Suppose negative energy could be as dense as an atomic nucleus, all through a device of 100 m radius. The largest head start is 2 mm of light travel, or 7 picoseconds.
+A useful head start therefore needs negative energy far denser than any matter on Earth, or a much larger device.
+
+The same theorem says that a fixed amount of a substance binds most strongly by filling the strongest surface sites first (`Thermo/Sites.lean`), as long as a site's strength does not depend on its
+neighbours.
+
 ## A different law of gravity: one tested case
 
 In `Warp/ScalarTensor.lean`. Scalar-tensor gravity adds one field `φ` that sets the local strength of gravity. It includes every `f(R)` theory, and members of the family pass current tests.
