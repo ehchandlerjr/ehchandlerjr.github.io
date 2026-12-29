@@ -146,6 +146,18 @@ See `BOUNDARIES.md` for the map.
 | Signals exist that leave the sheet | physical input: gravity does in these models, matter and light do not |
 | Height bounded below (`flat_of_rayEnergy_nonneg`) | needed: the bowl and the fold are unbounded and bent |
 
+## Negative energy: `NegativeEnergy.lean`, `Price.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Every state is part of the vacuum (`negative_unavoidable`) | needed: a classical vacuum contains no other state and need not have negative energy. For quantum fields it holds inside a region, up to limits (Reeh and Schlieder) |
+| Energy density falls as the power `d` of size (`floor_scales`) | used; fields with mass break it at long times |
+| Reshaping symmetry with number `a` (`Theory`) | used; special to one space dimension |
+| No infinite battery (`stable`) | used. That total energy is nonnegative is proved, not assumed |
+| Profiles continuous with finite total | used |
+| The set of hypotheses is consistent | `theory_exists`, for every `a ≥ 0` |
+| The limit in `duration_allowed` | hypothesis, not derived for four dimensions |
+
 ## Thermodynamics: `Thermo/`
 
 | Hypothesis | Used for | Evidence |
