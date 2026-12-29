@@ -1,0 +1,29 @@
+onset_days,base_coverage,threshold,hits_needed,power_1.5x,power_2x,power_3x,power_5x,smallest_lift_80pct
+12,0.05,raw .05,3,0.056,0.111,0.264,0.609,6.5
+12,0.05,maxT .05,6,0.0,0.001,0.005,0.054,11.6
+12,0.1,raw .05,4,0.092,0.205,0.507,0.927,4.15
+12,0.1,maxT .05,7,0.001,0.004,0.039,0.387,6.6
+12,0.2,raw .05,6,0.118,0.335,0.842,1.0,2.9
+12,0.2,maxT .05,9,0.002,0.015,0.225,1.0,4.05
+12,0.3,raw .05,7,0.261,0.665,0.999,impossible,2.2
+12,0.3,maxT .05,11,0.001,0.02,0.659,impossible,3.15
+12,0.5,raw .05,10,0.391,1.0,impossible,impossible,1.75
+12,0.5,maxT .05,,0,0,impossible,impossible,none: undetectable at any lift
+12,0.7,raw .05,12,impossible,impossible,impossible,impossible,none: undetectable at any lift
+12,0.7,maxT .05,,impossible,impossible,impossible,impossible,none: undetectable at any lift
+12,0.95,raw .05,,impossible,impossible,impossible,impossible,none: undetectable at any lift
+12,0.95,maxT .05,,impossible,impossible,impossible,impossible,none: undetectable at any lift
+23,0.05,raw .05,4,0.089,0.193,0.46,0.863,4.55
+23,0.05,maxT .05,7,0.001,0.006,0.046,0.346,7.4
+23,0.1,raw .05,6,0.119,0.305,0.731,0.995,3.25
+23,0.1,maxT .05,10,0.001,0.009,0.12,0.798,5.05
+23,0.2,raw .05,9,0.229,0.612,0.987,1.0,2.3
+23,0.2,maxT .05,14,0.002,0.035,0.556,1.0,3.35
+23,0.3,raw .05,12,0.313,0.836,1.0,impossible,2.0
+23,0.3,maxT .05,17,0.005,0.124,0.994,impossible,2.65
+23,0.5,raw .05,16,0.804,1.0,impossible,impossible,1.5
+23,0.5,maxT .05,21,0.049,1.0,impossible,impossible,1.9
+23,0.7,raw .05,21,impossible,impossible,impossible,impossible,1.35
+23,0.7,maxT .05,,impossible,impossible,impossible,impossible,none: undetectable at any lift
+23,0.95,raw .05,,impossible,impossible,impossible,impossible,none: undetectable at any lift
+23,0.95,maxT .05,,impossible,impossible,impossible,impossible,none: undetectable at any lift

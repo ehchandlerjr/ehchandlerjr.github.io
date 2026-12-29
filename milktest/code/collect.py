@@ -59,7 +59,10 @@ def doj():
         if not d: break
         r = json.loads(d)["results"]
         if not r: break
-        oldest = min(int(x["date"]) for x in r)
+        dated = [int(x["date"]) for x in r if x["date"]]; blank = len(r) - len(dated)
+        if blank: print("BLANK DATES", page, blank, flush=True)
+        if not dated: page += 1; continue
+        oldest = min(dated)
         if page % 50 == 0: print("doj", page, date.fromtimestamp(oldest), flush=True)
         if oldest < 1484870400: break
         page += 1

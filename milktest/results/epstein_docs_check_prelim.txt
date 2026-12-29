@@ -1,0 +1,24 @@
+ONSET -> document releases 0-3 days before
+2025-02-01 Somalia -> none
+2025-03-15 Yemen -> none
+2025-06-21 Iran -> none
+2025-09-02 Boats -> 2025-09-02 [high: ] House Oversight releases more than 33,000 pages of DOJ Epstein records, mostly already public
+2025-12-19 Syria -> 2025-12-18 [high: ] Democrats release 68 more photos from Epstein estate; 2025-12-19 [high: ] DOJ releases first partial, heavily redacted set of files on statutory deadline
+2025-12-24 Venezuela -> 2025-12-22 [medium] DOJ posts about 11,000 more Epstein documents (overnight Dec 22-23); 2025-12-23 [high: ] DOJ releases nearly 30,000 more pages, many mentioning Trump; calls some claims untrue
+2025-12-25 Nigeria -> 2025-12-22 [medium] DOJ posts about 11,000 more Epstein documents (overnight Dec 22-23); 2025-12-23 [high: ] DOJ releases nearly 30,000 more pages, many mentioning Trump; calls some claims untrue
+2026-02-28 Iran/Iraq -> none
+2026-03-03 Ecuador -> 2026-03-02 [low: s] Oversight releases video of Clintons' depositions (reported Mar 2-3)
+2026-05-15 Nigeria -> 2026-05-13 [high: ] Oversight releases Lutnick and Waitt interview transcripts
+2026-07-28 Iraq -> 2026-07-28 [low: s] Oversight releases Ruemmler interview transcript
+2026-12-28 Cuba -> none
+release days 26 with a new action 1-3 days later: 5
+release days with none 0-3 days after: ['2025-02-27', '2025-07-07', '2025-08-22', '2025-09-08', '2025-09-26', '2025-10-17', '2025-11-12', '2025-12-03', '2025-12-12', '2025-12-20', '2026-01-30', '2026-02-09', '2026-03-05', '2026-05-06', '2026-06-04', '2026-06-24', '2026-07-17', '2026-08-26']
+all 12 onset days                                          0-1d: 5/12 exp 9% p 0.0013 | 1-3d: 5/12 exp 10% p 0.0044 | 1-7d: 5/12 exp 20% p 0.0716
+Dec 19-25 2025 counted as one cluster                      0-1d: 4/10 exp 9% p 0.0036 | 1-3d: 3/10 exp 9% p 0.0565 | 1-7d: 3/10 exp 20% p 0.312
+without December 2025                                      0-1d: 3/9 exp 9% p 0.031 | 1-3d: 2/9 exp 9% p 0.207 | 1-7d: 2/9 exp 20% p 0.562
+alternate Venezuela and Ecuador dates                      0-1d: 4/12 exp 8% p 0.00765 | 1-3d: 4/12 exp 11% p 0.0275 | 1-7d: 4/12 exp 19% p 0.178
+loose definition                                           0-1d: 5/18 exp 9% p 0.0163 | 1-3d: 5/18 exp 10% p 0.0338 | 1-7d: 5/18 exp 20% p 0.292
+any strike after 30 quiet days                             0-1d: 5/23 exp 8% p 0.0248 | 1-3d: 5/23 exp 10% p 0.0579 | 1-7d: 6/23 exp 20% p 0.308
+release waves only (21, first day of each)                 0-1d: 4/12 exp 8% p 0.0076 | 1-3d: 3/12 exp 8% p 0.0742 | 1-7d: 5/12 exp 18% p 0.0551
+leave-one-out 1-3d p range 0.0019 to 0.0175
+corrected for the 9 Epstein series x 7 lags only: 0-1d 0.013799310034498274 1-3d 0.05724713764311785

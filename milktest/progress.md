@@ -12,3 +12,4 @@
 - 2026-12-29T03:01:16Z House votes complete (5,148 roll calls, no numbering gaps). official_events rebuilt: 442,739 events. DOJ at 2026-01 and continuing.
 - 2026-12-29T03:02:28Z iran.csv received (230 rows, 83 strike days). outcomes.py written and tested.
 - 2026-12-29T03:07:48Z executive_context.csv received (5,493 rows). merge.py: 701 series, 102,243 core events, coverage matrix. outcome_scan.py running at 100,000 simulations; next: calibration check on controls, all-pairs scan, 2017-2024 merge.
+- 2026-12-29T03:17:12Z Prelim outcome A: no series survives maxT (min 0.148, a random series). Epstein document_release is the strongest real lead at 0-1 and 1-3 days; fragile. Final run waits for DOJ data.

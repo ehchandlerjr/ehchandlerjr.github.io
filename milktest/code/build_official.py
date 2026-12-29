@@ -63,6 +63,7 @@ for p in glob.glob(str(C / "fr/*.json")):
 J = [("indictment", r"\b(indict|charged|charges)"), ("sentence", r"\bsentenc"), ("guilty", r"\b(plead|pleads|pled|guilty|convict)"), ("settlement", r"\b(settle|agrees to pay|to pay)"), ("lawsuit", r"\b(sues|lawsuit|files suit|complaint)")]
 for p in glob.glob(str(C / "doj/*.json")):
     for r in json.loads(open(p, encoding="utf-8").read())["results"]:
+        if not r["date"]: n[("doj_undated", "skipped")] += 1; continue
         comp = "; ".join(c["name"] for c in (r["component"] or []) if isinstance(c, dict)); d = datetime.fromtimestamp(int(r["date"]), timezone.utc).date().isoformat()
         add(d, d, "", comp[:80] or "DOJ", "Justice", "doj_release", next((k for k, q in J if re.search(q, r["title"], re.I)), "other"), r["title"], r["url"], "Justice Department API")
 done = set()

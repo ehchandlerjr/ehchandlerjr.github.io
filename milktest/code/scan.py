@@ -53,3 +53,34 @@ def scan(X, strata, nsim=100_000, seed=20250120, batch=10_000, precursors=None):
                 exp[i, :, k] += H.sum(0); up[i, :, k] += (H >= hits[i, :, k] - .5).sum(0); lowp[i, :, k] += (H <= hits[i, :, k] + .5).sum(0)
             done += b
     return dict(hits=hits, eligible=elig, expected=exp / nsim, p_upper=(1 + up) / (1 + nsim), p_lower=(1 + lowp) / (1 + nsim))
+
+@njit(parallel=True, cache=True)
+def sim_segments(days, strata, seg, nsim, seed, block):
+    """Like sim_calendars, but (a) each time segment is simulated on its own and wraps inside itself, so long-term trend is kept without
+    piling events on segment edges, and (b) runs of `block` consecutive gaps move together, so campaigns stay campaigns.
+    `strata` must be nested in `seg`; days with strata -1 are never used."""
+    n = len(strata); out = np.zeros((nsim, n), np.uint8); nseg = seg.max() + 1
+    lo, hi = np.zeros(nseg, np.int64) + n, np.zeros(nseg, np.int64)
+    for i in range(n): lo[seg[i]] = min(lo[seg[i]], i); hi[seg[i]] = max(hi[seg[i]], i + 1)
+    for s in prange(nsim):
+        np.random.seed((seed * 1000003 + s) % 2147483647)
+        for q in range(nseg):
+            d = days[(days >= lo[q]) & (days < hi[q])]; m = len(d); T = hi[q] - lo[q]
+            if m == 0: continue
+            g = np.empty(m, np.int64)
+            for i in range(m - 1): g[i] = d[i + 1] - d[i]
+            g[m - 1] = T - (d[m - 1] - d[0])
+            r0 = np.random.randint(0, m); nb = (m + block - 1) // block; order = np.random.permutation(nb); h = np.empty(m, np.int64); w = np.empty(m, np.int64); c = 0
+            for b in order:
+                for j in range(b * block, min(m, (b + 1) * block)): h[c] = g[(j + r0) % m]; w[c] = strata[d[(j + r0) % m]]; c += 1
+            if block == 1: w = np.random.permutation(w)
+            t = np.random.randint(0, T)
+            for i in range(m):
+                for r in range(T):
+                    a, b2 = t - r, t + r
+                    if np.random.random() < .5: a, b2 = b2, a
+                    a, b2 = lo[q] + a % T, lo[q] + b2 % T
+                    if strata[a] == w[i] and not out[s, a]: out[s, a] = 1; break
+                    if strata[b2] == w[i] and not out[s, b2]: out[s, b2] = 1; break
+                t = (t + h[i]) % T
+    return out
