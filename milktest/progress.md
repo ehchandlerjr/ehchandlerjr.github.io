@@ -7,3 +7,4 @@
 - 2026-12-29T02:37:38Z scan.py calibrated (2.8% of null tests at p<=.05; planted effect found). NEXT: merge data/research/*.csv, rerun build_official.py and news_index.py when downloads finish, coverage matrix, blind coding and kappa, then scan.
 - 2026-12-29T02:39:06Z News archive download complete; daily_news.csv rebuilt with remaining gaps marked missing.
 - 2026-12-29T02:48:43Z strikes_other.csv received (352 rows) and key onsets checked; Cuba 2026-12-28 confirmed by several outlets; Ecuador row corrected. Context file sent back for a leader_meeting parser error.
+- 2026-12-29T02:57:22Z epstein_scandals.csv received (451 rows). Fixed CBS contamination and one malformed date.

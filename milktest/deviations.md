@@ -8,3 +8,7 @@
 
 - 2026-12-29T02:48:43Z Outcome A date variants, set before any scan: Ecuador onset is 2026-03-03 (operation begins) in the primary definition and 2026-03-06 (first reported strike) in a sensitivity run. Venezuela onset is 2025-12-24 (CIA strike, "on or about") in the primary definition and 2026-01-03 in a sensitivity run. Honduras is excluded from outcome A: undated and unconfirmed. Cuba 2026-12-28 is included, but the last day of data gives it no follow-up, so it can only be used as an outcome, never as a precursor.
 - 2026-12-29T02:48:43Z Yemen 2025: 15 of 53 campaign days have no specific source and are masked, not counted as days without strikes. Somalia is incomplete against AFRICOM's own totals (176 dated days), so outcome B is also run without Somalia.
+
+- 2026-12-29T02:57:22Z CBS headlines dated 2025-05-28 to 2025-06-14 dropped: verified re-publication of old stories (up to 319 items a day against about 100 normally). This window precedes the June 2025 Iran strikes, so keeping it would have biased news-volume tests.
+- 2026-12-29T02:57:22Z Epstein event density differs by source before and after 2025 (web search only before). Epstein tests run within 2025-2026 only; earlier years are a separate, labelled sensitivity run.
+- 2026-12-29T02:57:22Z Added before any scan, because Epstein events are so frequent that long windows are nearly always filled: Epstein is also tested by subtype and as "major days" (days with 3 or more separate rows), and in reverse as a count of events in the window. The preregistered any-event test stays primary.

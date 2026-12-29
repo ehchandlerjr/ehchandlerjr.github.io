@@ -10,6 +10,8 @@ START, END = "2017-01-20", "2026-12-29"
 ET = ZoneInfo("America/New_York"); rows, skipped = [], collections.Counter()
 
 def add(d, actor, dept, typ, sub, desc, url, st, conf, ann="", sched="", ctl=0):
+    import re
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", d): d = d[:10] if re.match(r"\d{4}-\d\d-\d\d[ T]", d) else ""
     if not (START <= d <= END): skipped[typ + ": outside window"] += 1; return
     if not url: skipped[typ + ": no source url"] += 1; return
     h = hashlib.sha1(f"{d}|{typ}|{sub}|{desc}|{url}".encode()).hexdigest()[:12]
