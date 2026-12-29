@@ -265,6 +265,13 @@ contexts, Chu spaces and institutions.
 | `T ≥ 0` at every point | used; an average version is not proved |
 | Four dimensions; a front along the whole ray | used |
 
+## Networks: `Network.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Each step takes a fixed time, whatever the others do; triangle inequality outside | used in `ratio`, `saving`, `chain`; true only if devices do not disturb each other |
+| `chain_limit`: delays of separate masses add | weak gravity, put in by hand; devices well apart (`L` much larger than `ρ`), in a row, all alike |
+
 ## Slow-clock trip: `Trip.lean`
 
 | Hypothesis | Evidence |

@@ -325,6 +325,21 @@ with up to three assumed at a time. It is a check on a grid, not a proof. What c
 
 What the method did not do: it found no new way to get a head start. It works here only because the problem is linear, and it covers round devices only.
 
+## Networks of devices
+
+In `Warp/Network.lean`. Travel times form a min-plus algebra: joining legs adds, choosing a route takes the smaller. All that is used of distance is the triangle inequality, so this holds for any law of
+gravity and any kind of device with a fixed travel time.
+
+- **A network is never faster than its best device** (`ratio`). If no device crosses its gap in less than, say, half the outside light time, no route through any number of them does either.
+- **Savings add up, and only add up** (`saving`, `chain`). `N` devices in a row can save `N` times as much as one. So the limit "never more than `G`, however long the trip" holds for one device, not for
+  a chain.
+- **With mass, a chain reaches hardly farther than one device** (`chain_limit`). Every device also delays the signal on its way to all the others. In weak gravity, a chain of round devices beats flat-space
+  light over at most about `e ρ exp(G / 4M)`; one device manages `2ρ exp(G / 4M)` between its doors. That is a gain of about a third, however many devices are used.
+- **It does not repair the need for negative energy.** Each device needs its own.
+
+`numerics/network.py`, for devices of one Jupiter mass, 100 m radius and 100 m head start: one device beats flat-space light over up to 10 million km, any chain over at most 13.6 million km. The most
+a chain can save there grows as the devices are packed closer: 28 km with 5,000 of them, 2,800 km (9 milliseconds) with 500,000.
+
 ## A different law of gravity: one tested case
 
 In `Warp/ScalarTensor.lean`. Scalar-tensor gravity adds one field `φ` that sets the local strength of gravity. It includes every `f(R)` theory, and members of the family pass current tests.
