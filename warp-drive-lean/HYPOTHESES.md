@@ -282,6 +282,16 @@ contexts, Chu spaces and institutions.
 | `best_eq` takes the disc's total as given | follows from `π w² q = E`; not proved separately |
 | `strongest_first` compares total binding only | coldest limit; mixing entropy is left out |
 
+## Payback: `Payback.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| `Limited κ r` on every ray through the device | proposed for quantum fields, not proved |
+| Rays are clear (`r = 0`) over `δ₁`, `δ₂` beyond the doors | used; matter of any kind there spoils it |
+| Laplacian of the gain across the beam = total of `r` between the doors | first order in gravity, with flat space at both doors as the signal passes; put in by hand |
+| No gain at the rim of the device | used; true far from the device up to the effect of its total mass |
+| Joining `Limited.unpaid` with straight ramps to `gain_le` | a limit of smooth weights, in words, not in Lean |
+
 ## Slow-clock trip: `Trip.lean`
 
 | Hypothesis | Evidence |

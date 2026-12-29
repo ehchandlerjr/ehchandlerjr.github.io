@@ -349,7 +349,7 @@ the light front. Weak gravity, total mass zero, device radius `R`, negative part
 rim reaches it, and no arrangement does better. The proof is by duality: a single number, the price of one more unit of negative energy, certifies the limit for every arrangement at once.
 
 **An example of what a cap does.** Suppose negative energy could be as dense as an atomic nucleus, all through a device of 100 m radius. The largest head start is 2 mm of light travel, or 7 picoseconds.
-A useful head start therefore needs negative energy far denser than any matter on Earth, or a much larger device.
+A useful head start therefore needs negative energy far denser than an atomic nucleus, or a much larger device.
 
 The same theorem says that a fixed amount of a substance binds most strongly by filling the strongest surface sites first (`Thermo/Sites.lean`), as long as a site's strength does not depend on its
 neighbours.
@@ -399,9 +399,35 @@ interacting theories), and earlier for free fields. So to first order in gravity
 
 **A bubble that travels from door to door is not compact in this sense,** and the signal feels only part of each ray. But let the signal carry on past both doors, to
 distances much larger than the whole trip. The total delay is again not negative, and delays along the way add up. So any gain between the doors must be lost again
-**beyond the doors, on the same line**, through something there that delays light by at least as much. Whether known matter can do that is not settled here.
+**beyond the doors, on the same line**, through something there that delays light by at least as much. Whether known matter can do that is not settled here; the next section limits it.
 
 **What is left:** strong gravity, payback beyond the doors, matter outside those derivations, or a different law of gravity or kind of space.
+
+## Payback beyond the doors
+
+In `Warp/Payback.lean`, weak gravity. A bubble travels with the signal from door to door, gains `G`, and the loss comes later, beyond a door on the same line. How far away can the loss be?
+
+**What sits there** has to delay light: ordinary matter with positive energy would do, crossed by the same rays at the moment the light front passes. For signals that carry on to great distance, the
+loss is at least the gain.
+
+**It has to be close.** Suppose null energy obeys the limit `∫ r g² ≥ -κ ∫ g'²`, and nothing lies on the rays within a clear distance `δ₁` before the first door and `δ₂` behind the second. Then each ray's
+total between the doors is at least `-κ (1/δ₁ + 1/δ₂)` (`Limited.unpaid`; `ramp` shows no weight does better). A device of radius `R` that gives light passing outside it no gain can then gain at most
+
+`G ≤ κ (1/δ₁ + 1/δ₂) R² / 4`   (`gain_le`),
+
+so payback begins within `κ R² / (2G)` of one of the doors (`payback_near`). **The distance between the doors does not appear.**
+
+| Radius `R` | Gain `G` | Payback within, for `κ = 1` |
+|---|---|---|
+| 100 m | 1 m (3 ns) | 5 km |
+| 100 m | 100 m | 50 m |
+| 1000 km | one light second | 1.7 km |
+
+For quantum fields with gravity, such a limit is proposed with `κ = 32πB`, where `B` is at most about `1/32π` and probably much smaller (Freivogel, Kontou and Krommydas, 2012.11569). Then all the distances shrink in proportion.
+It is a proposal, not a theorem, and is meant for fastest rays.
+
+**Is the trip still useful?** Yes, if this can be done at all. Someone who gets off at the second door has arrived early; only signals that carry on past the payback lose the gain. So this way out
+is narrowed, not closed: a wide device, with matter waiting just outside a door, is not excluded here. Nothing known shows how to make one.
 
 ## Solving it: contradictions
 
@@ -417,7 +443,7 @@ ideas, but slightly fewer (Vargas Hernandez, Schmidt and Okudan, J. Mech. Design
 
 | Way to separate the two demands | Idea | What the map says |
 |---|---|---|
-| In time | Borrow negative energy now, pay back later | Closed for a compact device, in weak gravity with known quantum matter: the payback falls on the same ray. **Not settled** if it falls beyond a door |
+| In time | Borrow negative energy now, pay back later | Closed for a compact device, in weak gravity with known quantum matter: the payback falls on the same ray. **Not settled** if it falls beyond a door, but it has to be close to one |
 | In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone. Closed for a compact device, as above |
 | By motion | Let the positive energy travel along with the signal | Removes the cost of positive mass, not the need for a negative ray |
 | By direction | Tension greater than the energy density | Happens locally in quantum fields, as between Casimir plates. The ray totals are still not negative. Closed for a compact device |
