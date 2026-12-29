@@ -372,6 +372,22 @@ new physics. Speeding up at 1 g halfway and slowing down at 1 g:
 | 100 light years | 9 | 102 |
 | 2.5 million light years, Andromeda | 29 | 2.5 million |
 
+**The least it can cost, with any engine** (`Warp/Trip.lean`: `mass_ratio`, `ship_time`). Assume only that energy and momentum are conserved, that the ship carries its own fuel, and
+that what it throws out has at least as much energy as momentum. For a trip of `D` light years that starts and ends at rest, with `R` the starting mass
+divided by the arriving mass:
+
+`years on board  ≥  2D / (√R - 1/√R)`
+
+| Trip | Years on board | Least `R`, any flight plan | `R` for a perfect light rocket at 1 g |
+|---|---|---|---|
+| 4.25 light years | 3.5 | 7.6 | 39 |
+| 4.25 light years | 10 | 2.3 | slower than 1 g |
+| 4.25 light years | 40 | 1.24 | slower than 1 g |
+| 100 light years | 9 | 490 | 11,000 |
+
+The third column allows any acceleration, survivable or not, so real trips cost more. An engine whose exhaust is slower than light also costs more. The bound does not apply to a ship that is pushed from
+home or gathers fuel on the way: those are the ways around it.
+
 No law of physics is in the way, but no engine we know comes close. Even a perfect rocket that turns fuel into light would need about 7 trillion times its final mass to reach
 Andromeda and stop, and at such speeds the thin gas between stars becomes deadly radiation. It does not help anyone waiting at home.
 

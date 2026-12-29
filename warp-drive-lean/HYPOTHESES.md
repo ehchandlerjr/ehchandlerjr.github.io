@@ -248,6 +248,15 @@ contexts, Chu spaces and institutions.
 | `Δ N = 4π N (ρ + p₁ + p₂ + p₃)` | Einstein's equation for unchanging devices, put in by hand; round case checked in `numerics/strong.py` |
 | Clock rate at most 1 on the edge | true far away if the total mass is not negative |
 
+## Slow-clock trip: `Trip.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Flat space; energy and momentum conserved; exhaust energy at least its momentum | used |
+| The ship carries all its fuel | used; pushing from home or gathering fuel escapes the bound |
+| Starts and ends at rest | used |
+| `ship_time` takes the fuel limit `e^(2y) ≤ R` at every moment | follows from `mass_ratio` applied at that moment; the two are joined in words, not in Lean |
+
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 
 | Hypothesis | Evidence |
