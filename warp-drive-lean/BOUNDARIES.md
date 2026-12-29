@@ -288,6 +288,27 @@ The last row only shows how slowly the price falls: a signal that narrow over 20
 
 **These are minimum costs, not recipes.** They do not say that any matter can provide this or hold it in place.
 
+## Strong gravity, any shape
+
+In `Warp/Static.lean`, for devices that never change, of any shape and at any strength of gravity.
+
+**If energy density plus all three pressures is nowhere negative, light never covers a path in less time than its ruler length**
+(`clock_le`, `time_ge_length`), with time read on far-away clocks. The reason is short. Light moves at the local clock rate, a clock can only run fast at a peak of the clock rate, and such
+matter allows no peak. The same argument shows that a substance that is only used up is never more concentrated than its reservoirs (`Thermo/Steady.lean`), so
+it sits in the shared trunk (`Trunk/Peak.lean`).
+
+**What this does not close:**
+
+- **It compares with the ruler, not with flat space.** Strong gravity also bends space, and a path's ruler length need not equal the distance in flat space.
+- **The condition is easier to break than the others.** Energy plus all pressures is negative for a positive vacuum energy, like the dark energy that speeds up
+  the expansion of the universe. That breaks no rule about light rays, so clocks inside a device can run fast without negative energy. It does not follow that
+  the device beats flat-space light.
+- **One ray is not enough.** `numerics/strong.py` gives a round example with a head start through the centre although the null energy along that ray adds up to a positive
+  number. Any "no" based on ray totals has to use many rays.
+
+For strong gravity with flat surroundings, `forever_route` still applies, so what is missing there is a proof that quantum matter obeys the ray rule in
+curved space. For the rays that matter (fastest ones) this is conjectured (0705.3193), not proved.
+
 ## Moving and switched-on devices
 
 In `Warp/Moving.lean`, weak gravity only. The device may move, change, start or stop. **It has to be compact:** everything in it, and everything it gave off or took in
@@ -335,7 +356,7 @@ ideas, but slightly fewer (Vargas Hernandez, Schmidt and Okudan, J. Mech. Design
 | In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone. Closed for a compact device, as above |
 | By motion | Let the positive energy travel along with the signal | Removes the cost of positive mass, not the need for a negative ray |
 | By direction | Tension greater than the energy density | Happens locally in quantum fields, as between Casimir plates. The ray totals are still not negative. Closed for a compact device |
-| By strength | Strong gravity | **Open**: the flat-space results do not apply. A self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
+| By strength | Strong gravity | **Partly open**: closed for unchanging devices against the ruler, if energy plus all pressures is not negative. Otherwise open. The ray rule for quantum matter is not proved in curved space; a self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
 | By other matter | A classical field coupled directly to curvature | Can break the ray rule on paper, but the wormholes found this way need field values beyond the Planck scale (Barceló and Visser, gr-qc/0003025) |
 | Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet | **Open only for messages by gravity**, not for travellers (`ExtraDimension.lean`). Positive energy *creates* these shortcuts, but compact objects fail in our model and the saving is tiny |
 | By a tunnel | Go through a wormhole | Known on paper with quantum negative energy inside, but it takes longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |

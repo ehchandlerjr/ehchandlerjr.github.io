@@ -238,6 +238,16 @@ contexts, Chu spaces and institutions.
 | Distant doors: only the light front counts | leading order in device size over distance; put in by hand |
 | Quantum matter has no negative ray total | cited: average value, complete rays, flat space of more than two dimensions, no fixed boundaries, unitary relativistic fields; gravity responds to the average; not in Lean |
 
+## No peak without a source: `Trunk/Peak.lean`, `Warp/Static.lean`, `Thermo/Steady.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| The rule `L` is linear and never positive at a peak | true for the Laplacian and for diffusion between compartments (proved there); for the Laplacian of a curved space, textbook |
+| One test function `φ` with `L φ > 0` | textbook for the Laplacian on a bounded region; an example is given for compartments |
+| `X` compact with edge `B` | a large ball around the device |
+| `Δ N = 4π N (ρ + p₁ + p₂ + p₃)` | Einstein's equation for unchanging devices, put in by hand; round case checked in `numerics/strong.py` |
+| Clock rate at most 1 on the edge | true far away if the total mass is not negative |
+
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 
 | Hypothesis | Evidence |
