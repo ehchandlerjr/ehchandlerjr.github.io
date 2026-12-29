@@ -13,8 +13,8 @@ commutator and no value of `ħ`.  Each section adds only what it states.
 
 1. States and mixing only: when negative energy is unavoidable.
 2. A change of scale: how a limit must depend on duration, in any dimension.
-3. One space dimension, energy moving one way, and a reshaping symmetry: one number decides
-   everything.
+3. One space dimension, energy moving one way, and a reshaping symmetry: one number fixes
+   the limit.  A classical field is an example with negative energy.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -60,7 +60,7 @@ end Mixing
 
 /-! ## 2. Changing scale -/
 
-/-- **The only possible law.**  `W τ s` is energy density averaged over duration `τ`.  If states can be
+/-- **The form of any limit, when nothing sets a length.**  `W τ s` is energy density averaged over duration `τ`.  If states can be
 resized, with density falling as the power `d` of size, then a floor at one duration gives a floor at
 every duration, `-C / τ ^ d` with the same `C`.  In four spacetime dimensions `d = 4`. -/
 theorem floor_scales {State : Type*} {W : ℝ → State → ℝ} (resize : ℝ → State → State) {d : ℕ}
@@ -72,7 +72,7 @@ theorem floor_scales {State : Type*} {W : ℝ → State → ℝ} (resize : ℝ �
   rw [h, inv_pow, div_inv_eq_mul] at h2
   rwa [div_le_iff₀ (by positivity)]
 
-/-! ## 3. One number decides everything -/
+/-! ## 3. One number fixes the limit -/
 
 /-- A weight: positive, smooth enough, and constant outside a bounded region. -/
 structure Weight (g : ℝ → ℝ) : Prop where
@@ -86,7 +86,8 @@ noncomputable def schwarz (g : ℝ → ℝ) (x : ℝ) : ℝ :=
 
 /-- `T'` is `T` with its timing reshaped: moments are relabelled by `φ`, whose slope is `1 / g`.
 Energy density picks up two factors of `g`, and possibly an extra amount `a · schwarz g` that depends
-only on the reshaping.  Classically `a = 0`. -/
+only on the reshaping.  The form of that extra amount is assumed, not derived.  Ordinary classical
+fields have `a = 0`, but some classical fields have `a > 0` (`classical_theory`). -/
 def Reshaped (a : ℝ) (g T T' : ℝ → ℝ) : Prop :=
   ∃ φ : ℝ → ℝ, (∀ x, HasDerivAt φ (1 / g x) x) ∧
     ∀ x, T' (φ x) = g x ^ 2 * (T x + a * schwarz g x)
@@ -149,6 +150,21 @@ theorem relabel_bijective (hg : Weight g) {φ : ℝ → ℝ} (hφ : ∀ x, HasDe
     · filter_upwards [eventually_le_atBot 0] with x hx
       have := hslope x 0 hx; simp only [zero_sub] at this; linarith
     · exact tendsto_atBot_add_const_right _ _ (tendsto_id.const_mul_atBot (by positivity))
+
+/-- The relabelling exists, and so does its inverse, which has slope `g`. -/
+theorem exists_relabel (hg : Weight g) : ∃ φ : ℝ → ℝ, (∀ x, HasDerivAt φ (1 / g x) x) ∧
+    ∃ χ : ℝ → ℝ, (∀ x, χ (φ x) = x) ∧ (∀ y, φ (χ y) = y) ∧ ∀ y, HasDerivAt χ (g (χ y)) y := by
+  have cinv : Continuous fun x => 1 / g x :=
+    continuous_const.div hg.smooth.continuous fun x => (hg.pos x).ne'
+  have hφ : ∀ x, HasDerivAt (fun x => ∫ t in (0 : ℝ)..x, 1 / g t) (1 / g x) x := fun x =>
+    intervalIntegral.integral_hasDerivAt_right (cinv.intervalIntegrable _ _)
+      (cinv.stronglyMeasurableAtFilter _ _) cinv.continuousAt
+  obtain ⟨hm, hs⟩ := relabel_bijective hg hφ
+  let ψ : ℝ ≃o ℝ := hm.orderIsoOfSurjective _ hs
+  refine ⟨_, hφ, ψ.symm, fun x => ψ.symm_apply_apply x, fun y => ψ.apply_symm_apply y, fun y => ?_⟩
+  have h := (hφ (ψ.symm y)).of_local_left_inverse (g := ψ.symm) ψ.symm.continuous.continuousAt
+    (one_div_ne_zero (hg.pos _).ne') (.of_forall fun z => ψ.apply_symm_apply z)
+  simpa using h
 
 /-- **Accounting.**  Reshaping changes the total energy to the weighted total plus the cost. -/
 theorem total_reshaped (hg : Weight g) (hT : Integrable T) (h : Reshaped a g T T') :
@@ -290,7 +306,7 @@ theorem Theory.number_nonneg (h : Theory a 𝒯) (hT : T ∈ 𝒯) : 0 ≤ a := 
     field_simp
   linarith
 
-/-- **If the number is zero, energy is nowhere negative.**  This is the classical case. -/
+/-- **If the number is zero, energy is nowhere negative.**  Ordinary classical fields are like this. -/
 theorem Theory.nonneg_of_zero (h : Theory 0 𝒯) (hT : T ∈ 𝒯) (x₀ : ℝ) : 0 ≤ T x₀ := by
   by_contra hneg
   rw [not_le] at hneg
@@ -538,6 +554,173 @@ theorem theory_exists (ha : 0 ≤ a) : Theory a (largest a) ∧ (0 : ℝ → ℝ
       field_simp; ring)
   rw [left]
   rw [bal] at main
+  linarith
+
+/-! ### A classical theory with negative energy -/
+
+/-- Energy of a classical wave `ψ` moving one way, with an extra slope term of strength `b`
+(an "improvement" term). -/
+noncomputable def waveEnergy (b : ℝ) (ψ : ℝ → ℝ) (x : ℝ) : ℝ := 1 / 2 * ψ x ^ 2 + b * deriv ψ x
+
+/-- All waves that are smooth enough and vanish outside a bounded region. -/
+def waves (b : ℝ) : Set (ℝ → ℝ) :=
+  {T | ∃ ψ, ContDiff ℝ 1 ψ ∧ HasCompactSupport ψ ∧ T = waveEnergy b ψ}
+
+/-- **Negative energy is not a quantum effect.**  Ordinary classical waves with a slope term form a
+theory with number `a = b²`. -/
+theorem classical_theory (b : ℝ) : Theory (b ^ 2) (waves b) := by
+  have key : ∀ ψ, ContDiff ℝ 1 ψ → HasCompactSupport ψ →
+      Continuous (waveEnergy b ψ) ∧ Integrable (waveEnergy b ψ) ∧ 0 ≤ ∫ x, waveEnergy b ψ x := by
+    intro ψ cψ sψ
+    have c1 := cψ.continuous_deriv le_rfl
+    have i1 : Integrable fun x => 1 / 2 * ψ x ^ 2 := by
+      have c : Continuous fun x => ψ x ^ 2 := cψ.continuous.pow 2
+      exact (c.integrable_of_hasCompactSupport
+        (sψ.mono fun x hx h => hx (by simp [h]))).const_mul _
+    have i2 : Integrable (deriv ψ) := c1.integrable_of_hasCompactSupport sψ.deriv
+    have z : ∫ x, deriv ψ x = 0 := integral_eq_zero_of_hasDerivAt_of_integrable
+      (fun x => (cψ.differentiable one_ne_zero x).hasDerivAt) i2
+      (cψ.continuous.integrable_of_hasCompactSupport sψ)
+    refine ⟨?_, i1.add (i2.const_mul b), ?_⟩
+    · exact (continuous_const.mul (cψ.continuous.pow 2)).add (continuous_const.mul c1)
+    · simp only [waveEnergy]
+      rw [integral_add i1 (i2.const_mul b), integral_const_mul b, z, mul_zero, add_zero]
+      exact integral_nonneg fun x => by positivity
+  refine ⟨?_, ?_, ?_, 0, ?_⟩
+  · rintro T ⟨ψ, c, s, rfl⟩; exact (key ψ c s).1
+  · rintro T ⟨ψ, c, s, rfl⟩; exact (key ψ c s).2.1
+  swap
+  · rintro T ⟨ψ, c, s, rfl⟩; exact (key ψ c s).2.2
+  rintro T ⟨ψ, cψ, sψ, rfl⟩ g hg
+  obtain ⟨φ, hφ, ψi⟩ := exists_relabel hg
+  -- the reshaped wave
+  set F : ℝ → ℝ := fun x => g x * ψ x - b * deriv g x
+  have cF : ContDiff ℝ 1 F :=
+    ((hg.smooth.of_le one_le_two).mul cψ).sub (contDiff_const.mul hg.contDiff_deriv)
+  have sF : HasCompactSupport F := sψ.mul_left.sub hg.deriv_support.mul_left
+  obtain ⟨χ, hχφ, hφχ, hχ⟩ := ψi
+  have cχ : Continuous χ := continuous_iff_continuousAt.mpr fun y => (hχ y).continuousAt
+  have dn : ∀ y, HasDerivAt (fun y => F (χ y)) (deriv F (χ y) * g (χ y)) y := fun y =>
+    ((cF.differentiable one_ne_zero (χ y)).hasDerivAt).comp y (hχ y)
+  have edn : deriv (fun y => F (χ y)) = fun y => deriv F (χ y) * g (χ y) :=
+    funext fun y => (dn y).deriv
+  have cφ : Continuous φ := continuous_iff_continuousAt.mpr fun x => (hφ x).continuousAt
+  let e : ℝ ≃ₜ ℝ := ⟨⟨χ, φ, hφχ, hχφ⟩, cχ, cφ⟩
+  refine ⟨waveEnergy b fun y => F (χ y), ⟨_, ?_, sF.comp_homeomorph e, rfl⟩, φ, hφ, fun x => ?_⟩
+  · rw [contDiff_one_iff_deriv]
+    refine ⟨fun y => (dn y).differentiableAt, ?_⟩
+    change Continuous (deriv fun y => F (χ y))
+    rw [edn]
+    exact ((cF.continuous_deriv le_rfl).comp cχ).mul (hg.smooth.continuous.comp cχ)
+  · have d1 : HasDerivAt F (deriv g x * ψ x + g x * deriv ψ x - b * deriv (deriv g) x) x :=
+      (((hg.smooth.differentiable two_ne_zero x).hasDerivAt).mul
+        (cψ.differentiable one_ne_zero x).hasDerivAt).sub
+        (((hg.contDiff_deriv.differentiable one_ne_zero x).hasDerivAt).const_mul b)
+    simp only [waveEnergy, edn, hχφ, d1.deriv, schwarz, F]
+    have := (hg.pos x).ne'
+    field_simp; ring
+
+/-- Such waves really do have negative energy somewhere. -/
+theorem classical_negative {b : ℝ} (hb : b ≠ 0) : ∃ T ∈ waves b, ∃ x, T x < 0 :=
+  (classical_theory b).exists_negative (by positivity)
+    ⟨0, contDiff_const, HasCompactSupport.zero, by
+      funext x
+      have : deriv (0 : ℝ → ℝ) x = 0 := by simp
+      simp [waveEnergy, this]⟩
+
+/-! ### The limit is exact -/
+
+/-- **No better limit is possible.**  Any theory with at least one state comes as close as we like. -/
+theorem Theory.limit_sharp (h : Theory a 𝒯)
+    (shift : ∀ T ∈ 𝒯, ∀ k : ℝ, (fun x => T (x + k)) ∈ 𝒯) (hT : T ∈ 𝒯) (hg : Weight g) {ε : ℝ} (hε : 0 < ε) :
+    ∃ T' ∈ 𝒯, ∫ x, g x * T' x < -(a / 2) * cost g + ε := by
+  set I := ∫ x, T x
+  have hI : 0 ≤ I := h.total_nonneg hT
+  set l := ε / (I + 1)
+  have hl : 0 < l := by positivity
+  have hlI : l * I < ε := by
+    simp only [l]; rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]; nlinarith
+  -- `χ` runs at speed `g / l`; the weight is `l / g` along it
+  have hgl : Weight fun x => 1 / l * g x := by
+    obtain ⟨c, hc, s⟩ := hg.tail
+    refine ⟨contDiff_const.mul hg.smooth, fun x => mul_pos (by positivity) (hg.pos x),
+      1 / l * c, by positivity, ?_⟩
+    have : (fun x => 1 / l * g x - 1 / l * c) = fun x => 1 / l * (g x - c) := by funext x; ring
+    rw [this]; exact s.mul_left
+  obtain ⟨φ, hφ, χ, hχφ, hφχ, hχ⟩ := exists_relabel hgl
+  have cφ : Continuous φ := continuous_iff_continuousAt.mpr fun x => (hφ x).continuousAt
+  have cχ : Continuous χ := continuous_iff_continuousAt.mpr fun y => (hχ y).continuousAt
+  let e : ℝ ≃ₜ ℝ := ⟨⟨χ, φ, hφχ, hχφ⟩, cχ, cφ⟩
+  have χC1 : ContDiff ℝ 1 χ := by
+    rw [contDiff_one_iff_deriv]
+    refine ⟨fun y => (hχ y).differentiableAt, ?_⟩
+    rw [show deriv χ = fun y => 1 / l * g (χ y) from funext fun y => (hχ y).deriv]
+    exact continuous_const.mul (hg.smooth.continuous.comp cχ)
+  have χC : ContDiff ℝ 2 χ := by
+    rw [show (2 : WithTop ℕ∞) = 1 + 1 by norm_num, contDiff_succ_iff_deriv]
+    refine ⟨fun y => (hχ y).differentiableAt, by simp, ?_⟩
+    rw [show deriv χ = fun y => 1 / l * g (χ y) from funext fun y => (hχ y).deriv]
+    exact contDiff_const.mul ((hg.smooth.of_le one_le_two).comp χC1)
+  set w : ℝ → ℝ := fun y => l / g (χ y)
+  have hw : Weight w := by
+    obtain ⟨c, hc, s⟩ := hg.tail
+    refine ⟨contDiff_const.div (hg.smooth.comp χC) fun y => (hg.pos _).ne',
+      fun y => div_pos hl (hg.pos _), l / c, by positivity, ?_⟩
+    refine (s.comp_homeomorph e).mono fun y hy h0 => hy ?_
+    have : g (χ y) = c := by simpa [e, sub_eq_zero] using h0
+    simp [w, this]
+  obtain ⟨T', hT', φ₁, hφ₁, hv⟩ := h.reshape T hT w hw
+  -- `φ₁` and `χ` have the same slope, so they differ by a constant
+  have hk : ∀ y, φ₁ y = χ y + (φ₁ 0 - χ 0) := by
+    have hd : ∀ y, HasDerivAt (fun y => φ₁ y - χ y) 0 y := fun y => by
+      have := (hφ₁ y).sub (hχ y)
+      have e0 : 1 / w y - 1 / l * g (χ y) = 0 := by
+        have := (hg.pos (χ y)).ne'
+        simp only [w]; field_simp; ring
+      rwa [e0] at this
+    intro y
+    have := is_const_of_deriv_eq_zero (fun y => (hd y).differentiableAt) (fun y => (hd y).deriv) y 0
+    linarith
+  set k := φ₁ 0 - χ 0
+  refine ⟨fun x => T' (x + k), shift _ hT' k, ?_⟩
+  -- slopes of `w`
+  have dg : ∀ x, HasDerivAt g (deriv g x) x := fun x =>
+    (hg.smooth.differentiable two_ne_zero x).hasDerivAt
+  have dg2 : ∀ x, HasDerivAt (deriv g) (deriv (deriv g) x) x := fun x =>
+    (hg.contDiff_deriv.differentiable one_ne_zero x).hasDerivAt
+  have w1 : deriv w = fun y => -(deriv g (χ y) / g (χ y)) := funext fun y => by
+    have h1 := (hasDerivAt_const y l).div ((dg (χ y)).comp y (hχ y)) (hg.pos _).ne'
+    refine Eq.trans h1.deriv ?_
+    have := (hg.pos (χ y)).ne'
+    simp only [Function.comp]; field_simp; ring
+  have w2 : ∀ y, deriv (deriv w) y = -((deriv (deriv g) (χ y) * g (χ y)
+      - deriv g (χ y) * deriv g (χ y)) / g (χ y) ^ 2 * (1 / l * g (χ y))) := fun y => by
+    rw [w1]
+    exact ((((dg2 (χ y)).div (dg (χ y)) (hg.pos _).ne').comp y (hχ y)).neg).deriv
+  -- reshaping the new state by `g` gives `T` stretched by the constant `l`
+  have back : Reshaped a g (fun x => T' (x + k)) (fun z => l ^ 2 * T (l * z)) := by
+    refine ⟨fun x => 1 / l * φ x, fun x => ?_, fun x => ?_⟩
+    · convert (hφ x).const_mul (1 / l) using 1
+      have := (hg.pos x).ne'
+      field_simp
+    · have e1 := hv (φ x)
+      rw [hk, hχφ] at e1
+      have := (hg.pos x).ne'
+      beta_reduce
+      rw [e1, show l * (1 / l * φ x) = φ x by field_simp]
+      have w1' := congrFun w1 (φ x)
+      have w2' := w2 (φ x)
+      rw [hχφ] at w1' w2'
+      have w0 : w (φ x) = l / g x := by simp only [w, hχφ]
+      unfold schwarz
+      rw [w2', w1', w0]
+      field_simp; ring
+  have tot := total_reshaped hg (h.finite _ (shift _ hT' k)) back
+  have str : ∫ z, l ^ 2 * T (l * z) = l * I := by
+    rw [integral_const_mul, Measure.integral_comp_mul_left, abs_of_pos (inv_pos.mpr hl), smul_eq_mul]
+    field_simp
+    rfl
+  rw [str] at tot
   linarith
 
 end Warp.Neg

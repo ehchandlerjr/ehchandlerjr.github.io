@@ -10,8 +10,8 @@ is not the same as possible.
 | Faster than outside light, Einstein's gravity | If no light ray ever sees negative energy (plus technical conditions) | If some do | Known (Olum; Gao and Wald) |
 | One extra field (scalar-tensor), coupling `ω` | `ω ≥ -3/2`, positive field, ordinary matter: no light ray is defocused in the rescaled metric | `ω < -3/2`, where the field itself has negative energy; or `φ` reaching zero | `scalarTensor_boundary`, proved from the field equation |
 | Twisting spacetime (Einstein-Cartan) | Below about 10^32 K | Above it | `torsion_boundary` proves the crossing point; the formulas for spin and hot matter are assumed |
-| Any theory with the reshaping symmetry, one space dimension: its number `a` | `a < 0`: an infinite battery. `a = 0`: no negative energy at all | `a > 0`: negative energy unavoidable, with an exact limit | `Theory.number_nonneg`, `nonneg_of_zero`, `exists_negative`, `limit`, proved |
-| How long a bubble's deepest negative energy lasts, any shape (`C`: the theory's strength) | Longer than about `C^(1/4) √(Planck length × R / v)`: for 100 m and one known field, 2e-16 m of light travel | Shorter flickers, or a theory with far larger `C` | `duration_allowed`, proved from an assumed limit |
+| Any theory with the reshaping symmetry, one space dimension: its number `a` | `a < 0`: an infinite battery. `a = 0`: no negative energy at all | `a > 0`: negative energy unavoidable, with an exact limit | `Theory.number_nonneg`, `nonneg_of_zero`, `exists_negative`, `limit`, `limit_sharp`, proved |
+| How long a bubble's deepest negative energy lasts, any shape (`C`: the theory's strength) | Longer than about `3 C^(1/4) √(Planck length × R / v)`: for radius 100 m and one simple free field, 2e-16 m of light travel | Shorter flickers, or a theory with far larger `C` | `duration_allowed`, proved from an assumed limit on density held for a time |
 | Quantum negative energy | Walls thicker than about 100 Planck lengths (times speed over c), for the Alcubierre shape | Thinner walls | Known estimate (Pfenning and Ford) |
 | Extra dimension, our space a sheet in it (gravity signals only) | Compact object: sheet level in every direction far away, static, flat larger space, no negative energy | **Shortcuts proved to exist** past a straight wall of matter, or wherever energy is positive everywhere | `fold_shortcut`, `shortcut_of_positive_energy`, `flat_of_rayEnergy_nonneg` |
 | Extra dimension, size against trip length | Nothing | The saving is tiny but not zero for trips much longer than the dimension's curvature length | Rough estimate |
@@ -55,37 +55,56 @@ Langlois (gr-qc/0103070) measured it for expanding universes.
 
 ## Negative energy without assuming quantum mechanics
 
-Faster than light in four dimensions needs negative energy, so the question is how much any theory can
-have. `Warp/NegativeEnergy.lean` starts with nothing and adds one thing at a time. There is no Hilbert
+In four dimensions, under the conditions in the table above, shortcuts need negative energy, so the
+question is how much a theory can have. `Warp/NegativeEnergy.lean` starts with nothing and adds one thing at a time. There is no Hilbert
 space, operator, Hamiltonian, commutator or Planck's constant anywhere in it.
 
 | Added | What follows |
 |---|---|
-| States can be mixed; energy respects mixing | If the vacuum is a mixture containing every other state, and energy averages zero in it, negative energy is **unavoidable** (`negative_unavoidable`) |
-| States can be resized | A limit on energy averaged over a time `τ` can only have the form `-C / τ^d` (`floor_scales`) |
-| One space dimension, energy moving one way, the timing of a state can be reshaped, no infinite battery | **One number `a` decides everything**, as below |
+| States can be mixed; energy respects mixing | If the vacuum is a mixture containing every other state, and energy averages zero in it, negative energy is **unavoidable** (`negative_unavoidable`). The quantum vacuum is like this only as seen from inside a bounded region, and showing that uses quantum theory (Reeh and Schlieder) |
+| States can be resized | If there is a limit on energy averaged over a time `τ`, and nothing sets a length, it has the form `-C / τ^d` (`floor_scales`) |
+| One space dimension, energy moving one way, the timing of a state can be reshaped, no infinite battery | **One number `a` fixes the limit**, as below |
+
+For a theory with at least one state:
 
 - `a` cannot be negative.
-- If `a = 0`, energy is nowhere negative. This is the classical case.
-- If `a > 0`, negative energy is unavoidable, and its exact limit is `-(a/2) ∫ g'²/g` for every weight `g`.
+- If `a = 0`, energy is nowhere negative. Ordinary classical fields are like this.
+- If `a > 0` and the vacuum is allowed, negative energy is unavoidable. The limit is `-(a/2) ∫ g'²/g`, for
+  weights `g` that are positive everywhere and constant far away. It is exact if states can also occur
+  earlier or later (`limit_sharp`).
+- **A purely classical field can have `a > 0`.** A one-way wave `ψ` with energy `ψ²/2 + b ψ'` has `a = b²`
+  and does have negative energy (`classical_theory`, `classical_negative`). So negative energy is not
+  a quantum effect as such.
 - For every `a ≥ 0` such a theory exists (`theory_exists`).
+
+**Assumed, not derived:** reshaping changes energy by the specific rule with `a` times the Schwarzian
+derivative. That is the known anomaly term of conformal field theory.
 
 The total energy is not assumed positive. That follows from having any lower limit at all.
 
-In quantum theory `a = c ħ / 24π`, where `c` counts the kinds of field. The limit is then the known one
-(Flanagan, gr-qc/9706006; Fewster and Hollands, math-ph/0412028). What is done here is to remove the
-quantum assumptions. We have not found that written down elsewhere, after a short search.
+In quantum theory `a = c ħ / 24π`, where `c` measures how much field there is (1 for the
+simplest). This is for one direction; both together have twice the limit. The limit is then the known one
+(Flanagan, gr-qc/9706006; Fewster and Hollands, math-ph/0412028). The proof follows theirs. What is done
+here is to isolate which assumptions it uses. We made only a short search for earlier versions.
 
 **In four dimensions the symmetry is much smaller**, so `C` is not fixed by this argument. It is an open
-dial. For known fields it is finite along the path of a slower-than-light observer. **Along a light ray
-there is no such limit** (Fewster and Roman, gr-qc/0209036). That matters, because shortcuts are decided by light
-rays. It is one reason the quantum question is still open.
+dial. Along the path of a slower-than-light observer it is finite for free fields with the simplest coupling to
+gravity. For fields coupled directly to curvature there is no limit independent of the state, though
+the cost in positive energy is large. For interacting fields it is mostly unknown (Fewster,
+1208.5399, section 5).
+
+**Along a light ray** there is no limit over a finite stretch (Fewster and Roman, gr-qc/0209036). Over a
+complete ray in flat space the total is never negative (Faulkner and others, 1605.08072). Whether a
+suitable version holds in curved space, with gravity responding, is the open question. Shortcuts are
+decided by light rays, so this is the part that matters most.
 
 **Against the bubble's price.** Any bubble of the kind in `negativeEnergy_bubble` must somewhere have
-negative energy density of at least `v² r³ / (32π R⁵)` (`density_needed`). For 100 m at light speed that
-is about 10^21 kg per cubic metre. One known field can hold that for only 6e-25 seconds. To hold it for the
-time light takes to cross the bubble would take about 10^71 kinds of field. This assumes gravity responds
-to the average energy, and that flat-space limits hold over such short times.
+negative energy density of at least `v² r³ / (32π R⁵)` (`density_needed`). For radius 100 m at
+light speed, with `r` close to `R`, that is about 10^21 kg per cubic metre. One simple free field can hold that
+for only 6e-25 seconds. Holding it for the time light takes to travel 100 m would take about 10^71 such fields.
+That last number shows the size of the gap and is not a design: flat-space limits fail at that size. This
+assumes gravity responds to the average energy. It is a cost for one class of bubble at any speed. It
+neither permits nor rules out faster than light in general.
 
 ## Which theories are still credible
 

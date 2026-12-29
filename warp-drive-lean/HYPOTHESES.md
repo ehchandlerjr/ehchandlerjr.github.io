@@ -150,9 +150,10 @@ See `BOUNDARIES.md` for the map.
 
 | Hypothesis | Evidence |
 |---|---|
-| Every state is part of the vacuum (`negative_unavoidable`) | needed: a classical vacuum contains no other state and need not have negative energy. For quantum fields it holds inside a region, up to limits (Reeh and Schlieder) |
+| Every state is part of the vacuum (`negative_unavoidable`) | enough but not necessary: the classical waves in `classical_theory` have negative energy although their vacuum contains no other state. For quantum fields it holds inside a region, up to limits (Reeh and Schlieder) |
 | Energy density falls as the power `d` of size (`floor_scales`) | used; fields with mass break it at long times |
-| Reshaping symmetry with number `a` (`Theory`) | used; special to one space dimension |
+| Reshaping symmetry with number `a` (`Theory`) | used; special to one space dimension. The form of the extra term, `a · schwarz g`, is assumed |
+| States can occur earlier or later (`limit_sharp`) | used only to show the limit is exact |
 | No infinite battery (`stable`) | used. That total energy is nonnegative is proved, not assumed |
 | Profiles continuous with finite total | used |
 | The set of hypotheses is consistent | `theory_exists`, for every `a ≥ 0` |

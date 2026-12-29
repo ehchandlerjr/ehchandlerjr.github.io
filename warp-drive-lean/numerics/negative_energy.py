@@ -7,8 +7,8 @@ T=np.exp(-(x-1)**2)-.8*np.exp(-2*(x+1)**2); S=-g2/g+.5*(g1/g)**2
 I=lambda y,z:np.sum((y[1:]+y[:-1])/2*np.diff(z))
 phi=np.concatenate([[0],np.cumsum((1/g[1:]+1/g[:-1])/2*h)])
 print("total after reshaping", I(g*g*(T+a*S),phi), " predicted", I(g*T,x)+a/2*I(g1**2/g,x))
-# 2. how briefly a bubble's negative energy may last (duration_allowed, v = 1, r = R).
-#    C = 500.56/(16 pi^2) for one massless scalar field, from Fewster's lectures, arXiv 1208.5399, eq. (3):
+# 2. how briefly a bubble's negative energy may last (duration_allowed, v = 1, r close to R).
+#    C = 500.56/(16 pi^2) for one massless scalar field, from Fewster's lectures, arXiv 1208.5399, eq. (4):
 #    500.56 is the lowest eigenvalue of d^4/dt^4 on a unit interval with clamped ends.
 C=500.564/(16*math.pi**2); lp=1.616e-35
 for R in (1,100,1e4):

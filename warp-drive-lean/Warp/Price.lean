@@ -60,19 +60,28 @@ theorem density_needed {β : Space (Fin 3) → Fin 3 → ℝ}
   rw [div_le_iff₀ (by positivity)] at h2
   nlinarith
 
-/-- **How brief it has to be.**  Suppose negative energy lasting a time `τ` can be no deeper than
-`C ℓ² / τ⁴`, the only form allowed by scale (`floor_scales`), with `ℓ` the Planck length.  Then
-`τ⁴ ≤ 32 π C ℓ² R⁵ / (v² r³)`: for `v = 1` and `r = R`, `τ` is about `√(ℓ R)`. -/
+/-- **How briefly it can last.**  `D x s` is the density met, at their own time `s`, by an observer
+who is at `x` at the instant `s = 0` described by `ρ`.  Suppose the theory has a limit of the form
+found in `floor_scales`: density below `-q` for a time `τ` requires `q τ⁴ ≤ C ℓ²`.  Then for any `q`
+short of the bubble's requirement, some observer meets density below `-q`, and only for a time `τ` with
+`q τ⁴ ≤ C ℓ²`.  The limit is an assumption here, not something derived. -/
 theorem duration_allowed {β : Space (Fin 3) → Fin 3 → ℝ}
-    {A : Space (Fin 3) → Matrix (Fin 3) (Fin 3) ℝ} {ρ : Space (Fin 3) → ℝ} {r R v C l τ : ℝ}
-    (hr : 0 ≤ r) (hR : 0 < R) (hC : 0 ≤ C) (hτ : 0 < τ)
+    {A : Space (Fin 3) → Matrix (Fin 3) (Fin 3) ℝ} {ρ : Space (Fin 3) → ℝ}
+    {D : Space (Fin 3) → ℝ → ℝ} {r R v C l q : ℝ}
+    (hr : 0 ≤ r) (hR : 0 < R) (hq : 0 ≤ q)
     (hβ : ∀ j, ContDiff ℝ 2 fun x => β x j) (hout : ∀ x, R < ‖x‖ → ∀ j, β x j = 0)
     (hin : ∀ x, ‖x‖ ≤ r → v ^ 2 ≤ bsq (β x)) (hA : HasShiftGradient β A)
     (hρ : IsEulerianDensity (8 * Real.pi) (fun _ => 0) (fun _ => 1) A ρ)
-    (allowed : ∀ x, -(C * l ^ 2 / τ ^ 4) ≤ ρ x) :
-    v ^ 2 * r ^ 3 * τ ^ 4 ≤ 32 * Real.pi * C * l ^ 2 * R ^ 5 := by
-  have h := density_needed hr hR (by positivity) hβ hout hin hA hρ allowed
-  rw [← mul_div_assoc, le_div_iff₀ (by positivity)] at h
-  linarith
+    (now : ∀ x, D x 0 = ρ x)
+    (limit : ∀ x q t τ, 0 < τ → (∀ s ∈ Set.Icc t (t + τ), D x s ≤ -q) → q * τ ^ 4 ≤ C * l ^ 2)
+    (short : 32 * Real.pi * R ^ 5 * q < v ^ 2 * r ^ 3) :
+    ∃ x, D x 0 < -q ∧ ∀ t τ, 0 < τ → (∀ s ∈ Set.Icc t (t + τ), D x s ≤ -q) →
+      q * τ ^ 4 ≤ C * l ^ 2 := by
+  by_contra hc
+  push Not at hc
+  refine absurd (density_needed hr hR hq hβ hout hin hA hρ fun x => ?_) (not_le.mpr short)
+  by_contra hx
+  obtain ⟨t, τ, hτ, h1, h2⟩ := hc x (by rw [now]; exact not_le.mp hx)
+  exact absurd (limit x q t τ hτ h1) (not_le.mpr h2)
 
 end Warp
