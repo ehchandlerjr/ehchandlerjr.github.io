@@ -19,3 +19,7 @@
 
 - 2026-12-29T03:01:16Z GDELT has no files for 2025-06-14 to 2025-07-01 (404 at the source), which spans the June 2025 Iran strikes. Masked. The headline archive covers those days (without CBS through 06-14), so it is the only news-volume source for that onset; GDELT is the only one after 2026-11-24. Neither alone covers every onset, so news-volume results are reported per source and never spliced.
 - 2026-12-29T03:01:16Z DOJ releases are downloading newest first. Until complete, DOJ days before the oldest fetched page are masked.
+
+- 2026-12-29T03:02:28Z Outcome A is now computed by code/outcomes.py. A first draft counted "continuing" strikes after a quiet spell, which the prereg does not allow and which reporting gaps in Syria would inflate; corrected before any scan. A_primary follows the prereg; A_loose and A_quiet30 are sensitivity versions.
+- 2026-12-29T03:02:28Z Open item: Somalia 2025-02-01 and other first-in-window strikes need the 2017-2024 file to show 30 quiet days before them. Iraq 2026-02-28 shares its day with the Iran war, so outcome A has fewer distinct days than onsets, and days are what is tested.
+- 2026-12-29T03:02:28Z October 2026: U.S. strikes on Iran reported (WSJ, Washington Post) without dates. The month is masked for outcome B, so the 2026-11-02 "resumption" may not follow a real quiet period.

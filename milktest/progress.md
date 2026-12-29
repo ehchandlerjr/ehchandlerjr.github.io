@@ -10,3 +10,4 @@
 - 2026-12-29T02:57:22Z epstein_scandals.csv received (451 rows). Fixed CBS contamination and one malformed date.
 - 2026-12-29T02:58:14Z controls.csv received (644 rows, 631 dated) and checked. Waiting on: iran, military_2017_2024, executive_context; House votes and DOJ downloads.
 - 2026-12-29T03:01:16Z House votes complete (5,148 roll calls, no numbering gaps). official_events rebuilt: 442,739 events. DOJ at 2026-01 and continuing.
+- 2026-12-29T03:02:28Z iran.csv received (230 rows, 83 strike days). outcomes.py written and tested.
