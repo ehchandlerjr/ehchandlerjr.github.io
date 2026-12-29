@@ -105,9 +105,10 @@ theorem price_moving {c : ℝ → ℝ} {lo mid hi top E M : ℝ} (h0 : 0 < lo) (
   linarith
 
 omit [IsFiniteMeasure pos] in
-/-- **No negative total along any ray, no head start.**  For distant doors only the light front itself counts: add up
+/-- **No negative total along any ray, no head start.**  For a compact device and
+distant doors only the light front itself counts (put in by hand, not proved here): add up
 `T_kk` along each of its rays and weight the result by a kernel that is not negative.  If no
-ray's total is negative, the signal is not early, however the device moves. -/
+ray's total is negative, the signal is not early. -/
 theorem no_head_start_weak {k : X → ℝ} (hk : 0 ≤ᵐ[pos] k) : HeadStart.weighted k pos 0 ≤ 0 := by
   have := integral_nonneg_of_ae hk
   simp only [HeadStart.weighted, integral_zero_measure]

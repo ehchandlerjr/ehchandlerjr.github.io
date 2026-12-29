@@ -290,40 +290,55 @@ The last row only shows how slowly the price falls: a signal that narrow over 20
 
 ## Moving and switched-on devices
 
-In `Warp/Moving.lean`, weak gravity only. The device may move, change, start or stop in any way.
+In `Warp/Moving.lean`, weak gravity only. The device may move, change, start or stop. **It has to be compact:** everything in it, and everything it gave off or took in
+during about one crossing time before the signal passes, stays in a region much smaller than the distance to either door. Doors are held at fixed
+far-away positions and clocks are corrected to far-away time; without that, effects as large as the mass or the emitted energy appear.
 
-**Only the light front counts.** Call the plane that travels with the signal the light front. For a device of limited size and doors far away, the
-delay depends only on the matter as that plane sweeps over it. The quantity that counts is
+**Then mainly the light front counts.** Call the plane that travels with the signal the light front. The quantity that counts is
 
 `T_kk` = energy density + pressure along the path - 2 × momentum density along the path.
 
-So the price for any shape above holds for moving devices too, with this in place of `ρ + p`, added up over the front
-(`price_moving`, `plane_full`), and with energy minus momentum along the path in place of the total mass `M`. `numerics/moving.py` tests the formula on made-up devices moving at up
-to 1.5 times the speed of light: it gives the true delay to about 0.1%.
+For zero total mass the price for any shape above carries over, with this in place of `ρ + p` and "negative part" meaning the largest on any plane the signal feels
+(`price_moving`). Otherwise energy minus momentum along the path takes the place of `M`, and the logarithm shifts with the speed.
+`numerics/moving.py` tests the formula on made-up devices with zero total and speeds up to 1.5 times light (right to about 0.2%), and on a moving mass.
 
-- **The device only has to be right while the signal passes.** Before and after, it can be anything energy conservation allows.
-- **Positive energy that moves along with the signal at nearly light speed costs almost nothing** (`counts_between`).
-- **No head start without a ray whose total is negative** (`no_head_start_weak`). Add up `T_kk` along each ray of the front. If no total is
-  negative, the signal is not early, however the device moves.
+- **After the signal has passed, the device can do anything** that energy conservation allows.
+- **Positive energy that moves along with the signal at nearly light speed costs almost nothing** (`counts_between`). That removes a cost; it gives no head start.
+- **No head start without a ray whose total is negative** (`no_head_start_weak`, with the step to the light front put in by hand). Add up `T_kk` along each complete ray of the front. If no
+  total is negative, the signal is not early, however a compact device moves.
 
-**The last point is a strong "no".** For ordinary quantum fields in flat space, without fixed boundaries, those totals are proved never to be negative (Faulkner, Leigh,
-Parrikar and Wang, 1605.08072; Hartman, Kundu and Tajdini, 1610.05308). So to first order in gravity, no isolated device made of such matter gives a
-head start between distant doors, moving or not. What is left: strong gravity, matter outside those proofs, or a different law of gravity or space.
+**The last point is a strong "no".** For quantum fields in flat space, without fixed boundaries, those totals are never negative on average. This is derived for unitary
+relativistic theories in more than two dimensions, at a physicist's level of rigour (Faulkner, Leigh, Parrikar and Wang, 1605.08072; Hartman, Kundu and Tajdini, 1610.05308, for
+interacting theories), and earlier for free fields. So to first order in gravity, no compact device made of such matter gives a head start on average. If a total is exactly zero, the next order decides.
+
+**A bubble that travels from door to door is not compact in this sense,** and the signal feels only part of each ray. But let the signal carry on past both doors, to
+distances much larger than the whole trip. The total delay is again not negative, and delays along the way add up. So any gain between the doors must be lost again
+**beyond the doors, on the same line**, through something there that delays light by at least as much. Whether known matter can do that is not settled here.
+
+**What is left:** strong gravity, payback beyond the doors, matter outside those derivations, or a different law of gravity or kind of space.
 
 ## Solving it: contradictions
 
+**Nobody knows a way to beat light.** What follows is a list of places to look.
+
 Genrich Altshuller, working with Soviet patents, claimed that inventions come from finding the exact contradiction and removing it, not from a compromise. His method
-is called TRIZ. It suggests candidates; it proves nothing, and we found no controlled study of how well it works. Used here, it gives a list to test.
+is called TRIZ. It suggests candidates; it proves nothing about physics. One controlled study with engineering students found more novel and more varied
+ideas, but slightly fewer (Vargas Hernandez, Schmidt and Okudan, J. Mech. Design 135, 101009, 2013).
 
 **The contradiction:** the light front must meet a negative total along some ray, and matter as we know it does not allow that.
 
+"Open" means only that nothing on this map rules it out. No row except the last is a known way to do anything.
+
 | Way to separate the two demands | Idea | What the map says |
 |---|---|---|
-| In time | Borrow negative energy now, pay back later | Fails in weak gravity with known quantum matter: the payback has to fall on the same ray, and at least cancels the debt |
-| In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone, so the same rule forbids it |
+| In time | Borrow negative energy now, pay back later | Closed for a compact device, in weak gravity with known quantum matter: the payback falls on the same ray. **Not settled** if it falls beyond a door |
+| In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone. Closed for a compact device, as above |
 | By motion | Let the positive energy travel along with the signal | Removes the cost of positive mass, not the need for a negative ray |
-| By direction | Matter with tension greater than its energy density | Counts as negative; no known ordinary matter does this |
-| Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet or tunnel | **Open for sheets** (`ExtraDimension.lean`): positive energy *creates* shortcuts, for gravity signals only. Tunnels are known on paper but take longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |
+| By direction | Tension greater than the energy density | Happens locally in quantum fields, as between Casimir plates. The ray totals are still not negative. Closed for a compact device |
+| By strength | Strong gravity | **Open**: the flat-space results do not apply. A self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
+| By other matter | A classical field coupled directly to curvature | Can break the ray rule on paper, but the wormholes found this way need field values beyond the Planck scale (Barceló and Visser, gr-qc/0003025) |
+| Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet | **Open only for messages by gravity**, not for travellers (`ExtraDimension.lean`). Positive energy *creates* these shortcuts, but compact objects fail in our model and the saving is tiny |
+| By a tunnel | Go through a wormhole | Known on paper with quantum negative energy inside, but it takes longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |
 | By changing the rule | A law of gravity with an extra term that pays | **Open** (`extra_must_pay`): the term's total along the ray must be negative |
 | By changing the goal | Arrive within a lifetime, not before light | **Allowed by known physics.** See below |
 
@@ -336,7 +351,8 @@ new physics. Speeding up at 1 g halfway and slowing down at 1 g:
 | 100 light years | 9 | 102 |
 | 2.5 million light years, Andromeda | 29 | 2.5 million |
 
-The energy needed is enormous and no engine we know can do it, but no law of physics is in the way. It does not help anyone waiting at home.
+No law of physics is in the way, but no engine we know comes close. Even a perfect rocket that turns fuel into light would need about 7 trillion times its final mass to reach
+Andromeda and stop, and at such speeds the thin gas between stars becomes deadly radiation. It does not help anyone waiting at home.
 
 ## Is string theory, M-theory or K-theory useful here?
 

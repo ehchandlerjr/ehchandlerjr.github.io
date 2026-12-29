@@ -230,10 +230,13 @@ contexts, Chu spaces and institutions.
 
 | Hypothesis | Evidence |
 |---|---|
-| Weak gravity, no waves coming in; delay = sum of `2 T_kk / v` | **put in by hand**: linearized Einstein gravity. The change of variable is proved (`plane_rate`); the whole formula is tested in `numerics/moving.py` |
+| Weak gravity, no waves coming in; delay = sum of `2 T_kk / v` | **put in by hand**: linearized Einstein gravity. The change of variable is proved (`plane_rate`); the formula is tested in `numerics/moving.py` |
+| Compact device, over about one crossing time before the signal passes | needed for the light front to dominate; excludes a bubble that travels from door to door |
+| Cut-offs in `price_moving` | for a slow device `lo = w²/2D`, `mid = R²/2D`, `hi = 2D`, `top` slightly above; for speed `β`, `hi = 2D(1-β)/(1+β)` |
+| Doors at fixed far-away positions, far-away clocks | convention; ignores shifts of the order of the mass or emitted energy |
 | Every plane `v = const` carries the same total `M` | energy and momentum conservation for an isolated source; put in by hand |
-| Distant doors: only the light front counts | leading order in device size over distance |
-| Quantum matter has no negative ray total | cited results for flat space without boundaries; not in Lean |
+| Distant doors: only the light front counts | leading order in device size over distance; put in by hand |
+| Quantum matter has no negative ray total | cited: average value, complete rays, flat space of more than two dimensions, no fixed boundaries, unitary relativistic fields; gravity responds to the average; not in Lean |
 
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 

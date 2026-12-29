@@ -23,3 +23,13 @@ def test(beta,L,T,D):
     return tot,true
 for beta,L,T in ((0,1,2),(.5,1,2),(.9,1,2),(-.6,1,2),(1.5,1,1)):
     print(f"device speed {beta:4}: "+"; ".join(f"doors {D:g}: {test(beta,L,T,D)[0]:.4f}" for D in(20,2000))+f"; true {test(beta,L,T,20)[1]:.4f}")
+# The cases above have zero total on every plane.  This one does not: a mass m = 1 moving at speed beta.
+# Plane total M = gamma (1 - beta); planes felt in full from b^2/2D to 2D(1-beta)/(1+beta).
+print("moving mass, doors at 1e5, distance 1 from the path: direct field sum / price_moving with equality")
+from math import log,sqrt
+for beta in (0,.5,.9,-.5):
+    g=1/sqrt(1-beta*beta); D=1e5; M=g*(1-beta)
+    u=np.linspace(-math.asinh(D*g*(1-beta))-1,math.asinh(D*g*(1-beta))+1,400001); X=np.sinh(u); s=X/(g*(1-beta)); ok=abs(s)<=D
+    # rest frame: h_kk = 4 m (k.u)^2 / r', k.u = gamma (1-beta), r' = sqrt(gamma^2 (s - beta s)^2 + b^2)
+    f=2*(g*(1-beta))**2/np.cosh(u)*np.cosh(u)/(g*(1-beta))*ok
+    direct=np.sum((f[1:]+f[:-1])/2)*(u[1]-u[0]); print(f"  speed {beta}: {direct:.3f} / {2*M*log(2*D*(1-beta)/(1+beta)*2*D):.3f}")
