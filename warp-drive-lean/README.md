@@ -15,6 +15,7 @@ needs it. No `sorry`. Lean and Mathlib v4.37.1.
 - `POSITIVE_ENERGY.md`: slow clocks, tides and heat engines with ordinary matter
 - `ADSORPTION.md`: metal ions competing for a surface, one assumption at a time
 - `LAZAR.md`: the "element 115" propulsion claims tested against nuclear physics
+- `OLD_IDEAS.md`: old rivals of QCD, and a new test of "strong gravity"
 - `HYPOTHESES.md`: every assumption and the evidence that it is needed
 - `REVIEW.md`: comparison with the published literature
 
