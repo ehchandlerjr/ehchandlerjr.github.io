@@ -246,8 +246,18 @@ contexts, Chu spaces and institutions.
 | One test function `φ` with `L φ > 0` | textbook for the Laplacian on a bounded region; an example is given for compartments |
 | `X` compact with edge `B` | a large ball around the device |
 | `Δ N = 4π N (ρ + p₁ + p₂ + p₃)` | Einstein's equation for unchanging devices, put in by hand; round case checked in `numerics/strong.py` |
-| Metric `-N² dt² + (space)`: no rotation, no internal flows | used in `Static.lean`; on paper the result fails for a spinning ring |
+| Metric `-N² dt² + (space)`: no rotation, no internal flows | used in `Static.lean`; `Spin.lean` drops it |
 | Clock rate at most 1 on the edge | true far away if the total mass is not negative |
+
+## Spinning devices: `Spin.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Metric `-α² dt² + γ (dx + β dt)(dx + β dt)`, unchanging in time | general for an unchanging spacetime that can be cut into slices of equal time |
+| `Δ α = α (K² + 4π (ρ + p₁ + p₂ + p₃))` | Einstein's equation for slices of zero mean curvature, put in by hand; such slices are assumed to exist. Checked for Kerr in `numerics/spin.py`. Energy and pressures are those seen by observers at rest in the slices |
+| Drag slower than light: `|β| < α` | used; fails close to a fast-spinning black hole |
+| Clock rate at most 1 on the edge | true far away if the total mass is not negative |
+| Ring: tension `v²` times density | needed for the ring to hold itself together when its own gravity is weak |
 
 ## Implications: `Implied.lean`
 

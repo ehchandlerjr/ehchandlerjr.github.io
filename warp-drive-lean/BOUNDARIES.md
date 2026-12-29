@@ -299,8 +299,7 @@ it sits in the shared trunk (`Trunk/Peak.lean`).
 
 **What this does not close:**
 
-- **Rotation and internal flows.** The proof leaves them out, and the statement can then fail. On paper, in weak gravity: light running along a thin spinning ring beats the ruler once the ring moves faster than a quarter of
-  light speed, with ordinary energy and no net tension. That is not a head start over flat-space light.
+- **Rotation and internal flows.** The proof leaves them out; see the next section.
 - **It compares with the ruler, not with flat space.** Strong gravity also bends space, and a path's ruler length need not equal the distance in flat space. For round devices with
   no negative mass inside, the next section closes this.
 - **The condition is easier to break than the others.** Energy plus all pressures is negative for a positive vacuum energy, like the dark energy that speeds up
@@ -311,6 +310,30 @@ it sits in the shared trunk (`Trunk/Peak.lean`).
 
 For strong gravity with flat surroundings, `forever_route` still applies, so what is missing there is a proof that quantum matter obeys the ray rule in
 curved space. For the rays that matter (fastest ones) this is conjectured (0705.3193), not proved.
+
+## Spinning devices
+
+In `Warp/Spin.lean`, for devices that spin or have matter flowing inside, but whose spacetime does not change with time. Spin drags space along, so light going with it gains and light going against it loses.
+
+**Any strength of gravity**, if energy plus all pressures is nowhere negative:
+
+- **There and back along one path never beats the ruler, however fast the device spins** (`round_trip`). What one direction gains, the other loses, or more.
+- **One way, light can beat the ruler, but by less than a factor of two** (`speed_lt_two`).
+- **Spin only slows these clocks further** (`clock_le`).
+
+This does not cover a loop that goes out along one side and back along the other: that can run with the spin all the way.
+
+**Weak gravity, against flat-space light: spin gives no head start, not even one way**, for a compact device with ordinary matter and distant doors. The ray rule already covers moving matter
+(`no_head_start_weak`). Matter running along with the light counts less, down to nothing at light speed, but never below nothing (`ring_null`).
+
+**Example** (`numerics/spin.py`): a thin ring held together by its own tension. Light following it round, with the spin, beats the ruler once the ring is thin and fast: for a thickness of 1/100 of the radius, at
+half of light speed. It is still later than light in flat space. On a straight line grazing the ring, spin cuts the delay by up to 42%, and that light does not even beat the ruler. An earlier version of this page
+gave a quarter of light speed as the threshold for any light along the ring; that was wrong.
+
+**What spin is good for:** it makes positive mass near the path cost less delay. It does not replace the negative part.
+
+**What stays open:** strong gravity against flat-space light, regions where the drag is so strong that nothing can stand still, and spacetimes that cannot be cut into the slices used here (Gödel's universe, for
+example).
 
 ## Every implication at once
 
@@ -453,7 +476,7 @@ ideas, but slightly fewer (Vargas Hernandez, Schmidt and Okudan, J. Mech. Design
 | In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone. Closed for a compact device, as above |
 | By motion | Let the positive energy travel along with the signal | Removes the cost of positive mass, not the need for a negative ray |
 | By direction | Tension greater than the energy density | Happens locally in quantum fields, as between Casimir plates. The ray totals are still not negative. Closed for a compact device |
-| By strength | Strong gravity | **Partly open**: closed for unchanging, non-rotating devices against the ruler, if energy plus all pressures is not negative. Otherwise open. The ray rule for quantum matter is not proved in curved space; a self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
+| By strength | Strong gravity | **Partly open**: closed for unchanging devices against the ruler, if energy plus all pressures is not negative; with spin, only for there and back along one path. Otherwise open. The ray rule for quantum matter is not proved in curved space; a self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
 | By other matter | A classical field coupled directly to curvature | Can break the ray rule on paper, but the wormholes found this way need field values beyond the Planck scale (Barceló and Visser, gr-qc/0003025) |
 | Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet | **Open only for messages by gravity**, not for travellers (`ExtraDimension.lean`). Positive energy *creates* these shortcuts, but compact objects fail in our model and the saving is tiny |
 | By a tunnel | Go through a wormhole | Known on paper with quantum negative energy inside, but it takes longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |
