@@ -244,36 +244,49 @@ comparison. Olum (gr-qc/9805003) has a result without the weak-field limit, for 
 
 ## What does a head start cost?
 
-In `Warp/HeadStart.lean`. `A` is the head start over light crossing the same distance in flat space. Masses, energies and times are all given as lengths (`GM/c²`, `c t`).
-Distance is circumference over `2π`, and time is by clocks at the doors' distance `D`, corrected for the outside mass.
+In `Warp/HeadStart.lean`. `A` is the head start over light crossing the same distance in flat space. Masses, energies and times are all
+given as lengths (`GM/c²`, `c t`). Time is far-away time: clocks at the doors run slow because of the outside mass, and left uncorrected they can show
+an apparent gain of up to about `2M` that is not a faster signal.
 
-**1. Round, unchanging devices, any strength of gravity** (`ledger`, `price`, `no_head_start`). With the signal going straight through
-the centre, `m(r)` the mass inside radius `r`, and `f = 1 - 2m/r > 0`:
+**"Negative energy" here means energy density plus pressure along the signal, `ρ + p`, where that sum is negative.** Strong tension can do it
+even if the energy density itself is positive.
+
+**What is covered:** devices at rest between the doors that never change. A moving bubble or a device that is switched on is not.
+
+**1. Round devices, any strength of gravity** (`ledger`, `price`, `no_head_start`). The signal goes straight through the centre, `r` is
+circumference over `2π` and grows steadily outward, `m(r)` is the mass inside radius `r`, and `f = 1 - 2m/r > 0`:
 
 `∫ 4π r² (ρ + p) / f dr  ≤  - A/2 - 2 ∫ m / r dr`
 
-- The left side is the net null energy: energy density `ρ` plus radial pressure `p`, so tension counts as negative.
-- If `m(r)` is never negative and equals `M` outside radius `R`, the net has to be below `-(A/2 + 2M log(D/R))`. Positive mass is an extra
+- If `m(r)` is never negative and equals `M` outside radius `R`, the left side has to be below `-(A/2 + 2M log(D/R))`. Positive mass is an extra
   cost, and it grows with distance.
 - If neither `m(r)` nor `ρ + p` is ever negative, there is no head start at all, however strong gravity is.
+- `ρ + p ≥ 0` along the signal is not enough by itself: a negative `m(r)` can also give a head start. It needs negative energy density somewhere.
+- The weight `1/f` is more than 1 where `m(r)` is positive. Close to forming a black hole, the unweighted amount can be much smaller.
 - The factor `1/2` cannot be improved for small head starts (`numerics/head_start.py`).
-- For other laws of gravity the same inequality holds with the null curvature in place of `ρ + p`. Einstein's equation only translates one into the other.
+- For other laws of gravity in which signals follow light rays, put `R_kk / 8π` (the null curvature) in place of `ρ + p`. Then `m(r)` only stands for
+  `r (1 - f) / 2` and need not be a mass.
 
-**2. Any shape, weak gravity** (`price_any_shape`, `ring_average`). For an unchanging device of radius `R`, with negative parts no closer than `w` to
-the path and total mass `M`:
+**2. Any shape, weak gravity** (`price_any_shape`, `ring_average`). The device has radius `R` and total mass `M`, its negative parts are no closer
+than `w` to the path, and the doors are far away:
 
-`negative energy  ≥  (A + 4M log(2√(D₁D₂) / R)) / (4 log(R / w))`
+`negative part  ≥  (A + 4M log(2√(D₁D₂) / R)) / (4 log(R / w))`
 
-A thin thread of negative energy along the path is cheaper than a round device, but only by a logarithm. The signal gains nothing from a thread thinner
-than itself, on average over its edge.
+Distances here are in isotropic coordinates; with circumference over `2π`, put `A - 2M` for `A`. Averaged over its edge, a signal of radius `w` gains
+nothing from negative energy closer to the path than `w`.
 
-| `R = 100 m`, no net mass | negative energy for a head start of 1 m (3 billionths of a second) |
+**What makes it cheaper is negative energy close to the path with positive energy further out,** and only by a logarithm. A thin thread does this. So does
+a round device with a small negative core, where `m(r)` is negative; the ledger then gives nearly the same logarithmic price.
+
+| `R = 100 m`, total mass zero, head start 1 m (3 billionths of a second) | at least this much negative `ρ + p` |
 |---|---|
-| round, `m(r)` never negative | 0.35 Jupiter masses |
-| thread 1 m wide | 0.04 Jupiter masses |
-| thread one atom wide | 0.006 Jupiter masses, 2 Earth masses |
+| round, mass inside every radius not negative, `f` close to 1 | 0.35 Jupiter masses |
+| any shape, negative part at 1 m or more from the path | 0.04 Jupiter masses |
+| the same with one atom's radius, 10⁻¹⁰ m | 0.006 Jupiter masses, 2 Earth masses |
 
-**These are costs, not recipes.** They say what is needed at least, not that any matter can provide it or hold it in place.
+The last row only shows how slowly the price falls: a signal that narrow over 200 m would need light of absurdly high energy.
+
+**These are minimum costs, not recipes.** They do not say that any matter can provide this or hold it in place.
 
 ## Is string theory, M-theory or K-theory useful here?
 

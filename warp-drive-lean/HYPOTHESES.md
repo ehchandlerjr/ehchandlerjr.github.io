@@ -217,10 +217,13 @@ contexts, Chu spaces and institutions.
 
 | Hypothesis | Evidence |
 |---|---|
-| Round and unchanging, no horizon (`u < 1`), signal through the centre | used in part 1 |
+| Round and unchanging, regular centre, no horizon and no neck (`u < 1`), signal through the centre | used in part 1 |
+| `Φ'` and `u` continuous: no thin shells or sharp edges | used; those are limits of smooth devices, a step not in Lean |
+| Far-away clocks (`Φ D = 0`) | convention |
 | `Φ' = 4π r (ρ + p) / f` | Einstein's equation, put in by hand; checked symbolically in `numerics/head_start.py` |
 | `m(r) ≥ 0` at every radius | needed for `price` and `no_head_start`, not for `ledger` |
-| Any shape: delay is a sum with kernel `4 log(2√(D₁D₂)/b)` | **put in by hand**: weak, unchanging Einstein gravity, distant doors |
+| Any shape: delay is a sum with kernel `4 log(2√(D₁D₂)/b)` | **put in by hand**: weak, unchanging Einstein gravity, distant doors, isotropic distances |
+| Any shape: `w` can be the signal's radius | from `ring_average`, for the average over the signal's edge; the link is not in Lean |
 | Any shape: positive minus negative part equals the total mass `M` | holds in weak gravity because the stresses of an isolated unchanging body add up to zero |
 
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`

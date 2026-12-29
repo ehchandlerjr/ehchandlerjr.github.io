@@ -7,7 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 /-!
 # What a head start costs
 
-**1. Round, unchanging devices, any strength of gravity.**  Every such geometry without horizons is
+**1. Round, unchanging devices, any strength of gravity.**  Every such geometry with a regular centre, no horizon,
+and spheres that grow steadily outward is
 `-e^(2Φ) f dt² + dr² / f + r² dΩ²` with `f = 1 - 2 m(r) / r`.  Light moving straight through the centre has
 `dt/dr = e^(-Φ) / f`.  The null curvature it meets is `2 f Φ' / r`, so in Einstein's gravity
 `Φ' = 4π r (ρ + p) / f`, with energy density `ρ` and radial pressure `p`.  That equation is the only place the law of
@@ -95,7 +96,8 @@ theorem no_head_start (hD : 0 ≤ D) (hΦ : ∀ r, HasDerivAt Φ (deriv Φ r) r)
 variable {X : Type*} [MeasurableSpace X]
 
 /-- Advance from a device with positive and negative parts, each bit weighted by a kernel `k`.
-In weak Einstein gravity, for an unchanging device, `k = 4 log (2 √(D₁ D₂) / b)` at distance `b` from the path. -/
+The weight is energy density plus pressure along the path.  In weak Einstein gravity, for an unchanging
+device and isotropic distances, `k = 4 log (2 √(D₁ D₂) / b)` at distance `b` from the path. -/
 noncomputable def weighted (k : X → ℝ) (pos neg : Measure X) : ℝ := ∫ x, k x ∂neg - ∫ x, k x ∂pos
 
 /-- **The price for any shape.**  Kernel at least `lo` where the positive part is and at most `hi` where the negative part
@@ -131,7 +133,7 @@ theorem price_any_shape {b : X → ℝ} {pos neg : Measure X} [IsFiniteMeasure p
   rw [div_le_iff₀ (by positivity)]
   linarith
 
-/-- **A signal cannot use anything thinner than itself.**  Averaged over a ring of radius `w`, the logarithm of the
+/-- **On average, a signal gains nothing from what is thinner than itself.**  Averaged over a ring of radius `w`, the logarithm of the
 distance to any point of the plane is at least `log w`, even for points inside the ring.  So `w` above can be taken to
 be the width of the signal. -/
 theorem ring_average (c a : ℂ) {w : ℝ} (hw : 0 < w) :
@@ -139,7 +141,7 @@ theorem ring_average (c a : ℂ) {w : ℝ} (hw : 0 < w) :
   rw [circleAverage_log_norm_sub_const_eq_log_radius_add_posLog hw.ne']
   linarith [Real.posLog_nonneg (x := w⁻¹ * ‖c - a‖)]
 
-/-- The bound for any shape is attained: all negative at `n`, all positive at `p`. -/
+/-- The bound is attained by two weighted points (not shown to be a body in balance): all negative at `n`, all positive at `p`. -/
 theorem weighted_sharp [MeasurableSingletonClass X] (k : X → ℝ) (p n : X) {E M : ℝ} (hE : 0 ≤ E)
     (hM : 0 ≤ M + E) :
     weighted k (ENNReal.ofReal (M + E) • Measure.dirac p) (ENNReal.ofReal E • Measure.dirac n)
