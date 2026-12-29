@@ -23,8 +23,8 @@ The pattern: the general claim was often fine, and "this is the fundamental theo
 | Momentum transfer squared | Idea, for every particle | Pion | Proton |
 |---|---|---|---|
 | 0.5 GeV² | 0.76 | 0.74 | 0.62 |
-| 1 GeV² | 0.62 | 0.58 | 0.43 |
-| 2 GeV² | 0.45 | 0.41 | 0.21 |
+| 1 GeV² | 0.62 | 0.59 | 0.42 |
+| 2 GeV² | 0.45 | 0.41 | 0.23 |
 
 - **For the pion it works.** Broniowski and Ruiz Arriola (2405.07815) fit a mass of 1.24 ± 0.03 GeV to the lattice data; the real f₂ has 1.275 GeV.
 - **As a universal law, like gravity, it fails.** The proton is far from the same curve. The same authors describe it with four spin-2 mesons instead of one (2503.09297).
