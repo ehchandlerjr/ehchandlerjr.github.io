@@ -1,6 +1,6 @@
 # Shaping spacetime with ordinary matter
 
-What can be done without negative energy, and what does it cost? Clocks can be slowed. By `Warp/Static.lean`, an unchanging device made of matter whose energy plus pressures is nowhere negative cannot speed
+What can be done without negative energy, and what does it cost? Clocks can be slowed. By `Warp/Static.lean`, an unchanging, non-rotating device made of matter whose energy plus pressures is nowhere negative cannot speed
 them up.
 
 ## Slowing clocks: `Warp/SlowClock.lean`

@@ -13,7 +13,8 @@ print("random networks faster than their best device:",bad,"of 300")
 # 2. chains of massive devices, radius 100 m, head start 100 m each, one Jupiter mass
 M,rho,G=1.41,100.,100.
 one=2*rho*math.exp(G/4/M); lim=rho*math.exp(1+G/4/M)
-print(f"one device: longest trip {one:.3g} m; bound for any chain {lim:.3g} m")
+print(f"one device at a door: {rho*(1+math.exp(G/2/M)):.3g} m, the limit for any chain (any_chain)")
+print(f"one device midway: longest trip {one:.3g} m; bound for an evenly spaced chain {lim:.3g} m")
 for L in (1e4,1e6,1e8):
     N=np.arange(1,int(lim/L)+2); f=np.array([0]+list(np.cumsum(np.log(N))))[1:]
     s=N*G-4*M*(N*math.log(L/rho)+f); i=s.argmax(); z=N[s>=0]

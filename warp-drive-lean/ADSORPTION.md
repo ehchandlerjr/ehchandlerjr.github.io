@@ -44,4 +44,4 @@ species. If it is small, the data are consistent with *some* model, which is wea
 **What it needs:** one temperature; activities, not concentrations; and every species whose activity changes, protons included. Uptakes are taken as positive in the script; a species that is
 released needs a small change.
 
-**Not new:** the mathematics is cyclical monotonicity (Rockafellar), known in economics as Afriat's theorem. We have not searched for its use on adsorption data. That different exponents for different ions break thermodynamics is known.
+**Not new:** the mathematics is cyclical monotonicity (Rockafellar), closely related to Afriat's theorem in economics. We have not searched for its use on adsorption data. That different exponents for different ions break thermodynamics is known.

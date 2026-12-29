@@ -265,12 +265,20 @@ contexts, Chu spaces and institutions.
 | `T ≥ 0` at every point | used; an average version is not proved |
 | Four dimensions; a front along the whole ray | used |
 
+## Unchanging devices: `Static.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Metric `-N² dt² + (space)`: no rotation, no internal flows | used; fails for a spinning ring |
+| `Δ N = 4π N (ρ + p₁ + p₂ + p₃)` | Einstein's equation, put in by hand |
+
 ## Networks: `Network.lean`
 
 | Hypothesis | Evidence |
 |---|---|
 | Each step takes a fixed time, whatever the others do; triangle inequality outside | used in `ratio`, `saving`, `chain`; true only if devices do not disturb each other |
-| `chain_limit`: delays of separate masses add | weak gravity, put in by hand; devices well apart (`L` much larger than `ρ`), in a row, all alike |
+| `chain_limit`: delays of separate masses add | weak gravity, put in by hand; devices well apart, in a row, all alike, evenly spaced, doors one spacing beyond the ends |
+| `any_chain`: the same, with any spacing | doors outside every device, on the same line |
 
 ## Filling the best places first: `Trunk/Fill.lean`, `Warp/Best.lean`, `Thermo/Sites.lean`
 

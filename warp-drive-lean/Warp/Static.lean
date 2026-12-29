@@ -2,7 +2,7 @@ import Trunk.Peak
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
-# Unchanging devices of any shape, any strength of gravity
+# Unchanging, non-rotating devices of any shape, any strength of gravity
 
 The metric is `-N² dt² + (space)`.  Light covers ruler distance `dl` in time `dl / N`, where `N` is the clock rate
 at that place, `1` far away.  Einstein's equation gives `Δ N = 4π N (ρ + p₁ + p₂ + p₃)`; that is the

@@ -47,7 +47,7 @@ theorem chain (L G : ℝ) (N : ℕ) :
     convert this using 1
     push_cast; ring
 
-/-- **Mass limits a chain almost as much as one device.**  `N` devices of radius `ρ`, mass `M` and head start `G` stand at
+/-- **An evenly spaced chain.**  `N` devices of radius `ρ`, mass `M` and head start `G` stand at
 `L, 2L, …, NL`, with doors at `0` and `(N + 1) L`.  Delays add in weak gravity, to
 `4M (N log (L/ρ) + log N!) - N G`.  If the chain still beats flat-space light, it is no longer than about
 `e ρ exp (G / 4M)`. -/
@@ -70,5 +70,36 @@ theorem chain_limit {M ρ L G : ℝ} {N : ℕ} (hM : 0 < M) (hρ : 0 < ρ) (hL :
     exact le_of_mul_le_mul_left h4 hn
   rw [← div_le_iff₀' hρ]
   exact (Real.log_le_iff_le_exp (by positivity)).mp h2
+
+/-- **No chain, however it is spaced, reaches farther than one device placed right at a door.**  Device `k` is `a k` from the
+first door and `b k` from the second, neither less than `ρ`.  Alone it costs `2M log (a b / ρ²) - G`, and costs add.  If the chain
+still beats flat-space light, the doors are at most `ρ (1 + exp (G / 2M))` apart. -/
+theorem any_chain {ι : Type*} {s : Finset ι} (hs : s.Nonempty) {M ρ G D : ℝ} (hM : 0 < M) (hρ : 0 < ρ)
+    {a b : ι → ℝ} (ha : ∀ k ∈ s, ρ ≤ a k) (hb : ∀ k ∈ s, ρ ≤ b k) (line : ∀ k ∈ s, a k + b k = D)
+    (gain : ∑ k ∈ s, (2 * M * Real.log (a k * b k / ρ ^ 2) - G) ≤ 0) :
+    D ≤ ρ * (1 + Real.exp (G / (2 * M))) := by
+  obtain ⟨k, hk, h⟩ : ∃ k ∈ s, 2 * M * Real.log (a k * b k / ρ ^ 2) - G ≤ 0 := by
+    by_contra hc
+    push Not at hc
+    exact absurd (Finset.sum_pos hc hs) (not_lt.mpr gain)
+  have a0 := hρ.trans_le (ha k hk)
+  have b0 := hρ.trans_le (hb k hk)
+  have h1 : Real.log (a k * b k / ρ ^ 2) ≤ G / (2 * M) := by
+    rw [le_div_iff₀ (by positivity)]; linarith
+  have h2 := (Real.log_le_iff_le_exp (by positivity)).mp h1
+  rw [div_le_iff₀ (by positivity)] at h2
+  have h3 := mul_nonneg (sub_nonneg.mpr (ha k hk)) (sub_nonneg.mpr (hb k hk))
+  have h4 : ρ * (D - ρ) ≤ ρ * (Real.exp (G / (2 * M)) * ρ) := by
+    have := line k hk
+    subst this
+    nlinarith
+  have := le_of_mul_le_mul_left h4 hρ
+  linarith
+
+/-- One device at a door reaches that far. -/
+theorem one_at_door {M ρ G : ℝ} (hM : 0 < M) (hρ : 0 < ρ) :
+    2 * M * Real.log (ρ * (ρ * Real.exp (G / (2 * M))) / ρ ^ 2) - G = 0 := by
+  have : ρ * (ρ * Real.exp (G / (2 * M))) / ρ ^ 2 = Real.exp (G / (2 * M)) := by field_simp
+  rw [this, Real.log_exp]; field_simp; ring
 
 end Warp.Network

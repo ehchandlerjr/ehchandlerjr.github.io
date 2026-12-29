@@ -290,7 +290,7 @@ The last row only shows how slowly the price falls: a signal that narrow over 20
 
 ## Strong gravity, any shape
 
-In `Warp/Static.lean`, for devices that never change, of any shape and at any strength of gravity.
+In `Warp/Static.lean`, for devices that never change and do not rotate, of any shape and at any strength of gravity.
 
 **If energy density plus all three pressures is nowhere negative, light never covers a path in less time than its ruler length**
 (`clock_le`, `time_ge_length`), with time read on far-away clocks. The reason is short. Light moves at the local clock rate, a clock can only run fast at a peak of the clock rate, and such
@@ -299,11 +299,13 @@ it sits in the shared trunk (`Trunk/Peak.lean`).
 
 **What this does not close:**
 
+- **Rotation and internal flows.** The proof leaves them out, and the statement can then fail. On paper, in weak gravity: light running along a thin spinning ring beats the ruler once the ring moves faster than a quarter of
+  light speed, with ordinary energy and no net tension. That is not a head start over flat-space light.
 - **It compares with the ruler, not with flat space.** Strong gravity also bends space, and a path's ruler length need not equal the distance in flat space. For round devices with
   no negative mass inside, the next section closes this.
 - **The condition is easier to break than the others.** Energy plus all pressures is negative for a positive vacuum energy, like the dark energy that speeds up
-  the expansion of the universe. That breaks no rule about light rays, so clocks inside a device can run fast without negative energy. It does not follow that
-  the device beats flat-space light.
+  the expansion of the universe. That allows a local peak of the clock rate. In a round device with no negative mass inside it still does not make a clock faster than one far away: that takes tension along the radius
+  greater than the energy density, which breaks the rule about light rays (on paper; other shapes not settled).
 - **One ray is not enough.** `numerics/strong.py` gives a round example with a head start through the centre although the null energy along that ray adds up to a positive
   number. Any "no" based on ray totals has to use many rays.
 
@@ -320,7 +322,9 @@ with up to three assumed at a time. It is a check on a grid, not a proof. What c
   devices this turns the comparison with the ruler into one with flat space.
 - **The null energy condition in every direction is enough, with no condition on the mass.** Proved in weak gravity with doors at the surface (`no_head_start_null`), from an exact
   formula in which every weight is positive (`null_ledger`). Along the radius alone it is not enough. In strong gravity this is open.
-- **Nothing on the list can be dropped for free.** Positive energy density alone, or ray totals alone, do not force "no head start" for doors at the surface.
+- **Nothing on the list can be dropped for free.** Positive energy density alone does not force "no head start" for doors at the surface.
+- **Ray totals on all parallel rays do seem to be enough.** An earlier version of this page said they were not. That was an effect of a coarse grid: the gap shrinks as the grid gets finer, and a first-order
+  argument on paper says it goes to zero. The script now marks such close calls as undecided.
 - **Negative energy density is not needed to beat the ruler, or to have fast clocks.** Strong enough tension does it.
 
 What the method did not do: it found no new way to get a head start. It works here only because the problem is linear, and it covers round devices only.
@@ -333,12 +337,14 @@ gravity and any kind of device with a fixed travel time.
 - **A network is never faster than its best device** (`ratio`). If no device crosses its gap in less than, say, half the outside light time, no route through any number of them does either.
 - **Savings add up, and only add up** (`saving`, `chain`). `N` devices in a row can save `N` times as much as one. So the limit "never more than `G`, however long the trip" holds for one device, not for
   a chain.
-- **With mass, a chain reaches hardly farther than one device** (`chain_limit`). Every device also delays the signal on its way to all the others. In weak gravity, a chain of round devices beats flat-space
-  light over at most about `e ρ exp(G / 4M)`; one device manages `2ρ exp(G / 4M)` between its doors. That is a gain of about a third, however many devices are used.
+- **With mass, no chain reaches farther than one device placed right at a door** (`any_chain`, `one_at_door`). Every device also delays the signal on its way to all the others. In weak gravity, round devices in
+  a row, spaced in any way, beat flat-space light over at most `ρ (1 + exp(G / 2M))`, and a single device at a door already manages that. So a chain can save more time, not reach farther.
+- For a device midway between the doors the reach is only `2ρ exp(G / 4M)`; for an evenly spaced chain, with the doors one spacing beyond its ends, about `e ρ exp(G / 4M)` at most (`chain_limit`).
 - **It does not repair the need for negative energy.** Each device needs its own.
 
-`numerics/network.py`, for devices of one Jupiter mass, 100 m radius and 100 m head start: one device beats flat-space light over up to 10 million km, any chain over at most 13.6 million km. The most
-a chain can save there grows as the devices are packed closer: 28 km with 5,000 of them, 2,800 km (9 milliseconds) with 500,000.
+`numerics/network.py`, for devices of one Jupiter mass, 100 m radius and 100 m head start: with the device midway, the doors can be 10 million km apart; in an evenly spaced chain, at most 13.6 million km. With one device at
+a door, the formula allows about 27 light years, though what is left of the 100 m shrinks all the way. The most an evenly spaced chain can save grows as the devices are packed closer: 28 km with 5,000 of
+them, 2,800 km (9 milliseconds) with 500,000.
 
 ## The best possible arrangement
 
@@ -364,7 +370,7 @@ In `Warp/ScalarTensor.lean`. Scalar-tensor gravity adds one field `φ` that sets
 - the field is healthy (`ω ≥ -3/2`),
 - matter's null energy is never negative.
 
-Then a front along a whole ray needs empty space on all of it, and for `ω > -3/2` a constant field too. This holds point by point for matter, not only on average. The proof
+Then a front along a whole ray needs zero null energy from matter everywhere on it, and for `ω > -3/2` a constant field too. This holds point by point for matter, not only on average. The proof
 finds a combination of the front and the field that can only fall (`shifted`).
 
 So this family cannot give the ray that `forever_route` calls for, unless gravity's strength runs away. That fits the known wormholes with such a field, which need values beyond the Planck scale
@@ -447,11 +453,11 @@ ideas, but slightly fewer (Vargas Hernandez, Schmidt and Okudan, J. Mech. Design
 | In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone. Closed for a compact device, as above |
 | By motion | Let the positive energy travel along with the signal | Removes the cost of positive mass, not the need for a negative ray |
 | By direction | Tension greater than the energy density | Happens locally in quantum fields, as between Casimir plates. The ray totals are still not negative. Closed for a compact device |
-| By strength | Strong gravity | **Partly open**: closed for unchanging devices against the ruler, if energy plus all pressures is not negative. Otherwise open. The ray rule for quantum matter is not proved in curved space; a self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
+| By strength | Strong gravity | **Partly open**: closed for unchanging, non-rotating devices against the ruler, if energy plus all pressures is not negative. Otherwise open. The ray rule for quantum matter is not proved in curved space; a self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
 | By other matter | A classical field coupled directly to curvature | Can break the ray rule on paper, but the wormholes found this way need field values beyond the Planck scale (Barceló and Visser, gr-qc/0003025) |
 | Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet | **Open only for messages by gravity**, not for travellers (`ExtraDimension.lean`). Positive energy *creates* these shortcuts, but compact objects fail in our model and the saving is tiny |
 | By a tunnel | Go through a wormhole | Known on paper with quantum negative energy inside, but it takes longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |
-| By changing the rule | A law of gravity with an extra term that pays | Closed for healthy scalar-tensor and `f(R)` gravity (`scalar_tensor_forever`). **Open** beyond that (`extra_must_pay`), mainly "beyond Horndeski" |
+| By changing the rule | A law of gravity with an extra term that pays | Closed for healthy scalar-tensor and `f(R)` gravity if matter's null energy is nowhere negative and gravity's strength stays bounded (`scalar_tensor_forever`); open there for quantum matter. **Open** beyond that (`extra_must_pay`), mainly "beyond Horndeski" |
 | By changing the goal | Arrive within a lifetime, not before light | **Allowed by known physics.** See below |
 
 **Changing the goal.** Altshuller asked for the result wanted, not the machine imagined. If the goal is that travellers arrive alive, slow clocks do it with no
@@ -474,7 +480,7 @@ divided by the arriving mass:
 | 4.25 light years | 3.5 | 7.6 | 39 |
 | 4.25 light years | 10 | 2.3 | slower than 1 g |
 | 4.25 light years | 40 | 1.24 | slower than 1 g |
-| 100 light years | 9 | 490 | 11,000 |
+| 100 light years | 9 | about 500 | 11,000 |
 
 The third column allows any acceleration, survivable or not, so real trips cost more. An engine whose exhaust is slower than light also costs more. The bound does not apply to a ship that is pushed from
 home or gathers fuel on the way: those are the ways around it.
