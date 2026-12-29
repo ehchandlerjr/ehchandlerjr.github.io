@@ -1,6 +1,6 @@
 """Runs the PROJECT code (outcome_scan.run) on a copy of the matrix with a planted effect, then with it removed. Planted series are new rows, real rows untouched."""
 import sys, pathlib, numpy as np
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import outcome_scan as o
+from paths import ROOT; sys.path.insert(0, str(ROOT / "code")); import outcome_scan as o
 from indep_eca import X, C, ST, name, fam, n, draw_perm
 o.NS = 10000; rng = np.random.default_rng(77); y0 = X[name.index("OUTCOME_A_primary")]; days = np.flatnonzero(y0); use = np.array([i for i in range(len(name)) if fam[i] != "military"]); F, FC = X[use], C[use]
 elig = days[days >= 14]

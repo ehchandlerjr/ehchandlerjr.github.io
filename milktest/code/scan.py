@@ -55,7 +55,7 @@ def scan(X, strata, nsim=100_000, seed=20250120, batch=10_000, precursors=None):
     return dict(hits=hits, eligible=elig, expected=exp / nsim, p_upper=(1 + up) / (1 + nsim), p_lower=(1 + lowp) / (1 + nsim))
 
 @njit(parallel=True, cache=True)
-def sim_segments(days, strata, seg, nsim, seed, block):
+def _segs(days, strata, seg, nsim, seed, block, acc):
     """Like sim_calendars, but (a) each time segment is simulated on its own and wraps inside itself, so long-term trend is kept without
     piling events on segment edges, and (b) runs of `block` consecutive gaps move together, so campaigns stay campaigns.
     `strata` must be nested in `seg`; days with strata -1 are never used."""
@@ -76,11 +76,49 @@ def sim_segments(days, strata, seg, nsim, seed, block):
             if block == 1: w = np.random.permutation(w)
             t = np.random.randint(0, T)
             for i in range(m):
-                for r in range(T):
-                    a, b2 = t - r, t + r
-                    if np.random.random() < .5: a, b2 = b2, a
-                    a, b2 = lo[q] + a % T, lo[q] + b2 % T
-                    if strata[a] == w[i] and not out[s, a]: out[s, a] = 1; break
-                    if strata[b2] == w[i] and not out[s, b2]: out[s, b2] = 1; break
+                done = False
+                for turn in range(50):
+                    for r in range(T):
+                        a, b2 = t - r, t + r
+                        if np.random.random() < .5: a, b2 = b2, a
+                        a, b2 = lo[q] + a % T, lo[q] + b2 % T
+                        if strata[a] == w[i] and not out[s, a] and (turn == 49 or np.random.random() < acc[a]): out[s, a] = 1; done = True; break
+                        if strata[b2] == w[i] and not out[s, b2] and (turn == 49 or np.random.random() < acc[b2]): out[s, b2] = 1; done = True; break
+                    if done: break
                 t = (t + h[i]) % T
     return out
+
+@njit(parallel=True, cache=True)
+def _rate(strata, seg, acc, reps, seed):
+    """Chance of each day being drawn by one event whose stratum is fixed and whose target is uniform in the segment."""
+    n = len(strata); c = np.zeros(n); ns = strata.max() + 1; nq = seg.max() + 1
+    for q in range(nq):
+        ix = np.flatnonzero(seg == q); lo, T = ix[0], len(ix)
+        for w in prange(ns):
+            if not (strata[ix] == w).any(): continue
+            np.random.seed(seed + 1000 * q + w)
+            for _ in range(reps):
+                t = np.random.randint(0, T); done = False
+                while not done:
+                    for r in range(T):
+                        a, b = t - r, t + r
+                        if np.random.random() < .5: a, b = b, a
+                        a, b = lo + a % T, lo + b % T
+                        if strata[a] == w and np.random.random() < acc[a]: c[a] += 1; done = True; break
+                        if strata[b] == w and np.random.random() < acc[b]: c[b] += 1; done = True; break
+    return c
+_ACC = {}
+def even_weights(strata, seg):
+    """Acceptance weights that make every day of a stratum (within a segment) equally likely. Without them, moving to the nearest
+    free day over-draws days at the edge of a recess (0.2x to 3.9x the even rate, found by the independent review)."""
+    k = (strata.tobytes(), seg.tobytes())
+    if k not in _ACC:
+        acc = np.ones(len(strata)); g = np.where(strata >= 0, strata + (strata.max() + 1) * seg, -1)
+        for it in range(40):
+            c = _rate(strata, seg, acc, 20000, 11 + it) + 20
+            for u in np.unique(g[g >= 0]): i = g == u; acc[i] *= (c[i].mean() / c[i]) ** .6; acc[i] = np.maximum(acc[i] / acc[i].max(), .01)
+        _ACC[k] = acc
+    return _ACC[k]
+def sim_segments(days, strata, seg, nsim, seed, block, even=True):
+    """See _segs. even=False gives the original nearest-day version (kept for comparison)."""
+    strata, seg = np.asarray(strata, np.int64), np.asarray(seg, np.int64); return _segs(np.asarray(days, np.int64), strata, seg, nsim, seed, block, even_weights(strata, seg) if even else np.ones(len(strata)))

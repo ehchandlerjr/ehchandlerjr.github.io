@@ -36,3 +36,14 @@
 
 - 2026-12-29T03:40:52Z Hawkes calibration failure: the first fit found the full moon 'excited' by awards shows, and an Epstein gain for A_quiet30 (+6.15). Cause: the only baseline moved with the trailing 56-day level, so near-constant series acted as a constant. A steady baseline was added beside it. The moon result and the Epstein gain both went to zero. Both runs are recorded here.
 - 2026-12-29T03:40:52Z Source audit done: 6 of 100 sampled rows have an error (hand-collected 4 of 37, official feeds 2 of 63). Corrections go in before the final run; the first all-pairs run was stopped because it used uncorrected data.
+
+- 2026-12-29 (after the independent statistics review, results/independent_stats_review.md). Changes made to the final run:
+  (a) Simulated calendars drew days beside a recess up to 5.9 times too often. Day-acceptance weights now make every day in a stratum equally likely (checked: 0.83x to 1.13x).
+  (b) maxT on z could not reach significance for 343 of 460 testable series at 1-14 days, even with a perfect record, including all Epstein news. minP is reported beside it, and unreachable series are labelled "not detectable".
+  (c) Added OUTCOME_A_clustered (one onset per 14-day cluster), chosen after seeing results, because the December 2025 onsets counted as three hits.
+  (d) Lag 0-1 includes same-day events, which cannot show that one thing preceded another. A strict 1-1 day lag is reported beside it.
+  (e) The power table is rebuilt from the simulated correction, not a single raw p.
+  (f) No normal approximation for Benjamini-Yekutieli; a beta-binomial tail matched to the simulated mean and variance is used and checked against simulated p-values.
+  (g) October 2026 is masked completely for outcome B. (h) For military outcomes outcome_scan.py is the official p-value; pairs.py is secondary.
+  Not fixed, disclosed: buildup and failed-talks rows were collected by people looking for strikes; recess means either chamber is off; 17 series duplicate another.
+- 2026-12-29 Coding check: kappa 0.97 on 394 blind-coded rows, 0.94 on the 214 rows of hand-coded types. This is a sample of up to 12 rows per type, not a random 10% of all 120,000 rows as planned, because most rows are official feeds whose type comes from the source. Agreement is partly automatic for templated rows. The main confusion was staff exits coded scandal by one coder and personnel by the other.

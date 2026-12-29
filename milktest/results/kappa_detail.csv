@@ -1,0 +1,395 @@
+id,coder_a,coder_b,text
+0,us_buildup,us_buildup,About 30 refueling tankers left the U.S. heading east Sunday evening.
+1,recess,recess,"Senate recess [date] to [date] (10 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+2,leader_call,leader_call,"President Trump telephone or video contact with President Emmanuel Macron (France). Record: ...with President Volodymyr Zelensky of Ukraine, the President participated in a conference call with President Emmanuel Macron of France, President Alexander Stubb of Finland, President Karol Nawrocki..."
+3,doj_release,doj_release,"N.J. Man Sentenced to 6½ Years in Prison for [date] Lehigh Valley Plane Crash That Killed Student Pilot, Additional Offenses"
+4,shutdown,shutdown,"President signs full-year funding bill, averting a lapse; Senate passed it [date]"
+5,attack_on_us_forces,attack_on_us_forces,Militia attacks on the U.S. embassy in Baghdad on [date] and 18; at least one caused damage.
+6,sanctions_action,sanctions_action,OFAC recent action (dated page)
+7,mcdonalds_launch,mcdonalds_launch,Spicy McNuggets return
+8,shutdown,shutdown,"President signs funding bill ending the 43-day shutdown; signed late evening, offices reopened [date]"
+9,foreign_trip,foreign_trip,"President Trump trip abroad [date] to [date]; countries: Germany, Qatar, Malaysia, Japan, South Korea; stops: Ramstein-Miesenbach, Germany; Al Rayyan, Qatar; Selangor, Malaysia; Kuala Lumpur, Malaysia; Tokyo, Japan; Busan, South Korea; Gyeongju, South Korea"
+10,epstein,epstein,Former Clinton aide Doug Band interviewed by House Oversight
+11,bill,bill,S 4076: Removing Medicare Mental Health Inpatient Limitations Act of [date]
+12,sports_final,sports_final,"[date] World Cup final: Spain 1, Argentina 0 (aet), East Rutherford"
+13,negotiation,negotiation,Trump rejected an Iranian proposal.
+14,pardon,pardon,Clemency granted [date] (Pardon/commutation; 1 Pardon): Peter Edward Rose
+15,personnel,personnel,Submitted to the Senate: nomination of Russell Vought to be Director of the Office of Management and Budget
+16,sports_final,sports_final,[date] Masters final round: Rory McIlroy
+17,sanctions_action,sanctions_action,OFAC recent action (dated page)
+18,scandal,scandal,GAO opens inquiry into housing finance head Pulte
+19,movie_release,movie_release,U.S. release: Avatar: Fire and Ash. Rank about 4 among [date] releases by domestic gross
+20,movie_release,movie_release,U.S. release: Mission: Impossible - The Final Reckoning. Rank about 12 among [date] releases by domestic gross
+21,leader_meeting,leader_meeting,"President Trump greeted or appeared with President Volodymyr Zelenskyy (Ukraine). Record: In the afternoon, on the West Wing Portico, the President greeted President Volodymyr Zelenskyy of Ukraine."
+22,doj_release,doj_release,Greene Man Admits Federal Drug and Firearm Charges
+23,control_post_office,control_post_office,"HR 6006: To designate the facility of the United States Postal Service located at 401 North Elm Street in Tuskegee, Alabama, as the ""Tuskegee Airmen Memorial Post Office""."
+24,epstein,epstein,Trump says he is allowed to pardon Maxwell but has not thought about it; second day of Blanche interview
+25,foreign_attack,foreign_attack,Border clashes; dozens of soldiers reported killed (Afghan claim). Date is the publication date; the event may be up to a few days earlier.
+26,personnel,personnel,"Submitted to the Senate: nomination of Cameron Hamilton to be Administrator of the Federal Emergency Management Agency, Department of Homeland Security"
+27,awards_show,awards_show,67th Annual Grammy Awards
+28,evacuation,evacuation,"State Department orders non-emergency staff out of Iraq, updating its travel advisory."
+29,ceasefire,ceasefire,"Trump again declared the ceasefire ""OVER"" in a post."
+30,presidential_document,presidential_document,Presidential Determination and Certification with Respect to the Child Soldiers Prevention Act of 2008
+31,scandal,scandal,Whistleblower alleges Social Security data on millions copied to insecure server
+32,ceasefire,negotiation,60-day deadline in the June memorandum passed without an extension.
+33,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Rock Hill, SC"
+34,foreign_attack,foreign_attack,WHO reports strike on Darfur hospital during Eid killed 64. Report date; the strike was days earlier
+35,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Miami, FL; Miami Beach, FL; Palm Beach, FL; West Palm Beach, FL"
+36,rollcall_senate,rollcall_senate,"On the Nomination PN25-26 Confirmation: Nicholas Kent, of Virginia, to be Under Secretary of Education"
+37,election,election,New Jersey governor election; Mikie Sherrill (D) elected
+38,evacuation,evacuation,U.S. approves departure of non-critical embassy staff from Nigeria on security grounds. Date is that of the BBC report.
+39,disaster_declaration,disaster_declaration,"MO: SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, AND FLOODING (Severe Storm)"
+40,bill,bill,HR 6320: Improving Medicaid Precision and Cancer Test Act of [date]
+41,negotiation,negotiation,"Talks at Burgenstock, Switzerland, [date]-22, led by Vance for the U.S."
+42,leader_call,leader_call,"President Trump telephone or video contact with President Xi Jinping (China). Record: In the morning, the President had a telephone conversation with President Xi Jinping of China."
+43,attack_on_us_forces,attack_on_us_forces,"Iran struck at U.S. targets in Bahrain, Kuwait and Jordan in the morning."
+44,attack_on_us_forces,attack_on_us_forces,Iranian strike on Prince Sultan Air Base wounded 10 to 12 U.S. troops and damaged tankers.
+45,shutdown,shutdown,Partial government shutdown begins (ended [date])
+46,recess,recess,"House recess [date] to [date] (12 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+47,movie_release,movie_release,U.S. release: The Odyssey. Rank about 3 among [date] releases by domestic gross
+48,sanctions_action,sanctions_action,OFAC recent action (dated page)
+49,fr_document,fr_document,Combined Notice of Filings #1
+50,fr_document,fr_document,Unified Agenda of Federal Regulatory and Deregulatory Actions
+51,leader_meeting,leader_meeting,"President Trump greeted or appeared with Prime Minister Benjamin Netanyahu (Israel). Record: In the afternoon, on the West Wing Portico, the President greeted Prime Minister Benjamin Netanyahu of Israel."
+52,foreign_attack,foreign_attack,"India launches missile strikes on Pakistan; 31 or more reported killed. Early [date] local time, [date] U.S. time"
+53,presidential_document,presidential_document,"President's Council on Sports, Fitness, and Nutrition, and the Reestablishment of the Presidential Fitness Test"
+54,ceasefire,ceasefire,Trump announced an Israel-Iran ceasefire; effective [date].
+55,movie_release,movie_release,U.S. release: Zootopia 2. Rank about 1 among [date] releases by domestic gross
+56,control_dairy,control_dairy,S 2442: O DAIRY Act of [date]
+57,bill,bill,HR 7443: I&A Mission Reorientation Act of [date]
+58,presidential_document,presidential_document,Restoring American Airspace Sovereignty
+59,foreign_attack,foreign_attack,Russian missile hits buses in Kramatorsk; 30 reported killed. Date is the publication date; the event may be up to a few days earlier.
+60,doj_release,doj_release,Mexican National Sentenced to Federal Prison for Firearms Trafficking
+61,presidential_document,presidential_document,Federal Recognition of the Lumbee Tribe of North Carolina
+62,evacuation,evacuation,U.S. embassy in Bamako tells Americans to leave Mali immediately.
+63,pardon,pardon,"Clemency granted [date] (Pardon/commutation; 2 Pardons): Scott Howard Jenkins, James Callahan"
+64,recess,recess,"Senate recess [date] to [date] (9 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+65,attack_on_us_forces,foreign_attack,Iran launched drones and ballistic missiles toward Kuwait and Bahrain. Iran also claimed warning shots at U.S. warships; CENTCOM disputed that.
+66,us_buildup,us_buildup,Pentagon orders USS Gerald R. Ford carrier strike group to the Caribbean.
+67,pardon,pardon,"Clemency granted [date] (Pardon/commutation; 2 Pardons): Michele Fiore, Paul Walczak"
+68,leader_meeting,leader_meeting,"President Trump met with Prime Minister Mark Carney (Canada). Record: In the morning, the President had a restricted bilateral meeting with Prime Minister Mark Carney of Canada."
+69,us_buildup,us_buildup,"About 2,000 U.S. troops reported supporting earthquake relief in Venezuela. Humanitarian; date is that of the report."
+70,epstein,epstein,House Democrats ask Bondi for Epstein files after Musk's allegation
+71,disaster_declaration,disaster_declaration,NM: RIO GRANDE FIRE (Fire)
+72,leader_meeting,leader_meeting,President Trump met with Prime Minister Keir Starmer (United Kingdom). Record: Remarks With Prime Minister Keir Starmer of the United Kingdom Announcing a United States Trade Agreement With the United Kingdom and an Exchange With Reporters
+73,us_buildup,us_buildup,Two B-1 bombers reported flying near Venezuela; Trump denied it. Date is that of the denial.
+74,rollcall_house,rollcall_house,On Ordering the Previous Question H RES 1274 Providing that section 11 of House Resolution 1224 shall have no force or effect
+75,election,election,New York City mayoral election; Zohran Mamdani (D) elected
+76,pardon,pardon,Clemency granted [date] (Pardon/commutation; 1 Pardon): Terren Scott Peizer
+77,pardon,pardon,Clemency granted [date] (Pardon/commutation; 1 Pardon): Thomas Edward Caldwell
+78,fr_document,fr_document,Determination and Certification of Countries Not Cooperating Fully With Antiterrorism Efforts
+79,negotiation,negotiation,Trump called off the U.S. envoys' trip to Islamabad.
+80,sports_final,sports_final,"[date] NBA Finals Game 7: Oklahoma City 103, Indiana 91, Thunder win title"
+81,rollcall_senate,rollcall_senate,"On the Motion H.R. 1 Motion to Waive Section 313 (b)(1)(D) of the CBA Re: Amdt. No. 2401; To prohibit Federal financial participation under Medicaid and CHIP for individuals without verified citizenship, nationality, or satisfactory immigration status."
+82,personnel,personnel,Submitted to the Senate: nomination of Troy Meink to be Secretary of the Air Force
+83,fr_document,fr_document,Agency Information Collection Activities; Comment Request on Election To Postpone Determinations as to Whether the Presumption Applies That an Activity Is Engaged in for Profit
+84,presidential_document,presidential_document,Continuation of the National Emergency With Respect to the Central African Republic
+85,us_strike,us_strike,"Second night of strikes, about 90 targets."
+86,election,election,Arizona 7th District special House election; Adelita Grijalva (D) elected
+87,presidential_document,presidential_document,Delegation of Authority Under Section 208(d)(6) of the Compact of Free Association Amendments Act of [date]
+88,evacuation,evacuation,State Department orders non-emergency staff out of South Sudan.
+89,shutdown,shutdown,Federal government shutdown begins after funding expired (ended [date])
+90,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Morristown, NJ; Suffern, NY"
+91,awards_show,awards_show,98th Academy Awards ceremony. One TV listing says [date] (likely time zone)
+92,sanctions_action,sanctions_action,OFAC recent action (dated page)
+93,leader_call,leader_call,President Trump telephone or video contact with Prime Minister Narendra Modi (India). Record: He also had a telephone conversation with Prime Minister Narendra Modi of India.
+94,control_dairy,control_dairy,HR 649: Whole Milk for Healthy Kids Act of [date]
+95,rollcall_senate,rollcall_senate,"On the Nomination PN901-8 Confirmation: Michelle Steel, of California, to be Ambassador of the United States of America to the Republic of Korea"
+96,election,election,Florida 6th District special House election; Randy Fine (R) elected
+97,control_dairy,control_dairy,S 4906: Milk From Family Dairies Act of [date]
+98,disaster_declaration,disaster_declaration,FL: SEVERE STORMS AND FLOODING (Flood)
+99,rollcall_house,rollcall_house,"On Motion to Suspend the Rules and Pass, as Amended H R 7613 ALERT Act"
+100,recess,recess,"Senate recess [date] to [date] (30 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+101,us_strike,us_strike,"AFRICOM strike(s) on al-Shabaab near Muusa Xaaji, about 40 km north of Kismayo."
+102,presidential_document,presidential_document,"Authorizing Green Corridors, LLC, To Construct, Maintain, and Operate a Commercial Elevated Guideway Border Crossing Near Laredo, Texas, at the International Boundary Between the United States and Mexico"
+103,fr_document,fr_document,Western Pacific Fishery Management Council; Public Meetings
+104,movie_release,movie_release,U.S. release: Backrooms. Rank about 11 among [date] releases by domestic gross
+105,us_strike,us_strike,Operation Rough Rider: overnight strikes into Saturday; at least one reported killed. Date is Yemen local; the claim comes from Houthi-run or Houthi-aligned media.
+106,scandal,personnel,U.S. attorney in Virginia leaves under Trump pressure over Letitia James case (reported [date]-20)
+107,epstein,epstein,Maxwell files brief asking Supreme Court to hear her appeal and appeals to Trump
+108,presidential_document,presidential_document,Implementing the Lindsey O. Graham Sanctioning Russia and Iran Act of [date]
+109,personnel,personnel,Submitted to the Senate: nomination of Jared Isaacman to be Administrator of the National Aeronautics and Space Administration
+110,control_dairy,control_dairy,HR 985: To amend the Agriculture Improvement Act of [date] to reauthorize the dairy business innovation initiatives.
+111,doj_release,doj_release,Indiana Youth Minister Linked to Imprisoned Kentucky School Superintendent Sentenced to Nine Years in Federal Prison for Child Exploitation
+112,negotiation,leader_meeting,Trump envoy Richard Grenell meets President Maduro in Caracas; six detained Americans are released.
+113,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Miami, FL; Dover, DE; Doral, FL"
+114,product_launch,product_launch,Retail availability: iPhone 18 Pro and 18 Pro Max
+115,leader_call,leader_call,"President Trump telephone or video contact with Prime Minister Keir Starmer (United Kingdom). Record: During the day, the President had a telephone conversation with Prime Minister Keir Starmer of the United Kingdom to discuss bilateral trade relations, ongoing talks to bring the conflict in..."
+116,ceasefire,us_buildup,Trump said he called off an attack on Iran planned for [date].
+117,mcdonalds_launch,mcdonalds_launch,Happy Meal promotion start: All American Games
+118,sports_final,sports_final,"Super Bowl LIX: Philadelphia 40, Kansas City 22, New Orleans"
+119,control_post_office,control_post_office,"HR 1830: To designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the ""Commander Delbert Austin Olson Post Office""."
+120,sanctions_action,sanctions_action,OFAC recent action (dated page)
+121,awards_show,awards_show,78th Primetime Emmy Awards
+122,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Palm Beach, FL; West Palm Beach, FL"
+123,leader_call,leader_call,"President Trump telephone or video contact with President Volodymyr Zelenskyy (Ukraine). Record: During the day, in the Oval Office, the President had a telephone conversation with President Zelenskyy to discuss the ongoing Russian conflict and efforts to bring peace, including an upcoming..."
+124,rollcall_senate,rollcall_senate,"On the Nomination PN1022-24 Confirmation: Nathaniel Morris, of Kentucky, to be Ambassador of the United States of America to the Republic of Colombia"
+125,evacuation,evacuation,"State Department issues ""Do Not Travel; Depart Immediately"" alert for Venezuela."
+126,disaster_declaration,disaster_declaration,"WV: SEVERE STORM, STRAIGHT-LINE WINDS, TORNADOES, FLOODING, LANDSLIDES, AND MUDSLIDES (Flood)"
+127,epstein,epstein,Democrats release whistleblower material saying Maxwell plans commutation request and receives special treatment
+128,us_buildup,us_buildup,"George Washington arrived in the Arabian Sea to relieve Lincoln; a rotation, described as scheduled."
+129,leader_meeting,leader_meeting,"President Trump met with Secretary General Mark Rutte (NATO). Record: In the evening, at the Mar-a-Lago Club, the President met and had dinner with Secretary General Mark Rutte of the North Atlantic Treaty Organization."
+130,awards_show,awards_show,97th Academy Awards ceremony
+131,us_buildup,us_buildup,President Trump says he would be open to strikes in Mexico to stop drugs. Threat only; no strike found.
+132,rollcall_house,rollcall_house,"On Motion to Concur in the Senate Amendment H R 5371 Continuing Appropriations and Extensions Act, [date]"
+133,us_strike,us_strike,AFRICOM strike(s) on ISIS-Somalia.
+134,control_post_office,control_post_office,"HR 1461: To designate the facility of the United States Postal Service located at 521 Thorn Street in Sewickley, Pennsylvania, as the ""Mary Elizabeth 'Bettie' Cole Post Office Building""."
+135,pardon,pardon,Clemency granted [date] (Pardon/commutation; 1 Pardon): Changpeng Zhao
+136,awards_show,awards_show,"Eurovision Song Contest [date] final, Vienna"
+137,doj_release,doj_release,Mobile Felon Sentenced to Five Years in Prison for Illegally Possessing a Firearm During a Botched Home Invasion
+138,presidential_document,presidential_document,"Jewish American Heritage Month, [date]"
+139,pardon,pardon,"Clemency granted [date] (Pardon/commutation; 3 Commutations): Beverly Allen Baker, Miguel Angel Garza, Bethany Lynn Kendall"
+140,us_strike,us_strike,"AFRICOM strike(s) on al-Shabaab near Qalay, about 131 km northwest of Kismayo."
+141,attack_on_us_forces,attack_on_us_forces,"Drones reported at Victoria Base, Baghdad airport; attacks also claimed on U.S. presence at Erbil."
+142,disaster_declaration,disaster_declaration,NC: ALARKA FIRE (Fire)
+143,control_dairy,control_dairy,HR 592: Protecting School Milk Choices Act of [date]
+144,control_post_office,control_post_office,"HR 1431: To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the ""James J. Howard Post Office""."
+145,blockade_enforcement,blockade_enforcement,U.S. disabled a vessel attempting to run the blockade.
+146,presidential_document,presidential_document,"Promoting Efficiency, Accountability, and Performance in Federal Contracting"
+147,blockade_enforcement,blockade_enforcement,U.S. disabled a vessel attempting to run the blockade.
+148,blockade_enforcement,blockade_enforcement,CENTCOM struck to disable a commercial vessel.
+149,control_dairy,control_dairy,HR 294: Dairy Farm Resiliency Act
+150,doj_release,doj_release,Hobbs Woman Sentenced for High-Speed Chase that led to Fentanyl and Meth Bust
+151,blockade_enforcement,blockade_enforcement,U.S. disabled a Panama-flagged cargo ship. Date is the announcement day.
+152,fr_document,fr_document,Agency Information Collection Activities; Comment Request on Dividends and Distributions
+153,movie_release,movie_release,U.S. release: Captain America: Brave New World. Rank about 11 among [date] releases by domestic gross
+154,scandal,personnel,Waltz out as national security adviser weeks after Signal chat disclosure; nominated as UN ambassador
+155,recess,recess,"House recess [date] to [date] (5 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+156,epstein,epstein,UK police investigating Mandelson over alleged disclosures to Epstein
+157,foreign_attack,foreign_attack,Israeli strikes in one day; more than 100 reported killed by Gaza officials. Date is the publication date; the event may be up to a few days earlier.
+158,sports_final,sports_final,"[date] World Series Game 5: Milwaukee Brewers 4, Tampa Bay 1, win title"
+159,election,election,California redistricting measure (Proposition 50) on the ballot
+160,disaster_declaration,disaster_declaration,WI: SEVERE STORMS AND TORNADOES (Tornado)
+161,mcdonalds_launch,mcdonalds_launch,Daily Double added to McValue
+162,negotiation,negotiation,"Trump announced high-level nuclear talks with Iran for Saturday, [date]."
+163,scandal,scandal,Report alleges Kushner phone hack revealed secret UAE fund; Kushner denies it
+164,personnel,personnel,Submitted to the Senate: nomination of Christopher Phelan to be Chairman of the Council of Economic Advisers
+165,election,election,Virginia redistricting referendum; later struck down by the state Supreme Court [date]
+166,recess,recess,"House recess [date] to [date] (4 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+167,ceasefire,negotiation,Pakistan announced a U.S.-Iran agreement. Sources conflict on signing: digital signing [date] vs. memorandum signed [date].
+168,rollcall_senate,rollcall_senate,"On Passage of the Bill H.R. 6644 H.R. 6644, as amended; To increase the supply of housing in America, and for other purposes"
+169,personnel,personnel,The President announced the resignation of Commissioner of Food and Drugs Martin A. Makary.
+170,foreign_trip,foreign_trip,Secretary of State Marco Rubio travels to Switzerland ([date] to [date]).
+171,foreign_attack,foreign_attack,Israeli Khan Younis strikes; 56 reported killed by Gaza officials. Date is the publication date; the event may be up to a few days earlier.
+172,personnel,personnel,Army removes V Corps commander Lt. Gen. Charles Costanza
+173,sports_final,sports_final,"[date] NCAA men's basketball final: Michigan 69, UConn 63"
+174,epstein,epstein,Florida federal judge orders Epstein grand jury transcripts released under new law
+175,pardon,pardon,"Clemency granted [date] (Pardon/commutation; 3 Pardons): Suzanne Kaye, Joseph Schwartz, Daniel Edwin Wilson"
+176,control_dairy,control_dairy,"HR 1813: To amend the Child Nutrition Act of 1966 to set maximum monthly allowances for milk under the special supplemental nutrition program for women, infants, and children."
+177,foreign_attack,foreign_attack,"Clashes and revenge killings in coastal Syria begin; monitor says over 1,000 killed by [date]"
+178,shutdown,shutdown,Department of Homeland Security funding lapse begins (ended [date])
+179,blockade_enforcement,blockade_enforcement,U.S. disabled a cargo ship attempting to run the blockade.
+180,mcdonalds_launch,mcdonalds_launch,Hot Honey lineup
+181,election,election,California 1st District special House election
+182,fr_document,fr_document,"Request Notice: Use of Foreign-Built Small Passenger Vessel in United States Coastwise Trade, M/V YAMUY"
+183,awards_show,awards_show,68th Annual Grammy Awards
+184,mcdonalds_launch,mcdonalds_launch,Special Edition Gold Sauce and related chicken items
+185,blockade_enforcement,blockade_enforcement,"USS Spruance fired on and disabled an Iranian-flagged cargo ship in the Arabian Sea; Marines seized it. Commercial vessel, so not coded us_strike."
+186,ceasefire,ceasefire,Both sides reported pausing strikes after thirteen days.
+187,scandal,personnel,Army Secretary Driscoll resigns after friction with Hegseth
+188,election,election,Texas 18th District special House runoff
+189,mcdonalds_launch,mcdonalds_launch,Expanded McValue under-$3 menu and $4 breakfast deal
+190,foreign_trip,foreign_trip,Vice President JD Vance travels to France and Germany (to [date])
+191,epstein,epstein,Goldman Sachs general counsel Ruemmler announces resignation after appearing in Epstein files
+192,negotiation,negotiation,"Round 5, Rome."
+193,control_post_office,control_post_office,"S 3444: A bill to designate the facility of the United States Postal Service at 1300 East Northwest Highway in Palatine, Illinois, as the ""Bernie Bluestein Post Office Building""."
+194,us_buildup,us_buildup,USS Nimitz headed to the Middle East; Hegseth directed added capabilities to CENTCOM. One official called the Nimitz move pre-planned.
+195,fr_document,fr_document,"2,4-Dicholorphenoxyacetic Acid From the People's Republic of China: Final Affirmative Determination of Sales at Less Than Fair Value"
+196,pardon,pardon,Clemency granted [date] (Pardon/commutation; 1 Pardon): Joseph Lewis
+197,scandal,scandal,GAO says withholding of FEMA grants was illegal
+198,personnel,personnel,"Submitted to the Senate: nomination of Robert F. Kennedy, Jr. to be Secretary of Health and Human Services"
+199,rollcall_senate,rollcall_senate,"On the Motion to Proceed S. 2296 Motion to Proceed to S. 2296; An original bill to authorize appropriations for fiscal year [date] for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel st"
+200,us_strike,us_strike,"AFRICOM strike near Badhan, Sanaag; AFRICOM said the target was an al-Shabaab weapons dealer; clan leaders said the man killed was an elder with no such ties."
+201,us_strike,us_strike,"First U.S. strike in Nigeria: guided missiles hit 16 ISIS-linked targets in Sokoto State, in coordination with the Nigerian government."
+202,negotiation,negotiation,Iran suspended talks over Israel's Lebanon offensive.
+203,pardon,pardon,"Clemency granted [date] (Pardon/commutation; 17 Pardons): Jonathan Dean Achtemeier, Timothy Curtis Clancy, II, Clancy Logistics Inc., Joshua L. Davis and 13 more"
+204,bill,bill,HR 9695: McCarty and Heideman Air Safety Enhancement Act
+205,personnel,personnel,Hegseth announces retirement of SOUTHCOM commander Adm. Alvin Holsey
+206,product_launch,product_launch,Retail availability: iPhone 16e
+207,fr_document,fr_document,Agency Information Collection Activities; Revision; Entry Summary
+208,leader_call,leader_call,"President Trump telephone or video contact with President Xi Jinping (China). Record: In the morning, the President had a telephone conversation with President Xi Jinping of China to discuss the Ukraine-Russia conflict, fentanyl production and trafficking, trade in soybeans and other farm..."
+209,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Romulus, MI; Dearborn, MI; Detroit, MI"
+210,foreign_trip,foreign_trip,Defense Secretary Pete Hegseth visits Guantanamo Bay
+211,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Tuscaloosa, AL; Palm Beach, FL; West Palm Beach, FL"
+212,recess,recess,"House recess [date] to [date] (53 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+213,bill,bill,"SRES 247: A resolution designating May [date] as ""National Wildfire Preparedness Month""."
+214,leader_call,leader_call,"President Trump telephone or video contact with Prime Minister Andy Burnham (United Kingdom). Record: During the day, the President had a telephone conversation with Prime Minister Andy Burnham of the United Kingdom."
+215,us_strike,us_strike,CENTCOM airstrike kills a senior Hurras al-Din finance and logistics official in northwest Syria.
+216,us_buildup,us_buildup,Second carrier reported in the region ahead of nuclear talks. CFR report date.
+217,us_buildup,us_buildup,President Trump confirms he authorized CIA covert action in Venezuela.
+218,foreign_attack,foreign_attack,Raids on villages in Niger State; dozens reported killed. Date is the publication date; the event may be up to a few days earlier.
+219,product_launch,product_launch,"Retail availability: iPhone 17, iPhone Air, 17 Pro and 17 Pro Max"
+220,control_post_office,control_post_office,"S 3294: A bill to designate the facility of the United States Postal Service located at 10660 Page Avenue in Fairfax, Virginia, as the ""Congressman Gerald E. Connolly Post Office Building""."
+221,rollcall_senate,rollcall_senate,"On the Amendment H.Con.Res. 14 Reed Amdt. No. 1645; To establish a deficit-neutral reserve fund relating to preventing reduction in enrollment or benefits for individuals enrolled in Medicaid, including seniors, children, families, individuals with disabilities, veterans, and military families."
+222,attack_on_us_forces,attack_on_us_forces,"F-15E shot down over Iran, and an A-10 hit."
+223,scandal,personnel,CDC Director Monarez ousted after clash with Kennedy; other CDC leaders resign
+224,movie_release,movie_release,U.S. release: Lilo & Stitch. Rank about 3 among [date] releases by domestic gross
+225,ceasefire,ceasefire,Two-week U.S.-Iran ceasefire announced about 6:32 p.m. ET; [date] in Iran.
+226,evacuation,evacuation,"U.S. embassy in Baghdad tells Americans to leave now, warning of possible militia attacks."
+227,personnel,personnel,"Senate confirmed Douglas Collins to be Secretary of Veterans Affairs, 77-23"
+228,attack_on_us_forces,attack_on_us_forces,Alleged by the militias: 29 attacks on U.S. bases in 24 hours.
+229,evacuation,evacuation,U.S. tells its citizens to leave Iraq as attacks on U.S. sites continue. Date is that of the report.
+230,doj_release,doj_release,Northwest Indiana Man Sentenced to 138 Months in Prison for Bank Robberies
+231,blockade_enforcement,blockade_enforcement,U.S. blockade of Iranian ports took effect.
+232,control_post_office,control_post_office,"HR 6332: To designate the facility of the United States Postal Service located at 10660 Page Avenue in Fairfax, Virginia, as the ""Congressman Gerald E. Connolly Post Office Building""."
+233,recess,recess,"House recess [date] to [date] (4 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+234,leader_meeting,leader_meeting,"President Trump met with Prime Minister Benjamin Netanyahu (Israel). Record: In the afternoon, in the Cabinet Room, the President and Prime Minister Netanyahu had a working lunch."
+235,sports_final,sports_final,"MLS Cup [date]: Vancouver Whitecaps 1, New England 0"
+236,mcdonalds_launch,mcdonalds_launch,The Grinch Meal
+237,sanctions_action,sanctions_action,OFAC recent action (dated page)
+238,personnel,personnel,Col. Susannah Meyers removed as commander of Pituffik Space Base; reported [date] to 11
+239,foreign_attack,foreign_attack,Drone strike on mosque in El Fasher; 75 to 78 reported killed
+240,sanctions_action,sanctions_action,OFAC recent action (dated page)
+241,control_dairy,control_dairy,S 2507: DAIRY PRIDE Act
+242,rollcall_senate,rollcall_senate,On the Cloture Motion PN28 Motion to Invoke Cloture: Lt. Gen. John D. Caine (Retired) to be Major General in the Regular Air Force
+243,awards_show,awards_show,"Eurovision Song Contest [date] final, Basel"
+244,movie_release,movie_release,U.S. release: Scary Movie. Rank about 20 among [date] releases by domestic gross
+245,recess,recess,"House recess [date] to [date] (11 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+246,rollcall_house,rollcall_house,"On Agreeing to the Resolution H CON RES 93 Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran"
+247,bill,bill,HR 5457: Strengthening Agency Management and Oversight of Software Assets Act
+248,blockade_enforcement,blockade_enforcement,U.S. forces fired on an Iranian oil tanker.
+249,foreign_trip,foreign_trip,Vice President JD Vance arrives in Switzerland for talks with Iran; trip first set for [date] and postponed
+250,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: West Palm Beach, FL; Palm Beach, FL; New Orleans, LA"
+251,control_post_office,control_post_office,"HR 2175: To designate the facility of the United States Postal Service located at 130 South Patterson Avenue in Santa Barbara, California, as the ""Brigadier General Frederick R. Lopez Post Office Building""."
+252,negotiation,negotiation,"Round 3, Muscat."
+253,rollcall_house,rollcall_house,On Motion to Suspend the Rules and Pass H R 825 Assisting Small Businesses Not Fraudsters Act
+254,pardon,pardon,"Clemency granted [date] (Pardon/commutation; 23 Pardons and 6 Commutations): Patrick Tate Adamiak, Isaac Merrill Allen, Spade K. Bailly, Suzula Bidon and 25 more"
+255,disaster_declaration,disaster_declaration,"MT: SEVERE STORMS, STRAIGHT-LINE WINDS, AND FLOODING (Flood)"
+256,bill,bill,S 2386: Preventing Authoritarian Policing Tactics on America’s Streets Act
+257,us_strike,us_strike,Hegseth announced a ninth strike against an alleged-drug carrying vessel and the second conducted in the eastern Pacific. The strike killed three people.
+258,doj_release,doj_release,Madison Man Sentenced to More Than 6 Years for Methamphetamine Trafficking
+259,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Bedminster, NJ"
+260,control_dairy,control_dairy,S 222: Whole Milk for Healthy Kids Act of [date]
+261,bill,bill,S 3360: FREEDOM Act
+262,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Norfolk, VA"
+263,sanctions_action,sanctions_action,OFAC recent action (dated page)
+264,movie_release,movie_release,U.S. release: Obsession. Rank about 9 among [date] releases by domestic gross
+265,rollcall_senate,rollcall_senate,On the Cloture Motion PN12-9 Motion to Invoke Cloture: Elbridge Colby to be Under Secretary of Defense for Policy
+266,foreign_trip,foreign_trip,Secretary of State Marco Rubio travels to Malaysia ([date] to [date]).
+267,us_buildup,us_buildup,Truman carrier group extended and a second carrier ordered to the region. Date is announcement day.
+268,rollcall_house,rollcall_house,On Agreeing to the Amendment H R 4553
+269,control_post_office,control_post_office,"HR 1372: To designate the facility of the United States Postal Service located at 300 Macedonia Lane in Knoxville, Tennessee, as the ""Reverend Harold Middlebrook Post Office Building""."
+270,disaster_declaration,disaster_declaration,"HI: SEVERE STORMS, FLOODING, LANDSLIDES, AND MUDSLIDES (Flood)"
+271,control_dairy,control_dairy,S 222: Whole Milk for Healthy Kids Act of [date]
+272,foreign_attack,foreign_attack,Israeli strikes; at least 60 reported killed by Gaza officials. Date is the publication date; the event may be up to a few days earlier.
+273,awards_show,awards_show,79th Tony Awards
+274,bill,bill,HR 10047: Depot Data Transparency Act
+275,ceasefire,ceasefire,U.S. and Iran agreed to stand down after two days of strikes.
+276,disaster_declaration,disaster_declaration,OR: FLAT FIRE (Fire)
+277,sanctions_action,sanctions_action,OFAC recent action (dated page)
+278,movie_release,movie_release,U.S. release: Project Hail Mary. Rank about 7 among [date] releases by domestic gross
+279,leader_call,leader_call,"President Trump telephone or video contact with Prime Minister Andy Burnham (United Kingdom). Record: During the day, the President had a telephone conversation with Prime Minister Andy Burnham of the United Kingdom."
+280,fr_document,fr_document,Agency Information Collection Activities; Submission to the Office of Management and Budget for Review and Approval; Comment Request; NSPS for Flexible Vinyl and Urethane Coating and Printing (Renewal)
+281,epstein,epstein,Patel and Bongino say in Fox News interview that Epstein died by suicide
+282,mcdonalds_launch,mcdonalds_launch,$8 Quarter Pounder with Cheese Meal
+283,mcdonalds_launch,mcdonalds_launch,Happy Meal promotion start: Zootopia 2
+284,leader_meeting,leader_meeting,"President Trump greeted or appeared with President Emmanuel Macron (France). Record: ...Center, the President participated in a greeting with world leaders, including, among others, President Emmanuel Macron of France, Prime Minister Keir Starmer of the United Kingdom, Prime Minister Giorgia..."
+285,negotiation,negotiation,Planned second Islamabad round did not take place.
+286,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Dover Air Force Base, DE; Marietta, GA"
+287,mcdonalds_launch,mcdonalds_launch,A Minecraft Movie Meal
+288,epstein,epstein,Accusers meet privately with House Oversight members
+289,product_launch,product_launch,Retail availability: iPhone 17e
+290,rollcall_house,rollcall_house,"On Motion to Suspend the Rules and Pass, as Amended H R 2683 Remote Access Security Act"
+291,evacuation,evacuation,State Department orders nonessential staff out of the U.S. embassy in Baghdad amid tension with Iran.
+292,movie_release,movie_release,U.S. release: The Hunger Games: Sunrise on the Reaping. Rank about 8 among [date] releases by domestic gross
+293,awards_show,awards_show,78th Tony Awards
+294,domestic_trip,domestic_trip,"President Trump trip [date] to [date]; stops: Fort Myers, FL; West Palm Beach, FL; Palm Beach, FL; Warner Robins, GA; Perry, GA"
+295,awards_show,awards_show,83rd Golden Globe Awards
+296,recess,recess,"House recess [date] to [date] (4 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+297,rollcall_house,rollcall_house,On Passage H R 2056 District of Columbia Federal Immigration Compliance Act
+298,doj_release,doj_release,BOP Inmate Sentenced for Possession of Contraband
+299,attack_on_us_forces,attack_on_us_forces,U.S. Embassy in Baghdad struck.
+300,movie_release,movie_release,U.S. release: Moana. Rank about 17 among [date] releases by domestic gross
+301,scandal,scandal,Comey charged a third time (prosecution of Trump critic)
+302,product_launch,product_launch,Album release: The Life of a Showgirl
+303,leader_meeting,leader_meeting,"President Trump met with President Volodymyr Zelenskyy (Ukraine). Record: Remarks Prior to a Meeting With President Volodymyr Zelenskyy of Ukraine and an Exchange With Reporters in Ankara, Turkey"
+304,foreign_trip,foreign_trip,"President Trump trip abroad [date] to [date]; countries: Turkey, United Kingdom; stops: Ankara, Turkey; Suffolk, United Kingdom"
+305,us_buildup,blockade_enforcement,Coast Guard and Navy team boards the tanker Olina in the Caribbean.
+306,rollcall_house,rollcall_house,On Passage S J RES 13 Providing for congressional disapproval of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act
+307,blockade_enforcement,blockade_enforcement,U.S. disabled a Palau-flagged tanker.
+308,us_buildup,us_buildup,Pentagon sending USS Tripoli and its Marine expeditionary unit.
+309,control_dairy,control_dairy,S 420: Dairy Business Innovation Act of [date]
+310,election,election,Tennessee 7th District special House election; Republican hold
+311,attack_on_us_forces,attack_on_us_forces,IRGC fired about 20 ballistic missiles at a base near Al Azraq used by U.S. forces.
+312,leader_call,leader_call,"President Trump telephone or video contact with President Ursula von der Leyen (European Union). Record: During the day, the President had a telephone conversation with President Ursula von der Leyen of the European Commission to discussed the situation in Iran, the necessity to prevent Iran..."
+313,epstein,epstein,Attorney general nominee Blanche acknowledges Epstein redaction mistakes at confirmation hearing
+314,bill,bill,S 3034: Reliable Power Act
+315,sports_final,sports_final,[date] Kentucky Derby: Golden Tempo
+316,rollcall_senate,rollcall_senate,On the Motion to Table H.R. 7148 Motion to Table Lee Amdt. No. 4286; To eliminate funding for the United States African Development Foundation.
+317,sanctions_action,sanctions_action,OFAC recent action (dated page)
+318,disaster_declaration,disaster_declaration,SC: SEVERE WINTER STORM (Winter Storm)
+319,sports_final,sports_final,"Super Bowl LX: Seattle 29, New England 13, Santa Clara"
+320,foreign_trip,foreign_trip,"President Trump trip abroad [date] to [date]; countries: Israel, Egypt, United Kingdom; stops: Lod, Israel; Jerusalem, Israel; Sharm El Sheikh, Egypt; Royal Air Force Mildenhall, United Kingdom"
+321,negotiation,negotiation,Iran's foreign minister proposed a one-week ceasefire framework.
+322,control_post_office,control_post_office,"HR 1461: To designate the facility of the United States Postal Service located at 521 Thorn Street in Sewickley, Pennsylvania, as the ""Mary Elizabeth 'Bettie' Cole Post Office Building""."
+323,rollcall_house,rollcall_house,On Motion to Suspend the Rules and Pass S 146 TAKE IT DOWN Act
+324,attack_on_us_forces,attack_on_us_forces,Houthis claim to have shot down a U.S. drone over northwest Yemen. U.S. officials later said seven MQ-9s were lost during the campaign.
+325,election,election,Virginia 11th District special House election; James Walkinshaw (D) elected
+326,election,election,California 14th District special House primary; goes to a runoff
+327,evacuation,evacuation,State Department orders non-emergency staff and families out of Mali.
+328,mcdonalds_launch,mcdonalds_launch,Happy Meal promotion start: Disney Villains Boo Buckets. One site says [date]
+329,recess,recess,"House recess [date] to [date] (11 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+330,us_strike,us_strike,"Epic Fury strikes. No day-specific source located; the Pentagon states 38 days of combat operations, [date]-[date], and running target totals rose throughout."
+331,attack_on_us_forces,attack_on_us_forces,Iran fired missiles and drones at U.S. bases across the region in retaliation.
+332,leader_meeting,leader_meeting,"President Trump greeted or appeared with President Matamela Cyril Ramaphosa (South Africa). Record: In the morning, on the West Wing Portico, the President greeted President Matamela Cyril Ramaphosa of South Africa."
+333,sports_final,sports_final,[date] Indianapolis 500: Alex Palou
+334,leader_meeting,leader_meeting,"President Trump met with Prime Minister Mark Carney (Canada). Record: In the evening, at the Langham hotel, the President met separately with Prime Minister Mark Carney of Canada and President Claudia Sheinbaum Pardo of Mexico."
+335,mcdonalds_launch,mcdonalds_launch,Extra Value Meals return
+336,blockade_enforcement,blockade_enforcement,U.S. fired on a Curacao-flagged tanker accused of running the blockade.
+337,disaster_declaration,disaster_declaration,VA: SEVERE WINTER STORM (Winter Storm)
+338,control_post_office,control_post_office,"HR 8225: To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the ""Sorensen-Estrada Post Office""."
+339,doj_release,doj_release,Former President and Chief Operating Officer of Public Company Pleads Guilty to Insider Trading
+340,us_strike,us_strike,"Epic Fury strikes. No day-specific source located; the Pentagon states 38 days of combat operations, [date]-[date], and running target totals rose throughout."
+341,foreign_attack,foreign_attack,Army drones hit mourners and fuel market; more than 200 reported killed. Date is the publication date; the event may be up to a few days earlier.
+342,epstein,epstein,"Arizona sues to force swearing-in of Grijalva, whose signature would complete Epstein petition"
+343,awards_show,awards_show,77th Primetime Emmy Awards
+344,control_post_office,control_post_office,"S 24: A bill to designate the facility of the United States Postal Service located at 154 First Avenue East in Jerome, Idaho, as the ""Representative Maxine Bell Post Office""."
+345,foreign_attack,foreign_attack,Russian missile strike on Sumy on Palm Sunday; over 30 killed
+346,evacuation,evacuation,Cuba cuts ties and orders U.S. diplomats out after the strikes; U.S. embassy staff told to shelter in place.
+347,leader_call,leader_call,"President Trump telephone or video contact with President Volodymyr Zelenskyy (Ukraine). Record: During the day, the President had separate telephone conversations with President Vladimir Vladimirovich Putin of Russia and President Volodymyr Zelenskyy of Ukraine."
+348,pardon,pardon,Clemency granted [date] (Pardon/commutation; 1 Pardon): Rod R. Blagojevich
+349,scandal,scandal,"Judge dismisses Comey and James cases, finding prosecutor Halligan unlawfully appointed"
+350,leader_call,leader_call,"President Trump telephone or video contact with President Emmanuel Macron (France). Record: Also in the evening, the President had a telephone conversation with President Emmanuel Macron of France."
+351,sports_final,sports_final,"[date] Stanley Cup Final Game 6: Carolina 3, Vegas 0, Hurricanes win Cup"
+352,ceasefire,us_buildup,Trump said there would be no attack on Iran before the midterm elections.
+353,doj_release,doj_release,Henderson Man Sentenced to Over Five and a Half Years on Firearm Charge After Daytime Shootout at Gas Station
+354,bill,bill,HR 5672: Reducing Unnecessary Slowdowns in Handling Act
+355,rollcall_house,rollcall_house,"On Agreeing to the Resolution H RES 489 Providing for consideration of the bills H.R. 884, H.R. 2056, H.R. 2096, S. 331, and for other purposes"
+356,ceasefire,negotiation,"U.S.-Iran memorandum of understanding signed remotely in the evening, ahead of a planned [date] ceremony. Other sources give a [date] digital signing."
+357,us_strike,us_strike,"Joint Task Force Southern Spear launched a military strike against an alleged drug-carrying vessel in the eastern Pacific Ocean, killing four, according to an X post from U.S. Southern Command."
+358,ceasefire,us_buildup,Trump approved a new attack plan at a Camp David cabinet meeting (WSJ); called off the next day.
+359,sports_final,sports_final,"[date] NBA Finals Game 5: New York 94, San Antonio 90, Knicks win title"
+360,blockade_enforcement,blockade_enforcement,U.S. lifted the naval blockade of Iran under the June memorandum.
+361,fr_document,fr_document,"Formations of, Acquisitions by, and Mergers of Bank Holding Companies"
+362,recess,recess,"House recess [date] to [date] (4 days without a working session; pro forma sessions are not counted as working). Last working day [date], next [date]"
+363,shutdown,shutdown,President signs bill ending the DHS funding lapse that began [date]
+364,bill,bill,HR 3896: For the relief of Luisa Mariana Sifuentes Arbirio.
+365,foreign_trip,foreign_trip,Defense Secretary Pete Hegseth visits NATO headquarters in Brussels
+366,foreign_trip,foreign_trip,"President Trump trip abroad [date] to [date]; countries: United Kingdom; stops: Stansted, United Kingdom; London, United Kingdom; Windsor, United Kingdom; Buckinghamshire, United Kingdom"
+367,foreign_trip,foreign_trip,"Secretary of State Marco Rubio travels to Sweden, India, Armenia ([date] to [date])."
+368,control_dairy,control_dairy,HR 9007: Constance C. McDaniel Medically Necessary Infant Formula and Donor Milk Act
+369,shutdown,shutdown,Congress passes and President signs funding ending the partial shutdown; DHS funded only short term
+370,product_launch,product_launch,Retail availability: iPhone Duo (foldable)
+371,scandal,scandal,House Democrats open inquiry into Patel's use of FBI jet
+372,blockade_enforcement,blockade_enforcement,U.S. disabled two Iranian tankers.
+373,sanctions_action,sanctions_action,OFAC recent action (dated page)
+374,disaster_declaration,disaster_declaration,"OR: SEVERE STORMS, STRAIGHT-LINE WINDS, FLOODING, LANDSLIDES, AND MUDSLIDES (Severe Storm)"
+375,negotiation,negotiation,Technical-level talks planned for this day were delayed.
+376,scandal,scandal,Inspector general findings that Hegseth's Signal use broke policy reported; full report released [date]
+377,election,election,Virginia governor election; Abigail Spanberger (D) elected
+378,doj_release,doj_release,Monticello Man Who Had Grandmother Buy Firearms for Him Sentenced to Federal Prison
+379,presidential_document,presidential_document,Amendment to Reciprocal Tariffs and Updated Duties as Applied to Low-Value Imports From the People's Republic of China
+380,attack_on_us_forces,attack_on_us_forces,"Drones launched at Ain al-Asad base, Iraq, are shot down."
+381,rollcall_senate,rollcall_senate,"On the Nomination PN11-19 Confirmation: John Ratcliffe, of Texas, to be Director of the Central Intelligence Agency"
+382,sanctions_action,sanctions_action,OFAC recent action (dated page)
+383,negotiation,negotiation,"Round 4, Oman."
+384,ceasefire,ceasefire,Trump said the truce with Iran was over.
+385,leader_call,leader_call,"President Trump telephone or video contact with Amir Mishal al-Ahmad al-Jabir al-Sabah (Kuwait). Record: ...Al Nahyan of the United Arab Emirates, King Hamad bin Isa Al Khalifa of Bahrain, and Amir Mishal al-Ahmad al-Jabir al-Sabah of Kuwait to discuss the negotiated agreement toward a U.S...."
+386,rollcall_house,rollcall_house,On Motion to Suspend the Rules and Pass H R 7401 Small Business Lending Fraud Prevention Act
+387,leader_meeting,leader_meeting,President Trump met with Prime Minister Andy Burnham (United Kingdom). Record: Remarks Following a Meeting With Prime Minister Andy Burnham of the United Kingdom and an Exchange With Reporters in New York City
+388,leader_meeting,leader_meeting,"President Trump met with President Volodymyr Zelenskyy (Ukraine). Record: In the afternoon, at the Davos Congress Centre, the President met with President Volodymyr Zelenskyy of Ukraine."
+389,fr_document,fr_document,Fisheries Off West Coast States; Coastal Pelagic Species Fisheries; Amendment 23 to the Coastal Pelagic Species Fishery Management Plan
+390,presidential_document,presidential_document,Protecting the National Security and Welfare of the United States and Its Citizens From Criminal Actors and Other Public Safety Threats
+391,foreign_trip,foreign_trip,Vice President JD Vance visits Hungary (to [date])
+392,rollcall_senate,rollcall_senate,On the Cloture Motion PN25-6 Motion to Invoke Cloture: Kevin Cabrera to be Ambassador Extraordinary and Plenipotentiary of the United States of America to Panama
+393,personnel,personnel,The President announced the resignation of White House Press Secretary Karoline Leavitt.

@@ -1,6 +1,6 @@
 """Uses project sim_segments: does the 'session' null draw days uniformly inside each weekday x recess stratum?"""
 import sys, pathlib, numpy as np
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import outcome_scan as o; from scan import sim_segments
+from paths import ROOT; sys.path.insert(0, str(ROOT / "code")); import outcome_scan as o; from scan import sim_segments
 from indep_eca import X, C, ST, name, fam, n, windows, eligible, LAGS
 from datetime import date, timedelta
 y = X[name.index("OUTCOME_A_primary")]; days = np.flatnonzero(y); S = sim_segments(days, ST.astype(np.int64), np.zeros(n, np.int64), 100000, 1, 1).mean(0)

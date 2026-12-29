@@ -1,0 +1,51 @@
+family,series
+arms_sale_notice,arms_sale_notice
+attack_on_us_forces,attack_on_us_forces; attack_on_us_forces:iran; attack_on_us_forces:iraq; attack_on_us_forces:syria; attack_on_us_forces:venezuela; attack_on_us_forces:yemen
+bill,bill; bill:became_law; bill:cloture; bill:discharge; bill:hearing; bill:introduced; bill:markup; bill:passed_house; bill:passed_senate; bill:presented; bill:reported; bill:signed; bill:veto; bill:veto_override
+blockade_enforcement,blockade_enforcement; blockade_enforcement:iran
+ceasefire,ceasefire; ceasefire:iran
+control_dairy,control_dairy; control_dairy:became_law; control_dairy:hearing; control_dairy:introduced; control_dairy:markup; control_dairy:passed_house; control_dairy:passed_senate; control_dairy:presented; control_dairy:reported; control_dairy:signed
+control_post_office,control_post_office; control_post_office:became_law; control_post_office:discharge; control_post_office:hearing; control_post_office:introduced; control_post_office:markup; control_post_office:passed_house; control_post_office:passed_senate; control_post_office:presented; control_post_office:reported; control_post_office:signed
+ctl_awards_show,awards_show; awards_show:emmys; awards_show:eurovision_final; awards_show:golden_globes; awards_show:grammys; awards_show:oscars; awards_show:tonys
+ctl_mcdonalds_launch,mcdonalds_launch; mcdonalds_launch:happy_meal; mcdonalds_launch:meal; mcdonalds_launch:menu_item; mcdonalds_launch:promotion; mcdonalds_launch:shamrock_shake; mcdonalds_launch:value_menu
+ctl_moon,full_moon
+ctl_movie_release,movie_release; movie_release:wide_release
+ctl_product_launch,product_launch; product_launch:iphone_release; product_launch:taylor_swift_album
+ctl_sports_final,sports_final; sports_final:cfp_championship; sports_final:indianapolis_500; sports_final:kentucky_derby; sports_final:masters_final_round; sports_final:mls_cup; sports_final:nba_finals; sports_final:ncaa_mens_final; sports_final:ncaa_womens_final; sports_final:stanley_cup; sports_final:super_bowl; sports_final:wnba_finals; sports_final:world_cup_final_men; sports_final:world_series
+disaster_declaration,disaster_declaration; disaster_declaration:DR; disaster_declaration:EM; disaster_declaration:FM
+doj,doj; doj:guilty; doj:indictment; doj:lawsuit; doj:other; doj:sentence; doj:settlement
+domestic_trip,domestic_trip; domestic_trip:presidential; domestic_trip:presidential_residence_or_camp_david
+economic_release,economic_release; economic_release:cpi; economic_release:gdp; economic_release:jobs_report; economic_release:personal_income_pce
+election,election; election:general_federal_election_house_runoff; election:general_federal_election_midterm; election:major_city_election; election:special_federal_election; election:special_federal_election_first_round; election:state_ballot_measure; election:state_election_governor; election:state_election_supreme_court
+epstein,epstein; epstein:congress; epstein:court; epstein:document_release; epstein:executive_statement; epstein:major_day_3plus; epstein:media_report; epstein:other; epstein:personnel
+evacuation,evacuation; evacuation:cuba; evacuation:iraq; evacuation:mali; evacuation:nigeria; evacuation:south_sudan; evacuation:venezuela
+foreign_attack,foreign_attack; foreign_attack:ceasefire_or_war_end; foreign_attack:coup; foreign_attack:cross_border_strike_below_casualty_threshold; foreign_attack:failed_coup; foreign_attack:mass_casualty_attack; foreign_attack:war_start_or_major_offensive
+foreign_trip,foreign_trip; foreign_trip:presidential; foreign_trip:secretary_of_defense; foreign_trip:secretary_of_state; foreign_trip:vice_presidential
+fr,fr:administration_office_executive_office_of_the_pr:notice; fr:administrative_conference_of_the_united_states:notice; fr:advisory_council_on_historic_preservation:notice; fr:advisory_council_on_historic_preservation:proposed_rule; fr:advisory_council_on_historic_preservation:rule; fr:agency_for_international_development:notice; fr:agriculture_department:notice; fr:agriculture_department:proposed_rule; fr:agriculture_department:rule; fr:american_battle_monuments_commission:notice; fr:appalachian_regional_commission:notice; fr:appraisal_subcommittee_of_the_federal_financial_:notice; fr:architectural_and_transportation_barriers_compli:notice; fr:architectural_and_transportation_barriers_compli:proposed_rule; fr:architectural_and_transportation_barriers_compli:rule; fr:arctic_research_commission:notice; fr:arms_sale; fr:census_bureau:notice; fr:central_intelligence_agency:notice; fr:chemical_safety_and_hazard_investigation_board:notice; fr:chemical_safety_and_hazard_investigation_board:rule; fr:civil_rights_cold_case_records_review_board:notice; fr:civil_rights_commission:notice; fr:commerce_department:notice; fr:commerce_department:proposed_rule
+leader_call,leader_call; leader_call:head_of_state_or_government; leader_call:international_organization
+leader_meeting,leader_meeting; leader_meeting:greeting_or_ceremony_recorded_a_meeting_may_also; leader_meeting:head_of_state_or_government; leader_meeting:international_organization
+market_oil,oil_drop; oil_jump
+market_sp500,sp500_drop; sp500_jump
+market_ust10y,ust10y_drop; ust10y_jump
+market_vix,vix_drop; vix_jump
+negotiation,negotiation; negotiation:colombia; negotiation:cuba; negotiation:iran; negotiation:iraq; negotiation:venezuela; negotiation:yemen
+news_dairy,news_dairy_burst
+news_epstein,news_epstein_burst
+news_iran,news_iran_burst
+news_mcdonalds,news_mcdonalds_burst
+news_shutdown,news_shutdown_burst
+news_tariff,news_tariff_burst
+news_us_strike,news_us_strike_burst
+pardon,pardon; pardon:clemency
+personnel,personnel; personnel:confirmation_cabinet; personnel:confirmation_cabinet_level; personnel:confirmation_senior_official; personnel:departure_announced_cabinet; personnel:departure_announced_cabinet_level; personnel:departure_announced_senior_official; personnel:departure_announced_service_secretary; personnel:nomination_cabinet; personnel:nomination_cabinet_level; personnel:nomination_senior_official; personnel:senior_military_departure; personnel:senior_military_removal
+posts,trump_posts_burst
+presidential_document,presidential_document; presidential_document:determination; presidential_document:executive_order; presidential_document:memorandum; presidential_document:notice; presidential_document:other; presidential_document:presidential_order; presidential_document:proclamation
+recess,recess; recess:house_break_of_4_to_6_days_includes_long_weekend; recess:house_recess_of_7_or_more_days; recess:senate_break_of_4_to_6_days_includes_long_weeken; recess:senate_recess_of_7_or_more_days
+rollcall_house,rollcall_house; rollcall_house:other; rollcall_house:passage
+rollcall_senate,rollcall_senate; rollcall_senate:cloture; rollcall_senate:nomination; rollcall_senate:other; rollcall_senate:passage
+sanctions_action,sanctions:designation; sanctions:guidance_license_or_settlement; sanctions:removal_only; sanctions_action
+scandal,scandal; scandal:congress; scandal:court; scandal:executive_statement; scandal:ig_finding; scandal:media_report; scandal:other; scandal:personnel
+shutdown,shutdown; shutdown:averted; shutdown:funding_lapse_end; shutdown:funding_lapse_start
+supreme_court,supreme_court; supreme_court:emergency_ruling; supreme_court:opinion
+talks_failed,talks_failed
+us_buildup,us_buildup; us_buildup:cuba; us_buildup:iran; us_buildup:mexico; us_buildup:nigeria; us_buildup:syria; us_buildup:venezuela

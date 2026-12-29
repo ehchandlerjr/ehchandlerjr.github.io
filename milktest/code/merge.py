@@ -24,16 +24,20 @@ for x in rd("data/clean/official_events.csv.gz"):
     if t == "fr": put("fr:" + s, "fr", d, x, t); put(f"fr:{slug(x['department']) or 'unknown'}:{s}", "fr", d)
     elif t == "doj_release": doj_start = min(doj_start or d, d); put("doj", "doj", d, x, t); put("doj:" + s, "doj", d)
     elif t.startswith("control_"): put(t, t, d, x, t); put(f"{t}:{s}", t, d) if s != "other_action" else None
-    elif t == "sanctions_action": put(t, t, d, x, t)
+    elif t == "sanctions_action": put(t, t, d)  # the classified page is the listed row
     else: put(t, "bill" if t == "bill" else t, d, x, t); put(f"{t}:{s}", "bill" if t == "bill" else t, d)
 cov("doj", a=doj_start)
 DIG = "2026-12-12"
 for x in rd("data/research/executive_context.csv"):
     t, d = x["type"], x["date_occurred"]
     if t in ("bill_signing", "veto") or not d: continue
-    n = t + (":photo_only" if "photo only" in x["subtype"] else ""); fam = t; put(n, fam, d, x, "context")
+    n = t; fam = t; put(n, fam, d, x, "context")
     if n == t and x["subtype"]: put(f"{t}:{slug(x['subtype'])}", fam, d)
     cov(fam, b="2026-11-08" if t == "foreign_attack" else None if t == "recess" else DIG)
+for x in rd("data/clean/extra_events.csv"):
+    t, d = x["type"], x["date_occurred"]
+    if t == "ofac_page": put("sanctions:" + x["subtype"], "sanctions_action", d, x, "extra")
+    else: put(t, t, d, x, "extra"); put(f"{t}:{x['subtype']}", t, d) if x["subtype"] else None
 for f in ("iran", "strikes_other"):
     for x in rd(f"data/research/{f}.csv"):
         t, d = x["type"], x["date_occurred"]
@@ -46,6 +50,9 @@ for k in ("A_primary", "A_loose", "A_quiet30"):
     for x in O[k]: put("OUTCOME_" + k, "military", x[0])
 for x in O["A_primary"]:
     put("OUTCOME_A_alt_dates", "military", {"2025-12-24": "2026-01-03", "2026-03-03": "2026-03-06"}.get(x[0], x[0]))
+last = None  # one onset per cluster: the first onset, then the next one more than 14 days later (suggested by the independent review, after seeing results)
+for x in sorted(O["A_primary"]):
+    if last is None or ix(x[0]) - last > 14: put("OUTCOME_A_clustered", "military", x[0]); last = ix(x[0])
 for d in O["B"]: put("OUTCOME_B", "military", d)
 for k, v in list(ser.items()):
     if k[1] == "military" and k[0].startswith("us_strike:") and k[0] != "us_strike:somalia":
@@ -90,6 +97,8 @@ for r, k in enumerate(keys):
     for i in holes.get(f) or (): C[r, i] = 0
     if k[0] in ("us_strike", "us_strike:iran", "OUTCOME_B", "OUTCOME_B_no_somalia"): C[r, ser_hole_oct] = 0
 C[X > 0] = 1
+for r, k in enumerate(keys):  # undated Iran strikes in October 2026: mask the whole month, including days with a known strike
+    if k[0] in ("us_strike", "us_strike:iran", "OUTCOME_B", "OUTCOME_B_no_somalia"): C[r, ser_hole_oct] = 0; X[r, ser_hole_oct] = 0
 rec = np.zeros(N, np.int64)
 for x in rd("data/research/executive_context.csv"):
     if x["type"] == "recess":

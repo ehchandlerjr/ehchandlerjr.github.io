@@ -1,6 +1,6 @@
 """Same-day hits, December cluster, coverage overrides, duplicates, random-control provenance, pairs-vs-outcome agreement, stationarity."""
 import sys, pathlib, numpy as np, csv
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); import outcome_scan as o, pairs
+from paths import ROOT; sys.path.insert(0, str(ROOT / "code")); import outcome_scan as o, pairs
 from indep_eca import *
 from datetime import date, timedelta
 D = lambda i: (date(2025, 1, 20) + timedelta(int(i))).isoformat(); oi = name.index("OUTCOME_A_primary"); days = np.flatnonzero(X[oi])

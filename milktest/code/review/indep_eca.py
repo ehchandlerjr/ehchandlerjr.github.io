@@ -6,7 +6,8 @@ Nulls (outcome calendar redrawn, precursors fixed):
 Usage: indep_eca.py  -> writes code/review/indep_series.csv and indep_maxT.txt"""
 import csv, pathlib, sys
 import numpy as np
-R = pathlib.Path(__file__).resolve().parents[2]; M = np.load(R / "results/matrix.npz")
+from paths import ROOT as R
+M = np.load(R / "results/matrix.npz")
 X, C, ST = M["X"].astype(bool), M["C"].astype(bool), M["strata"]; n = X.shape[1]
 K = list(csv.DictReader(open(R / "results/series_key.csv"))); name = [k["name"] for k in K]; fam = [k["family"] for k in K]
 LAGS = [(0, 1), (1, 3), (1, 7), (1, 14), (1, 30), (1, 60), (1, 90)]
@@ -69,7 +70,7 @@ if __name__ == "__main__":
             for q in res:
                 r = pp / res[q][1][a]
                 if r > 2 or r < .5: dif[q].append((name[i], f"{lo}-{hi}", int(h[a]), int(e[a]), pp, float(res[q][1][a])))
-    with open(R / "code/review/indep_series.csv", "w", newline="") as f: w = csv.writer(f); w.writerow("series lag hits eligible exp_project exp_perm exp_circ exp_snap p_project p_perm p_circ p_snap".split()); w.writerows(rows)
+    with open(pathlib.Path(__file__).parent / "indep_series.csv", "w", newline="") as f: w = csv.writer(f); w.writerow("series lag hits eligible exp_project exp_perm exp_circ exp_snap p_project p_perm p_circ p_snap".split()); w.writerows(rows)
     print("series x lag compared", len(rows), "| count mismatches", len(miss), miss[:10])
     for q in dif:
         print(f"{q}: p differs by more than 2x in {len(dif[q])}; of those with either p<.1: {sum(min(d[4], d[5]) < .1 for d in dif[q])}")
