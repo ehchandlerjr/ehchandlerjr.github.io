@@ -33,3 +33,6 @@
 
 - 2026-12-29T03:33:58Z Final core run: 100,000 simulations with complete DOJ data (checked by month). The source audit sample is 100 events drawn at random within source, equally by source (seed 20250120); a simple random draw would have been almost all Federal Register and DOJ rows. Database-wide error is reported by reweighting.
 - 2026-12-29T03:33:58Z All-pairs search uses 20,000 simulations per series and null, not 100,000, for computing time; outcome A keeps 100,000. Pairs that matter for a label are rerun at 100,000.
+
+- 2026-12-29T03:40:52Z Hawkes calibration failure: the first fit found the full moon 'excited' by awards shows, and an Epstein gain for A_quiet30 (+6.15). Cause: the only baseline moved with the trailing 56-day level, so near-constant series acted as a constant. A steady baseline was added beside it. The moon result and the Epstein gain both went to zero. Both runs are recorded here.
+- 2026-12-29T03:40:52Z Source audit done: 6 of 100 sampled rows have an error (hand-collected 4 of 37, official feeds 2 of 63). Corrections go in before the final run; the first all-pairs run was stopped because it used uncorrected data.
