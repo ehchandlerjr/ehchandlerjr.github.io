@@ -28,3 +28,4 @@ import Warp.Moving
 import Warp.Static
 import Warp.Trip
 import Warp.Implied
+import Warp.ScalarTensor

@@ -325,6 +325,26 @@ with up to three assumed at a time. It is a check on a grid, not a proof. What c
 
 What the method did not do: it found no new way to get a head start. It works here only because the problem is linear, and it covers round devices only.
 
+## A different law of gravity: one tested case
+
+In `Warp/ScalarTensor.lean`. Scalar-tensor gravity adds one field `φ` that sets the local strength of gravity. It includes every `f(R)` theory, and members of the family pass current tests.
+
+**At single points the extra field can defocus light. Along a whole ray it cannot win** (`scalar_tensor_forever`). Suppose
+
+- gravity never becomes arbitrarily strong (`φ` stays above some positive value),
+- the field is healthy (`ω ≥ -3/2`),
+- matter's null energy is never negative.
+
+Then a front along a whole ray needs empty space on all of it, and for `ω > -3/2` a constant field too. This holds point by point for matter, not only on average. The proof
+finds a combination of the front and the field that can only fall (`shifted`).
+
+So this family cannot give the ray that `forever_route` calls for, unless gravity's strength runs away. That fits the known wormholes with such a field, which need values beyond the Planck scale
+(gr-qc/0003025).
+
+**Where the opening moves to.** Stable round wormholes are excluded in the wider Horndeski family (Evseev and Melichev, 1711.04152), but not "beyond Horndeski" (Franciolini and others, 1811.05481;
+Mironov, Rubakov and Volkova, 1812.07022, with a partial stability check). As theories of dark energy, those same extra terms are ruled out, because gravitational waves would decay
+(Creminelli and others, 1809.03484). Whether they could act only inside a device is open. A wormhole also is not a shortcut unless it is shorter than going around, which these papers do not claim.
+
 ## Moving and switched-on devices
 
 In `Warp/Moving.lean`, weak gravity only. The device may move, change, start or stop. **It has to be compact:** everything in it, and everything it gave off or took in
@@ -376,7 +396,7 @@ ideas, but slightly fewer (Vargas Hernandez, Schmidt and Okudan, J. Mech. Design
 | By other matter | A classical field coupled directly to curvature | Can break the ray rule on paper, but the wormholes found this way need field values beyond the Planck scale (Barceló and Visser, gr-qc/0003025) |
 | Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet | **Open only for messages by gravity**, not for travellers (`ExtraDimension.lean`). Positive energy *creates* these shortcuts, but compact objects fail in our model and the saving is tiny |
 | By a tunnel | Go through a wormhole | Known on paper with quantum negative energy inside, but it takes longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |
-| By changing the rule | A law of gravity with an extra term that pays | **Open** (`extra_must_pay`): the term's total along the ray must be negative |
+| By changing the rule | A law of gravity with an extra term that pays | Closed for healthy scalar-tensor and `f(R)` gravity (`scalar_tensor_forever`). **Open** beyond that (`extra_must_pay`), mainly "beyond Horndeski" |
 | By changing the goal | Arrive within a lifetime, not before light | **Allowed by known physics.** See below |
 
 **Changing the goal.** Altshuller asked for the result wanted, not the machine imagined. If the goal is that travellers arrive alive, slow clocks do it with no

@@ -256,6 +256,15 @@ contexts, Chu spaces and institutions.
 | `null_ledger`: `m' = 4π r² ρ` and force balance `p' = 2 (p_side - p) / r` | first order in gravity, put in by hand; the weight of the pressure gradient is dropped |
 | `null_ledger`: pressure zero at the surface, doors at the surface | used; the listing says the total mass is then not negative, so farther doors only lose more |
 
+## Scalar-tensor gravity: `ScalarTensor.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| `φ r = T + (ω/φ) φ'² + φ''` along the ray | the theory's field equation with the ray's direction put in twice; put in by hand. Light follows the original metric |
+| `φ ≥ c > 0`, `ω ≥ -3/2` | needed; not known whether the first can be weakened |
+| `T ≥ 0` at every point | used; an average version is not proved |
+| Four dimensions; a front along the whole ray | used |
+
 ## Slow-clock trip: `Trip.lean`
 
 | Hypothesis | Evidence |
