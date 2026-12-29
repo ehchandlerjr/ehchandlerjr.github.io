@@ -11,6 +11,8 @@ needs it. No `sorry`. Lean and Mathlib v4.37.1.
 
 - `SANDBOX.md`: plain-language map of what could be built, and what blocks it
 - `BOUNDARIES.md`: where impossible stops, dial by dial
+- `POSITIVE_ENERGY.md`: slow clocks, tides and heat engines with ordinary matter
+- `ADSORPTION.md`: metal ions competing for a surface, one assumption at a time
 - `HYPOTHESES.md`: every assumption and the evidence that it is needed
 - `REVIEW.md`: comparison with the published literature
 

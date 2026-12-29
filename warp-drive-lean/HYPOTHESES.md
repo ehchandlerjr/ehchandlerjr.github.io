@@ -246,6 +246,7 @@ contexts, Chu spaces and institutions.
 | One test function `φ` with `L φ > 0` | textbook for the Laplacian on a bounded region; an example is given for compartments |
 | `X` compact with edge `B` | a large ball around the device |
 | `Δ N = 4π N (ρ + p₁ + p₂ + p₃)` | Einstein's equation for unchanging devices, put in by hand; round case checked in `numerics/strong.py` |
+| Metric `-N² dt² + (space)`: no rotation, no internal flows | used in `Static.lean`; on paper the result fails for a spinning ring |
 | Clock rate at most 1 on the edge | true far away if the total mass is not negative |
 
 ## Implications: `Implied.lean`
@@ -264,13 +265,6 @@ contexts, Chu spaces and institutions.
 | `φ ≥ c > 0`, `ω ≥ -3/2` | needed; not known whether the first can be weakened |
 | `T ≥ 0` at every point | used; an average version is not proved |
 | Four dimensions; a front along the whole ray | used |
-
-## Unchanging devices: `Static.lean`
-
-| Hypothesis | Evidence |
-|---|---|
-| Metric `-N² dt² + (space)`: no rotation, no internal flows | used; fails for a spinning ring |
-| `Δ N = 4π N (ρ + p₁ + p₂ + p₃)` | Einstein's equation, put in by hand |
 
 ## Networks: `Network.lean`
 
