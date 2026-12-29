@@ -1,5 +1,5 @@
 name = "warp"
-defaultTargets = ["Trunk", "Warp", "Thermo"]
+defaultTargets = ["Trunk", "Warp", "Thermo", "Stats"]
 
 [leanOptions]
 autoImplicit = false
@@ -18,3 +18,6 @@ name = "Trunk"
 
 [[lean_lib]]
 name = "Thermo"
+
+[[lean_lib]]
+name = "Stats"

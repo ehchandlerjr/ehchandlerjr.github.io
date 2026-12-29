@@ -173,6 +173,20 @@ See `BOUNDARIES.md` for the map.
 | No law of gravity | none used; `extra_must_pay` names what another law must supply |
 | Not vacuous | `forever_possible`, `finite_survives` |
 
+## The bottom layer: `Trunk/Speak.lean`
+
+Situations, statements, and "this statement is true of this situation". No axioms.
+
+| Still assumed | Note |
+|---|---|
+| Lean's own logic | the language it is written in; other logics can be described in it, not switched to |
+| "True of" is a relation | degrees of truth would have to be put into the statements |
+| Situations and statements are collections fixed in advance | a real choice |
+
+Uses: `Warp/Unsettled.lean` (a limit on negative energy neither forces nor forbids an opening front),
+`Stats/Questions.lean` (an average effect does not determine individual effects). The idea is known, as formal
+contexts, Chu spaces and institutions.
+
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 
 | Hypothesis | Evidence |
