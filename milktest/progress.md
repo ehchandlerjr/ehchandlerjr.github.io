@@ -8,3 +8,4 @@
 - 2026-12-29T02:39:06Z News archive download complete; daily_news.csv rebuilt with remaining gaps marked missing.
 - 2026-12-29T02:48:43Z strikes_other.csv received (352 rows) and key onsets checked; Cuba 2026-12-28 confirmed by several outlets; Ecuador row corrected. Context file sent back for a leader_meeting parser error.
 - 2026-12-29T02:57:22Z epstein_scandals.csv received (451 rows). Fixed CBS contamination and one malformed date.
+- 2026-12-29T02:58:14Z controls.csv received (644 rows, 631 dated) and checked. Waiting on: iran, military_2017_2024, executive_context; House votes and DOJ downloads.
