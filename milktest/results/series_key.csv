@@ -133,7 +133,7 @@ S0130,random_166,ctl_random,1,33,33,708
 S0131,control_dairy,control_dairy,1,30,63,708
 S0132,fr:denali_commission:notice,fr,0,4,4,708
 S0133,random_139,ctl_random,1,142,142,708
-S0134,random_181,ctl_random,1,271,271,708
+S0134,random_181,ctl_random,1,502,502,708
 S0135,fr:consumer_financial_protection_bureau:rule,fr,0,19,25,708
 S0136,random_055,ctl_random,1,16,16,708
 S0137,fr:departmet_of_homeland_security:rule,fr,0,1,1,708
@@ -149,7 +149,7 @@ S0146,random_072,ctl_random,1,112,112,708
 S0147,us_buildup:syria,us_buildup,0,1,1,708
 S0148,recess:senate_recess_of_7_or_more_days,recess,0,17,17,708
 S0149,random_083,ctl_random,1,11,11,708
-S0150,doj:sentence,doj,0,277,8712,384
+S0150,doj:sentence,doj,0,506,16212,708
 S0151,personnel:departure_announced_cabinet_level,personnel,0,3,3,692
 S0152,fr:national_commission_on_the_future_of_the_navy:notice,fr,0,4,4,708
 S0153,random_199,ctl_random,1,24,24,708
@@ -158,7 +158,7 @@ S0155,random_078,ctl_random,1,55,55,708
 S0156,random_167,ctl_random,1,118,118,708
 S0157,random_189,ctl_random,1,6,6,708
 S0158,fr:national_credit_union_administration:proposed_rule,fr,0,19,43,708
-S0159,doj:guilty,doj,0,264,4000,384
+S0159,doj:guilty,doj,0,494,7643,708
 S0160,foreign_attack:coup,foreign_attack,0,2,2,658
 S0161,fr:state_department:notice,fr,0,255,544,708
 S0162,fr:federal_trade_commission:notice,fr,0,88,114,708
@@ -176,7 +176,7 @@ S0173,fr:state_justice_institute:notice,fr,0,10,10,708
 S0174,sports_final:wnba_finals,ctl_sports_final,1,2,2,708
 S0175,random_179,ctl_random,1,152,152,708
 S0176,rollcall_senate,rollcall_senate,0,273,994,708
-S0177,doj:indictment,doj,0,279,4329,384
+S0177,doj:indictment,doj,0,509,8153,708
 S0178,epstein:major_day_3plus,epstein,0,11,11,708
 S0179,random_061,ctl_random,1,20,20,708
 S0180,scandal:congress,scandal,0,4,5,708
@@ -330,7 +330,7 @@ S0327,fr:national_foundation_on_the_arts_and_the_humaniti:rule,fr,0,2,2,708
 S0328,trump_posts_burst,posts,0,82,82,679
 S0329,random_138,ctl_random,1,33,33,708
 S0330,fr:gulf_coast_ecosystem_restoration_council:notice,fr,0,7,8,708
-S0331,doj:lawsuit,doj,0,115,159,384
+S0331,doj:lawsuit,doj,0,186,273,708
 S0332,random_031,ctl_random,1,27,27,708
 S0333,OUTCOME_A_primary,military,0,12,13,708
 S0334,random_100,ctl_random,1,63,63,708
@@ -500,7 +500,7 @@ S0497,fr:rule,fr,0,474,5125,708
 S0498,random_044,ctl_random,1,11,11,708
 S0499,random_069,ctl_random,1,282,282,708
 S0500,random_153,ctl_random,1,37,37,708
-S0501,doj:other,doj,0,271,2686,384
+S0501,doj:other,doj,0,502,4912,708
 S0502,random_126,ctl_random,1,20,20,708
 S0503,random_007,ctl_random,1,46,46,708
 S0504,fr:u_s_international_development_finance_corporatio:notice,fr,0,23,28,708
@@ -519,11 +519,11 @@ S0516,random_145,ctl_random,1,6,6,708
 S0517,random_131,ctl_random,1,23,23,708
 S0518,us_strike:somalia,military,0,176,176,708
 S0519,fr:library_of_congress:proposed_rule,fr,0,9,10,708
-S0520,random_016,ctl_random,1,264,264,708
+S0520,random_016,ctl_random,1,494,494,708
 S0521,fr:railroad_retirement_board:notice,fr,0,41,49,708
 S0522,fr:transportation_department:proposed_rule,fr,0,363,986,708
 S0523,fr:federal_financial_institutions_examination_counc:notice,fr,0,12,13,708
-S0524,random_103,ctl_random,1,302,302,708
+S0524,random_103,ctl_random,1,549,549,708
 S0525,fr:nuclear_regulatory_commission:proposed_rule,fr,0,55,61,708
 S0526,fr:nuclear_regulatory_commission:rule,fr,0,69,75,708
 S0527,evacuation:cuba,evacuation,0,1,1,708
@@ -599,7 +599,7 @@ S0596,random_092,ctl_random,1,235,235,708
 S0597,fr:farm_credit_administration:proposed_rule,fr,0,4,4,708
 S0598,news_us_strike_burst,news_us_strike,0,90,90,621
 S0599,OUTCOME_A_quiet30,military,0,23,24,708
-S0600,doj:settlement,doj,0,205,457,384
+S0600,doj:settlement,doj,0,347,755,708
 S0601,evacuation:mali,evacuation,0,2,2,708
 S0602,us_strike:yemen,military,0,38,38,708
 S0603,random_171,ctl_random,1,53,53,708
@@ -608,7 +608,7 @@ S0605,fr:health_and_human_services_department:proposed_rule,fr,0,105,150,708
 S0606,random_112,ctl_random,1,105,105,708
 S0607,us_buildup:nigeria,us_buildup,0,2,2,708
 S0608,fr:defense_nuclear_facilities_safety_board:rule,fr,0,1,1,708
-S0609,doj,doj,0,302,20343,384
+S0609,doj,doj,0,549,37948,708
 S0610,fr:treasury_department:proposed_rule,fr,0,113,148,708
 S0611,fr:national_archives_and_records_administration:notice,fr,0,66,77,708
 S0612,fr:advisory_council_on_historic_preservation:rule,fr,0,1,1,708
@@ -636,7 +636,7 @@ S0633,random_163,ctl_random,1,118,118,708
 S0634,random_198,ctl_random,1,74,74,708
 S0635,fr:defense_department:arms_sale,fr,0,46,405,708
 S0636,fr:small_business_administration:rule,fr,0,14,14,708
-S0637,random_190,ctl_random,1,302,302,708
+S0637,random_190,ctl_random,1,549,549,708
 S0638,fr:federal_election_commission:rule,fr,0,1,1,708
 S0639,random_002,ctl_random,1,17,17,708
 S0640,random_047,ctl_random,1,25,25,708

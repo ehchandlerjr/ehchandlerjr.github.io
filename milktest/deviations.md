@@ -30,3 +30,6 @@
 
 - 2026-12-29T03:17:12Z CORRECTION: DOJ data did not cover the core window as stated earlier; the downloader had crashed on a record with a blank date at 2025-06-05. Fixed and resumed; days before the oldest page stay masked until it finishes.
 - 2026-12-29T03:17:12Z UNBLINDED: named results of the 30,000-simulation run were viewed (outcome_scan_30k_prelim.csv). Everything designed after this point is exploratory unless already in prereg.md. First such analysis: epstein_docs_check.py, chosen because document releases were the strongest named non-random result at 0-1 days. Not preregistered.
+
+- 2026-12-29T03:33:58Z Final core run: 100,000 simulations with complete DOJ data (checked by month). The source audit sample is 100 events drawn at random within source, equally by source (seed 20250120); a simple random draw would have been almost all Federal Register and DOJ rows. Database-wide error is reported by reweighting.
+- 2026-12-29T03:33:58Z All-pairs search uses 20,000 simulations per series and null, not 100,000, for computing time; outcome A keeps 100,000. Pairs that matter for a label are rerun at 100,000.
