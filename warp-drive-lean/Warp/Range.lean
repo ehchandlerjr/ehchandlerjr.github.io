@@ -3,7 +3,7 @@ import Warp.FastestRay
 /-!
 # How far apart can the doors be?
 
-Two limits on a device that is fastest between two doors.
+Two limits on a device that is fastest between two doors.  Both bite only when both doors are far away.
 
 1. *Neighbouring light.*  If the device focuses the ray by a net amount `F > 0`, it acts as a lens, and the
    ray stops being fastest beyond a set distance.  No law of gravity.
@@ -96,6 +96,17 @@ theorem lens_limit {L D₁ D₂ : ℝ} (hL : 0 ≤ L) (h1 : 0 < D₁) (h2 : 0 < 
   have : n * (1 / D₁ + 1 / D₂) = n / D₁ + n / D₂ := by ring
   linarith
 
+/-- The same bound by the nearer door: long range needs little net focusing only if both doors are far. -/
+theorem lens_limit_near {L D₁ D₂ D : ℝ} (hL : 0 ≤ L) (hD : 0 < D) (h1 : D ≤ D₁) (h2 : D ≤ D₂)
+    (hr : Continuous r) (h : Front n r θ (Icc (-D₁) (L + D₂))) (pos : ∀ s ∉ Ioo 0 L, 0 ≤ r s) :
+    ∫ s in (0 : ℝ)..L, r s ≤ 2 * n / D := by
+  have := h.dim
+  refine (lens_limit hL (hD.trans_le h1) (hD.trans_le h2) hr h pos).trans ?_
+  have e1 := one_div_le_one_div_of_le hD h1
+  have e2 := one_div_le_one_div_of_le hD h2
+  calc n * (1 / D₁ + 1 / D₂) ≤ n * (1 / D + 1 / D) := by gcongr
+    _ = 2 * n / D := by ring
+
 /-- **Range from focusing.**  With equal distances `D` and net focusing `F > 0`, the ray can be fastest only
 for `D ≤ 2 n / F`. -/
 theorem range_le {L D F : ℝ} (hL : 0 ≤ L) (hD : 0 < D) (hF : 0 < F) (hr : Continuous r)
@@ -110,31 +121,50 @@ end Warp.Ray
 
 namespace Warp
 
-/-- Time through the device, doors at distance `D` on either side of its centre: radius `ρ`, mass `M`, and
-head start `G` over light crossing the same width in flat space. -/
-noncomputable def timeThrough (M ρ G D : ℝ) : ℝ := 2 * D + 4 * M * Real.log (D / ρ) - G
+/-- Time through the device, by far-away clocks, with doors at distances `D₁`, `D₂` from its centre on opposite
+sides (distance meaning circumference over `2π`): radius `ρ`, mass `M`, and head start `G` over light crossing the
+same width in flat space. -/
+noncomputable def timeThrough (M ρ G D₁ D₂ : ℝ) : ℝ :=
+  D₁ + D₂ + 2 * M * (Real.log (D₁ / ρ) + Real.log (D₂ / ρ)) - G
 
-/-- Time for the best route around it, far out. -/
-noncomputable def timeAround (M D : ℝ) : ℝ := 2 * D + 2 * M * Real.log (2 * D / M)
+/-- Time for the best route around it.  Leading order; right once that route clears the device. -/
+noncomputable def timeAround (M D₁ D₂ : ℝ) : ℝ := D₁ + D₂ + 2 * M * Real.log ((D₁ + D₂) / M)
 
-/-- **Range against flat-space light.**  Up to `D = ρ exp (G / 4M)`. -/
-theorem through_le_flat_iff {M ρ G D : ℝ} (hM : 0 < M) (hρ : 0 < ρ) (hD : 0 < D) :
-    timeThrough M ρ G D ≤ 2 * D ↔ D ≤ ρ * Real.exp (G / (4 * M)) := by
-  rw [← div_le_iff₀' hρ, ← Real.log_le_iff_le_exp (by positivity), le_div_iff₀ (by positivity)]
+variable {M ρ G D₁ D₂ D : ℝ}
+
+/-- **Against flat-space light**, with the convention for distance and time above. -/
+theorem through_le_flat_iff (hM : 0 < M) (hρ : 0 < ρ) (h1 : 0 < D₁) (h2 : 0 < D₂) :
+    timeThrough M ρ G D₁ D₂ ≤ D₁ + D₂ ↔ D₁ * D₂ ≤ ρ ^ 2 * Real.exp (G / (2 * M)) := by
+  rw [← div_le_iff₀' (by positivity), ← Real.log_le_iff_le_exp (by positivity),
+    le_div_iff₀ (by positivity), show D₁ * D₂ / ρ ^ 2 = (D₁ / ρ) * (D₂ / ρ) by field_simp,
+    Real.log_mul (by positivity) (by positivity)]
   unfold timeThrough
   constructor <;> intro h <;> linarith
 
-/-- **Range from mass.**  Given those two times, going through is no slower than going around exactly up to
-`D = (2 ρ² / M) exp (G / 2M)`. -/
-theorem through_le_around_iff {M ρ G D : ℝ} (hM : 0 < M) (hρ : 0 < ρ) (hD : 0 < D) :
-    timeThrough M ρ G D ≤ timeAround M D ↔ D ≤ 2 * ρ ^ 2 / M * Real.exp (G / (2 * M)) := by
-  have hc : 0 < 2 * ρ ^ 2 / M := by positivity
-  rw [← div_le_iff₀' hc, ← Real.log_le_iff_le_exp (by positivity), le_div_iff₀ (by positivity)]
-  have e : Real.log (D / (2 * ρ ^ 2 / M)) = 2 * Real.log (D / ρ) - Real.log (2 * D / M) := by
-    rw [show D / (2 * ρ ^ 2 / M) = (D / ρ) ^ 2 / (2 * D / M) by field_simp,
-      Real.log_div (by positivity) (by positivity), Real.log_pow]
-    norm_num
-  rw [e]; unfold timeThrough timeAround
+/-- **Against light going around.** -/
+theorem through_le_around_iff (hM : 0 < M) (hρ : 0 < ρ) (h1 : 0 < D₁) (h2 : 0 < D₂) :
+    timeThrough M ρ G D₁ D₂ ≤ timeAround M D₁ D₂ ↔
+      D₁ * D₂ / (D₁ + D₂) ≤ ρ ^ 2 / M * Real.exp (G / (2 * M)) := by
+  rw [← div_le_iff₀' (by positivity), ← Real.log_le_iff_le_exp (by positivity),
+    le_div_iff₀ (by positivity),
+    show D₁ * D₂ / (D₁ + D₂) / (ρ ^ 2 / M) = (D₁ / ρ) * (D₂ / ρ) / ((D₁ + D₂) / M) by field_simp,
+    Real.log_div (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity)]
+  unfold timeThrough timeAround
   constructor <;> intro h <;> linarith
+
+/-- With both doors at the same distance `D`. -/
+theorem through_le_around_iff_same (hM : 0 < M) (hρ : 0 < ρ) (hD : 0 < D) :
+    timeThrough M ρ G D D ≤ timeAround M D D ↔ D ≤ 2 * ρ ^ 2 / M * Real.exp (G / (2 * M)) := by
+  rw [through_le_around_iff hM hρ hD hD, show D * D / (D + D) = D / 2 by field_simp; ring,
+    show 2 * ρ ^ 2 / M * Real.exp (G / (2 * M)) = 2 * (ρ ^ 2 / M * Real.exp (G / (2 * M))) by ring]
+  constructor <;> intro h <;> linarith
+
+/-- If one door is close enough, light going around does not win however far the other door is. -/
+theorem near_door (hM : 0 < M) (hρ : 0 < ρ) (h1 : 0 < D₁) (h2 : 0 < D₂)
+    (near : D₁ ≤ ρ ^ 2 / M * Real.exp (G / (2 * M))) :
+    timeThrough M ρ G D₁ D₂ ≤ timeAround M D₁ D₂ := by
+  refine (through_le_around_iff hM hρ h1 h2).mpr (le_trans ?_ near)
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith
 
 end Warp

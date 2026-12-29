@@ -207,8 +207,10 @@ contexts, Chu spaces and institutions.
 
 | Hypothesis | Evidence |
 |---|---|
-| Lens limit: a front along the whole stretch, nothing defocusing outside `[0, L]`, `r` continuous | used; no law of gravity |
-| Mass limit: the two travel times `timeThrough`, `timeAround` | **put in by hand**: leading order in `M/ρ` and `M/D`, Einstein's gravity, empty outside, round, unchanging, doors opposite; checked in `numerics/range.py` |
+| Lens limit: a front along the whole stretch, nothing defocusing outside `[0, L]`, `r` continuous | used; no law of gravity. "Fastest" gives a front by a textbook step, not in Lean |
+| Lens limit: distances are measured by the ray's own parameter | equals ordinary distance outside if the device does not change with time |
+| Mass limit: the two travel times `timeThrough`, `timeAround` | **put in by hand**: leading order, Einstein's gravity, empty outside, round, unchanging, doors opposite; `timeAround` needs the route to clear the device; checked in `numerics/range.py` |
+| Distance is circumference over `2π`, time is by far-away clocks | matters for `through_le_flat_iff` only |
 | Head start `G`: crossing the device's width takes `2ρ - G` | definition; whether any device has `G > 0` is not addressed |
 
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`

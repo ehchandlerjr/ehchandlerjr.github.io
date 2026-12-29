@@ -175,7 +175,7 @@ laws of gravity and quantum matter, and for showing that one light ray meets the
    device.
    - *Positive mass* delays light more and more on longer trips, so a head start over a short distance is lost over a
      long enough one, and `forever_route` does not apply. A different theorem (Gao and Wald, gr-qc/0007021) then
-     says that for far enough doors the fastest routes avoid the device, if light rays are complete, none sees negative energy, and the
+     says that when both doors are far enough away the fastest routes avoid the device, if light rays are complete, none sees negative energy, and the
      generic condition holds. It limits long trips, but "long" can be very long: see the next section.
    - *Negative mass* is no escape: it makes a ray that is fastest for ever easier to get (Penrose, Sorkin and Woolgar).
 8. **The device has no outer edge**, or travels without end, or space has another shape, as with most wormholes.
@@ -197,36 +197,50 @@ checked version with no law of gravity.
 
 ## How far apart can the doors be?
 
-Two separate limits, in `Warp/Range.lean`. Both assume the device already works; neither says that one can exist.
+Two separate limits, in `Warp/Range.lean`. Both assume the device already works; neither says that one can exist. **Both bite only
+when both doors are far from the device.** The gain is never more than the head start `G`, however far apart the doors are.
 
-**1. Neighbouring light** (`lens_limit`, `range_le`; no law of gravity). If nothing defocuses outside the device and the device
-focuses the ray by a net amount `F > 0`, the ray is fastest only for doors within `2n/F` of the device (`n = 2` in ordinary space).
-So the longer the range, the closer the net focusing must be to zero, or below it, even if the device's total mass is positive.
+**1. Neighbouring light** (`lens_limit`, `lens_limit_near`, `range_le`; no law of gravity). Suppose nothing defocuses outside the
+device and the ray is fastest between doors at distances `D₁`, `D₂`, in the sense that a front runs all along it (the textbook
+step from "fastest" to "front" is not in Lean). Then the net focusing inside is at most `n (1/D₁ + 1/D₂)`, with `n = 2` in
+ordinary space. So if both doors are far away, the net focusing must be close to zero or below it, even if the total mass is positive.
 
-**2. Light going around** (`through_le_around_iff`, `through_le_flat_iff`). For a round, unchanging device of radius `ρ`, mass `M`
-(as a length, `GM/c²`) and head start `G` (as a length), with Einstein's gravity and empty space outside and doors opposite each other:
+**2. Mass** (`through_le_flat_iff`, `through_le_around_iff`, `near_door`). For a round, unchanging device of radius `ρ`,
+mass `M` (as a length, `GM/c²`) and head start `G` (as a length), with Einstein's gravity and empty space outside and doors on opposite sides
+at distances `D₁`, `D₂` from its centre:
 
-| Going through beats | up to a distance from the device of |
-|---|---|
-| light in empty flat space | `ρ exp(G / 4M)` |
-| the best route around it | `(2ρ² / M) exp(G / 2M)` |
+| Going through beats | exactly when | with both doors at distance `D` |
+|---|---|---|
+| light in empty flat space | `D₁ D₂ ≤ ρ² exp(G / 2M)` | `D ≤ ρ exp(G / 4M)` |
+| the best route around it | `D₁ D₂ / (D₁ + D₂) ≤ (ρ² / M) exp(G / 2M)` | `D ≤ (2ρ² / M) exp(G / 2M)` |
 
-Lean proves the step from the two travel times to these distances. The travel times themselves are the standard leading-order
-ones, put in by hand. `numerics/range.py` compares with exact light paths: within 1% for `M/ρ = 0.001`, 4% at `0.01`, and about
-35% too long at `0.1`.
+If one door is within half of the last distance, light going around never catches up, however far the other door is. The
+flat-space test always limits both.
+
+The first row depends on a convention, because around a mass there is no unique "same distance in flat space". Here distance is
+circumference over `2π` and time is read on far-away clocks. Measuring with rulers changes the numbers a lot. The second row does not
+depend on this.
+
+Lean proves the step from the travel times to these distances. The travel times are the standard leading-order ones,
+put in by hand. `numerics/range.py` compares the second row with exact light paths, for equal distances: the formula is within
+1% for `M/ρ = 0.001`, 4% too long at `0.01`, and 52% too long at `0.1`.
 
 For `ρ = 100 m` and `G = 100 m` (a third of a microsecond), an illustration, not a design:
 
-| Mass | Range against light going around |
-|---|---|
-| Earth | no practical limit |
-| 0.7 Jupiter | about the radius of the observable universe, if space were flat that far |
-| 1.3 Jupiters | a light year |
-| 3 Jupiters | the distance to the Moon |
+| Mass | Both doors at this distance, against flat-space light | Against light going around |
+|---|---|---|
+| Earth | no practical limit | no practical limit |
+| 0.7 Jupiter | about 70 times the Earth-Sun distance | the radius of the observable universe, if space were flat that far |
+| 1.3 Jupiters | 80,000 km | a light year |
+| 3 Jupiters | 40 km | about the distance to the Moon |
 
-**So mass limits the range only when `M` is not small compared with `G`.** The range is exponential in `G / M`. A light device with a
-good head start is not limited in practice, and positive mass really is an exception to `forever_route`. It is not an exception to the need for negative
-energy: with none along any light ray, gravity delays light (Visser, Bassett and Liberati, gr-qc/9810026, for weak fields).
+At the distances in the last column the signal only ties with light going around, and is slower than light in empty flat space. Every row is
+extremely dense: an Earth mass in this space is already several times denser than an atomic nucleus.
+
+**So mass matters once `M` is more than about a hundredth of `G`,** and below that it hardly limits the distance. Positive mass really is an
+exception to `forever_route`. That does not remove the need for negative energy. For weak fields and with one standard way of comparing with flat
+space, gravity without it only delays light (Visser, Bassett and Liberati, gr-qc/9810026); Gao and Wald object that this depends on the
+comparison. Olum (gr-qc/9805003) has a result without the weak-field limit, for signals that beat their neighbours.
 
 ## Is string theory, M-theory or K-theory useful here?
 
