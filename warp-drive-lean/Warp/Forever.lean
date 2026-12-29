@@ -3,13 +3,17 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Order.IntermediateValue
 
 /-!
-# Beating outside light forces a route that is fastest for ever
+# Beating flat-space light forces a route that is fastest for ever
+
+The signal must beat light crossing the same straight distance in empty flat space.  Beating only the light
+that has to detour round the device is not enough.
 
 An event is a time and a place, `ℝ × E`.  `le p q`: `p` can influence `q`.  `ll p q`: it can do so with
 time to spare.  No metric, no curvature, no straight rays, no law of gravity and no energy.
 
 The device sits inside radius `ρ`, for all time.  Outside, light behaves as in empty flat space.  Inside,
-anything goes, except that some top speed `c` exists, which may be as large as we like.
+anything goes, except that some top speed `c` exists by the outside clock, as large as we like.  So no
+signal, even inside, arrives earlier than it left by that clock.
 -/
 
 open Set Filter Topology
@@ -36,6 +40,8 @@ structure World (le ll : ℝ × E → ℝ × E → Prop) (ρ c : ℝ) : Prop whe
   push : ∀ p a b q, le p a → ll a b → le b q → ll p q
   /-- some top speed; in particular nothing arrives before it leaves -/
   speed : ∀ p q, le p q → ‖q.2 - p.2‖ ≤ c * (q.1 - p.1)
+  /-- standing still outside leaves time to spare; this is what gives `ll` content -/
+  wait : ∀ t t' x, ρ ≤ ‖x‖ → t < t' → ll (t, x) (t', x)
   /-- influence travels along routes -/
   route : ∀ p q, le p q → ∃ x, x p.1 = p.2 ∧ x q.1 = q.2 ∧ Route le x p.1 q.1
   /-- a route that stays outside is no faster than light in flat space -/
@@ -96,8 +102,8 @@ theorem last_hit {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (Icc a b)) (
   refine ⟨-τ, ⟨by linarith [hτ.2], by linarith [hτ.1]⟩, h1, fun s hs => ?_⟩
   simpa using h2 (-s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
 
-/-- Two doors outside the device, on a line with it, and a signal between them that beats outside
-light: it leaves `A` at `tA`, reaches `B = A + d u` at `tB`, and `tB - tA < d`. -/
+/-- Two doors outside the device, on a line with it, and a signal between them that beats light
+crossing the same straight distance in empty flat space: it leaves `A` at `tA`, reaches `B = A + d u` at `tB`, and `tB - tA < d`. -/
 structure Shortcut (le : ℝ × E → ℝ × E → Prop) (ρ : ℝ) (tA tB d : ℝ) (A u : E) : Prop where
   unit : ‖u‖ = 1
   before : ∀ s : ℝ, 0 ≤ s → ρ ≤ ‖A - s • u‖
@@ -194,13 +200,15 @@ theorem long_trip (W : World le ll ρ c) (hc : 0 < c) (S : Shortcut le ρ tA tB 
   rw [xa] at e1; rw [xσ] at e2
   exact W.push _ _ _ _ e1 h e2
 
-/-- **Beating outside light forces a route that is fastest for ever.**  It runs from the endless past to
-the endless future.  At no point could anything on it have arrived with time to spare.  It enters and leaves the device, and
-between those two events it gains at least the full head start `d - (tB - tA)` on outside light. -/
+/-- **Beating flat-space light forces a route that is fastest for ever.**  It runs from the endless past
+to the endless future.  Nothing on it could have arrived with time to spare, so at any place outside the device
+nothing sent from the route arrives sooner than the route does.  It goes inside the device, and between entering and leaving
+it gains at least the full head start `d - (tB - tA)`. -/
 theorem forever_route [FiniteDimensional ℝ E] (W : World le ll ρ c) (hc : 0 < c)
     (S : Shortcut le ρ tA tB d A u) : ∃ γ : ℝ → E,
       (∀ s t, s ≤ t → le (s, γ s) (t, γ t) ∧ ¬ ll (s, γ s) (t, γ t)) ∧
-      ∃ τ τ', τ ≤ τ' ∧ ‖γ τ‖ = ρ ∧ ‖γ τ'‖ = ρ ∧
+      (∀ s t t', s ≤ t → ρ ≤ ‖γ t‖ → le (s, γ s) (t', γ t) → t ≤ t') ∧
+      ∃ τ τ', τ ≤ τ' ∧ ‖γ τ‖ = ρ ∧ ‖γ τ'‖ = ρ ∧ (∃ s ∈ Icc τ τ', ‖γ s‖ < ρ) ∧
         τ' - τ + (d - (tB - tA)) ≤ ⟪γ τ' - γ τ, u⟫ := by
   have : ProperSpace E := FiniteDimensional.proper ℝ E
   choose x σ τ τ' hx fast hL hττ hR haτ hτσ hσ e1 e2 gain using
@@ -260,11 +268,23 @@ theorem forever_route [FiniteDimensional ℝ E] (W : World le ll ρ c) (hc : 0 <
     simpa using h0.add (hγ z)
   have lθ := along τ θ mτ hθ
   have lθ' := along τ' θ' mτ' hθ'
-  refine ⟨γ, fun s t hst => ?_, θ, θ', le_of_tendsto_of_tendsto' hθ hθ' hττ,
-    tendsto_nhds_unique lθ.norm (by simp only [e1]; exact tendsto_const_nhds),
-    tendsto_nhds_unique lθ'.norm (by simp only [e2]; exact tendsto_const_nhds),
+  have hle : θ ≤ θ' := le_of_tendsto_of_tendsto' hθ hθ' hττ
+  have g : θ' - θ + (d - (tB - tA)) ≤ ⟪γ θ' - γ θ, u⟫ :=
     le_of_tendsto_of_tendsto' ((hθ'.sub hθ).add_const _)
-      (((by fun_prop : Continuous fun z : E => ⟪z, u⟫).tendsto _).comp (lθ'.sub lθ)) gain⟩
+      (((by fun_prop : Continuous fun z : E => ⟪z, u⟫).tendsto _).comp (lθ'.sub lθ)) gain
+  suffices main : ∀ s t, s ≤ t → le (s, γ s) (t, γ t) ∧ ¬ ll (s, γ s) (t, γ t) by
+    refine ⟨γ, main, fun s t t' hst out h => ?_, θ, θ', hle,
+      tendsto_nhds_unique lθ.norm (by simp only [e1]; exact tendsto_const_nhds),
+      tendsto_nhds_unique lθ'.norm (by simp only [e2]; exact tendsto_const_nhds), ?_, g⟩
+    · by_contra hc
+      exact (main s t hst).2 (W.push _ _ _ _ h (W.wait t' t _ out (not_le.mp hc)) (main t t le_rfl).1)
+    · by_contra hc
+      push Not at hc
+      have h1 := W.flat γ θ θ' hle (fun s t _ h _ => (main s t h).1) hc
+      have h2 := real_inner_le_norm (γ θ' - γ θ) u
+      rw [S.unit, mul_one] at h2
+      linarith [S.early]
+  intro s t hst
   have pair : Tendsto (fun n => (((s, x n s), (t, x n t)) : (ℝ × E) × (ℝ × E))) U
       (𝓝 ((s, γ s), (t, γ t))) :=
     (tendsto_const_nhds.prodMk_nhds (hγ s)).prodMk_nhds (tendsto_const_nhds.prodMk_nhds (hγ t))
@@ -276,12 +296,12 @@ theorem forever_route [FiniteDimensional ℝ E] (W : World le ll ρ c) (hc : 0 <
       (inside t)).exists
     exact fast n s t h2.1 hst h3.2 h1
 
-/-- In particular that route itself beats outside light, between entering and leaving the device. -/
+/-- In particular that route itself beats flat-space light, between entering and leaving the device. -/
 theorem forever_route_early [FiniteDimensional ℝ E] (W : World le ll ρ c) (hc : 0 < c)
     (S : Shortcut le ρ tA tB d A u) : ∃ γ : ℝ → E,
       (∀ s t, s ≤ t → le (s, γ s) (t, γ t) ∧ ¬ ll (s, γ s) (t, γ t)) ∧
       ∃ τ τ', τ ≤ τ' ∧ τ' - τ < ‖γ τ' - γ τ‖ := by
-  obtain ⟨γ, h, τ, τ', h1, -, -, g⟩ := forever_route W hc S
+  obtain ⟨γ, h, -, τ, τ', h1, -, -, -, g⟩ := forever_route W hc S
   refine ⟨γ, h, τ, τ', h1, ?_⟩
   have := real_inner_le_norm (γ τ' - γ τ) u
   rw [S.unit, mul_one] at this

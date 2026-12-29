@@ -3,7 +3,7 @@ import Warp.Forever
 /-!
 # The assumptions of `Warp/Forever.lean` can all hold, with a shortcut
 
-Space is a line.  Light moves at speed `1` outside `[-1, 1]` and at speed `2` inside.
+Space is a line, so this shows the assumptions are consistent in one space dimension only.  Light moves at speed `1` outside `[-1, 1]` and at speed `2` inside.
 -/
 
 open Set Filter Topology
@@ -84,7 +84,7 @@ theorem example_world : World (E := ℝ) (fun p q => |clock q.2 - clock p.2| ≤
       rw [Real.norm_eq_abs]; linarith
   refine ⟨fun p q r h1 h2 => ?_, isClosed_le (by fun_prop) (by fun_prop),
     isOpen_lt (by fun_prop) (by fun_prop), fun _ _ h => h.le, fun p a b q h1 h2 h3 => ?_, sp,
-    fun p q h => ?_, fun x a b hab hx out => ?_, fun t y u T hu hT out => ?_⟩
+    fun t t' x _ h => by simpa using h, fun p q h => ?_, fun x a b hab hx out => ?_, fun t y u T hu hT out => ?_⟩
   · have := abs_sub_le (clock r.2) (clock q.2) (clock p.2); linarith
   · have e1 := abs_sub_le (clock q.2) (clock b.2) (clock p.2)
     have e2 := abs_sub_le (clock b.2) (clock a.2) (clock p.2)
