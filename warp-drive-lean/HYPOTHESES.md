@@ -292,6 +292,15 @@ contexts, Chu spaces and institutions.
 | No gain at the rim of the device | used; true far from the device up to the effect of its total mass |
 | Joining `Limited.unpaid` with straight ramps to `gain_le` | a limit of smooth weights, in words, not in Lean |
 
+## Competitive adsorption: `Thermo/Adsorb.lean` (see `ADSORPTION.md`)
+
+| Hypothesis | Evidence |
+|---|---|
+| The surface sits at the lowest `F n - μ·n`, for some `F` | equilibrium at fixed temperature; nothing about `F` is assumed |
+| `some_model_iff`: measured loadings are all different | used; the free energy is only asked for at the measured loadings |
+| Level 1: one ion per site, sites independent, activities given | needed for `share_falls`, `uptake_falls` |
+| Level 2: one type of site | needed for `ratio_fixed` |
+
 ## Slow-clock trip: `Trip.lean`
 
 | Hypothesis | Evidence |

@@ -94,6 +94,10 @@ extra part of the law must pay the full amount (`extra_pays`).
   passes the light-ray test, however it moves (`shift_eq_zero_of_lightSum_nonneg`).
 - **What is left:** bubbles with a pull outside, tested by every observer.
 
+## Surface chemistry
+
+Competitive adsorption from no model upwards, with a test for measured data: `ADSORPTION.md`.
+
 ## Not explored yet
 
 - Bubbles in curved space with a pull outside, tested by every observer.
