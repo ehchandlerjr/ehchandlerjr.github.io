@@ -1,0 +1,55 @@
+"""All ordered pairs, all lags, against simulated calendars. The precursor series is resimulated; the outcome series stays fixed."""
+import numpy as np
+from numba import njit, prange
+LAGS = [(0, 1), (1, 3), (1, 7), (1, 14), (1, 30), (1, 60), (1, 90)]
+
+@njit(parallel=True, cache=True)
+def sim_calendars(days, strata, nsim, seed):
+    """Shuffle gaps, wrap at a random offset, then snap each event to the nearest free day in its drawn stratum.
+    Keeps count, spacing (approximately) and the weekday x session margins (exactly)."""
+    n, m = len(strata), len(days)
+    out = np.zeros((nsim, n), np.uint8)
+    gaps = np.empty(m, np.int64)
+    for i in range(m - 1): gaps[i] = days[i + 1] - days[i]
+    if m: gaps[m - 1] = n - (days[m - 1] - days[0])
+    for s in prange(nsim):
+        np.random.seed((seed * 1000003 + s) % 2147483647)
+        g = np.random.permutation(gaps); w = np.random.permutation(strata[days]); t = np.random.randint(0, n)
+        for i in range(m):
+            for r in range(n):
+                a, b = t - r, t + r
+                if np.random.random() < 0.5: a, b = b, a
+                if 0 <= a < n and strata[a] == w[i] and not out[s, a]: out[s, a] = 1; break
+                if 0 <= b < n and strata[b] == w[i] and not out[s, b]: out[s, b] = 1; break
+            t = (t + g[i]) % n
+    return out
+
+@njit(parallel=True, cache=True)
+def covered(cal, lo, hi):
+    """cov[s, d] = 1 if any event falls in [d-hi, d-lo]."""
+    S, n = cal.shape; out = np.zeros((S, n), np.float32)
+    for s in prange(S):
+        last = -10**9
+        for d in range(n):
+            if d - lo >= 0 and cal[s, d - lo]: last = d - lo
+            if last >= d - hi: out[s, d] = 1.0
+    return out
+
+def scan(X, strata, nsim=100_000, seed=20250120, batch=10_000, precursors=None):
+    """X: types x days (0/1). Returns arrays [precursor, outcome, lag] of hits, eligible events, expected hits, upper and lower p."""
+    X = np.asarray(X, np.uint8); A, n = X.shape; L = len(LAGS); pre = range(A) if precursors is None else precursors
+    hits, elig, exp, up, lowp = (np.zeros((len(pre), A, L)) for _ in range(5))
+    Y = []
+    for lo, hi in LAGS:
+        y = X.astype(np.float32).copy(); y[:, :hi] = 0; Y.append(y)
+    for i, a in enumerate(pre):
+        days = np.flatnonzero(X[a])
+        for k, (lo, hi) in enumerate(LAGS): hits[i, :, k] = Y[k] @ covered(X[a:a + 1], lo, hi)[0]; elig[i, :, k] = Y[k].sum(1)
+        done = 0
+        while done < nsim:
+            b = min(batch, nsim - done); C = sim_calendars(days, strata, b, seed + 7919 * a + done)
+            for k, (lo, hi) in enumerate(LAGS):
+                H = covered(C, lo, hi) @ Y[k].T
+                exp[i, :, k] += H.sum(0); up[i, :, k] += (H >= hits[i, :, k] - .5).sum(0); lowp[i, :, k] += (H <= hits[i, :, k] + .5).sum(0)
+            done += b
+    return dict(hits=hits, eligible=elig, expected=exp / nsim, p_upper=(1 + up) / (1 + nsim), p_lower=(1 + lowp) / (1 + nsim))

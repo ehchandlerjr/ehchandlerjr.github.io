@@ -1,0 +1,5 @@
+milktest/data/raw/
+__pycache__/
+.pytest_cache/
+*.nbi
+*.nbc
