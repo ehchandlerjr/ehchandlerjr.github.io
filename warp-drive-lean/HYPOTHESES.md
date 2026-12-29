@@ -203,6 +203,14 @@ contexts, Chu spaces and institutions.
 | Doors in line with the device (`before`, `after`) | used |
 | Not vacuous | `example_world`, `example_shortcut`, in one space dimension |
 
+## Range: `Range.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Lens limit: a front along the whole stretch, nothing defocusing outside `[0, L]`, `r` continuous | used; no law of gravity |
+| Mass limit: the two travel times `timeThrough`, `timeAround` | **put in by hand**: leading order in `M/ρ` and `M/D`, Einstein's gravity, empty outside, round, unchanging, doors opposite; checked in `numerics/range.py` |
+| Head start `G`: crossing the device's width takes `2ρ - G` | definition; whether any device has `G > 0` is not addressed |
+
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 
 | Hypothesis | Evidence |

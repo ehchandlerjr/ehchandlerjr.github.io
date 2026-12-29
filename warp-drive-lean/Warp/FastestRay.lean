@@ -63,10 +63,9 @@ structure Front (n : ℝ) (r θ : ℝ → ℝ) (I : Set ℝ) : Prop where
 
 /-! ## 2. A shortcut from door to door -/
 
-/-- **Beating the neighbours between two doors needs a negative stretch.**  If the front leaves flat or closing
-and arrives opening, the total of `r` over that stretch is negative, by at least the opening rate. -/
-theorem door_to_door {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (h : Front n r θ (Icc 0 L))
-    (start : θ 0 ≤ 0) : ∫ s in (0 : ℝ)..L, r s ≤ -θ L := by
+/-- What a stretch focuses is at most what the front loses. -/
+theorem inside_total {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (h : Front n r θ (Icc 0 L)) :
+    ∫ s in (0 : ℝ)..L, r s ≤ θ 0 - θ L := by
   have cd := h.smooth.continuous_deriv le_rfl
   have ftc : ∫ s in (0 : ℝ)..L, deriv θ s = θ L - θ 0 :=
     intervalIntegral.integral_deriv_eq_sub (fun s _ => h.smooth.differentiable one_ne_zero s)
@@ -79,6 +78,12 @@ theorem door_to_door {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (h : Front n r
         linarith
   rw [intervalIntegral.integral_neg, ftc] at this
   linarith
+
+/-- **Beating the neighbours between two doors needs a negative stretch.**  If the front leaves flat or closing
+and arrives opening, the total of `r` over that stretch is negative, by at least the opening rate. -/
+theorem door_to_door {L : ℝ} (hL : 0 ≤ L) (hr : Continuous r) (h : Front n r θ (Icc 0 L))
+    (start : θ 0 ≤ 0) : ∫ s in (0 : ℝ)..L, r s ≤ -θ L := by
+  linarith [inside_total hL hr h]
 
 /-! ## 3. A ray that is fastest for ever -/
 

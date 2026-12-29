@@ -176,7 +176,7 @@ laws of gravity and quantum matter, and for showing that one light ray meets the
    - *Positive mass* delays light more and more on longer trips, so a head start over a short distance is lost over a
      long enough one, and `forever_route` does not apply. A different theorem (Gao and Wald, gr-qc/0007021) then
      says that for far enough doors the fastest routes avoid the device, if light rays are complete, none sees negative energy, and the
-     generic condition holds. It limits long trips, not short ones.
+     generic condition holds. It limits long trips, but "long" can be very long: see the next section.
    - *Negative mass* is no escape: it makes a ray that is fastest for ever easier to get (Penrose, Sorkin and Woolgar).
 8. **The device has no outer edge**, or travels without end, or space has another shape, as with most wormholes.
 9. **A door is inside the device**, or the line through the doors runs back into it.
@@ -194,6 +194,39 @@ Ellis's wormhole. A profile along one ray is not a device.
 
 These are the classical focusing arguments (Raychaudhuri, Penrose, Tipler, Borde, Olum). What we add is a
 checked version with no law of gravity.
+
+## How far apart can the doors be?
+
+Two separate limits, in `Warp/Range.lean`. Both assume the device already works; neither says that one can exist.
+
+**1. Neighbouring light** (`lens_limit`, `range_le`; no law of gravity). If nothing defocuses outside the device and the device
+focuses the ray by a net amount `F > 0`, the ray is fastest only for doors within `2n/F` of the device (`n = 2` in ordinary space).
+So the longer the range, the closer the net focusing must be to zero, or below it, even if the device's total mass is positive.
+
+**2. Light going around** (`through_le_around_iff`, `through_le_flat_iff`). For a round, unchanging device of radius `ρ`, mass `M`
+(as a length, `GM/c²`) and head start `G` (as a length), with Einstein's gravity and empty space outside and doors opposite each other:
+
+| Going through beats | up to a distance from the device of |
+|---|---|
+| light in empty flat space | `ρ exp(G / 4M)` |
+| the best route around it | `(2ρ² / M) exp(G / 2M)` |
+
+Lean proves the step from the two travel times to these distances. The travel times themselves are the standard leading-order
+ones, put in by hand. `numerics/range.py` compares with exact light paths: within 1% for `M/ρ = 0.001`, 4% at `0.01`, and about
+35% too long at `0.1`.
+
+For `ρ = 100 m` and `G = 100 m` (a third of a microsecond), an illustration, not a design:
+
+| Mass | Range against light going around |
+|---|---|
+| Earth | no practical limit |
+| 0.7 Jupiter | about the radius of the observable universe, if space were flat that far |
+| 1.3 Jupiters | a light year |
+| 3 Jupiters | the distance to the Moon |
+
+**So mass limits the range only when `M` is not small compared with `G`.** The range is exponential in `G / M`. A light device with a
+good head start is not limited in practice, and positive mass really is an exception to `forever_route`. It is not an exception to the need for negative
+energy: with none along any light ray, gravity delays light (Visser, Bassett and Liberati, gr-qc/9810026, for weak fields).
 
 ## Is string theory, M-theory or K-theory useful here?
 
