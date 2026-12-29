@@ -259,6 +259,28 @@ contexts, Chu spaces and institutions.
 | Clock rate at most 1 on the edge | true far away if the total mass is not negative |
 | Ring: tension `v²` times density | needed for the ring to hold itself together when its own gravity is weak |
 
+## Round devices in strong gravity: `StrongRound.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Metric `-h dt² + dl²/h + r² dΩ²` | general for a round, unchanging spacetime |
+| `r'` never rises; `(r⁴ u')' ≥ -2` | Einstein's equation with null energy not negative along the radius and sideways; checked with computer algebra |
+| `r' ≥ 1` | follows from `r' → 1` far away and the line above |
+| `r' ≤ k`, `r → 0`, `r⁴ u' → 0` at the centre | smooth centre; rules out wormholes |
+| `u > 0` | no horizon |
+| `u → 0` far away | flat surroundings |
+
+They hold together: flat space is given as an example in the file.
+
+## Nuclear energy budget: `Nuclear/Budget.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Energy is conserved; nucleons minus antinucleons do not change | no violation ever seen |
+| Element 115: at least 7 MeV binding per nucleon | 7.13 for the heaviest known isotope, from estimated masses (AME2020); a standard mass formula gives 7.15 for 299 nucleons |
+| At most 8.8 MeV per nucleon in any product | nickel-62, the most tightly bound nucleus known, has 8.79 |
+| Antinucleons counted as free | an antiproton caught inside a nucleus is not covered |
+
 ## Implications: `Implied.lean`
 
 | Hypothesis | Evidence |

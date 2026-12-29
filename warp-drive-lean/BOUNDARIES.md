@@ -332,7 +332,7 @@ gave a quarter of light speed as the threshold for any light along the ring; tha
 
 **What spin is good for:** it makes positive mass near the path cost less delay. It does not replace the negative part.
 
-**What stays open:** strong gravity against flat-space light, regions where the drag is so strong that nothing can stand still, and spacetimes that cannot be cut into the slices used here (Gödel's universe, for
+**What stays open:** spinning devices in strong gravity against flat-space light, regions where the drag is so strong that nothing can stand still, and spacetimes that cannot be cut into the slices used here (Gödel's universe, for
 example).
 
 ## Every implication at once
@@ -344,13 +344,27 @@ with up to three assumed at a time. It is a check on a grid, not a proof. What c
 - **No fast clocks and no negative mass inside: no head start over flat-space light.** Now proved at any strength of gravity (`no_head_start_clocks`). With the section above, for round
   devices this turns the comparison with the ruler into one with flat space.
 - **The null energy condition in every direction is enough, with no condition on the mass.** Proved in weak gravity with doors at the surface (`no_head_start_null`), from an exact
-  formula in which every weight is positive (`null_ledger`). Along the radius alone it is not enough. In strong gravity this is open.
+  formula in which every weight is positive (`null_ledger`). Along the radius alone it is not enough. The next section proves the strong-gravity version.
 - **Nothing on the list can be dropped for free.** Positive energy density alone does not force "no head start" for doors at the surface.
 - **Ray totals on all parallel rays do seem to be enough.** An earlier version of this page said they were not. That was an effect of a coarse grid: the gap shrinks as the grid gets finer, and a first-order
   argument on paper says it goes to zero. The script now marks such close calls as undecided.
 - **Negative energy density is not needed to beat the ruler, or to have fast clocks.** Strong enough tension does it.
 
 What the method did not do: it found no new way to get a head start. It works here only because the problem is linear, and it covers round devices only.
+
+## Strong gravity against flat-space light, round devices
+
+In `Warp/StrongRound.lean`. **A round, unchanging device gives no head start over flat-space light, at any strength of gravity, if null energy is nowhere negative in any direction** (`no_head_start`). The device needs a
+smooth centre, no horizon and flat surroundings. Energy density itself may be negative, and nothing is assumed about the mass.
+
+**Why.** Light travel times in the device make up a space of their own. That space is nowhere smaller than flat space (`optical`): there is a radius `R ≥ r` that light crosses no faster than one unit per unit of
+time, and going sideways is no shorter than on a flat circle of radius `R`. So for doors on opposite sides *no* route is early, not only the one through the centre. (Lean proves the radius and the central route;
+the step to all other routes is in words.)
+
+**Details.** Distance is circumference over `2π`, and time is read on far-away clocks. The two field equations are put in by hand and checked in `numerics/round_equations.py`. The result fits known theorems for general
+shapes that forbid light from being early by other definitions (Penrose, Sorkin and Woolgar; Olum; Gao and Wald). We have not found this exact statement, nor searched thoroughly.
+
+**What stays open:** other shapes, spin, and quantum matter, which has negative null energy at some points and is only expected to obey the rule on average.
 
 ## Networks of devices
 
@@ -476,7 +490,7 @@ ideas, but slightly fewer (Vargas Hernandez, Schmidt and Okudan, J. Mech. Design
 | In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone. Closed for a compact device, as above |
 | By motion | Let the positive energy travel along with the signal | Removes the cost of positive mass, not the need for a negative ray |
 | By direction | Tension greater than the energy density | Happens locally in quantum fields, as between Casimir plates. The ray totals are still not negative. Closed for a compact device |
-| By strength | Strong gravity | **Partly open**: closed for unchanging devices against the ruler, if energy plus all pressures is not negative; with spin, only for there and back along one path. Otherwise open. The ray rule for quantum matter is not proved in curved space; a self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
+| By strength | Strong gravity | **Partly open**: closed for unchanging devices against the ruler, if energy plus all pressures is not negative; with spin, only for there and back along one path. **Closed against flat-space light** for round, unchanging devices with no negative null energy at any point. Otherwise open. The ray rule for quantum matter is not proved in curved space; a self-consistent version is only conjectured (Graham and Olum, 0705.3193) |
 | By other matter | A classical field coupled directly to curvature | Can break the ray rule on paper, but the wormholes found this way need field values beyond the Planck scale (Barceló and Visser, gr-qc/0003025) |
 | Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet | **Open only for messages by gravity**, not for travellers (`ExtraDimension.lean`). Positive energy *creates* these shortcuts, but compact objects fail in our model and the saving is tiny |
 | By a tunnel | Go through a wormhole | Known on paper with quantum negative energy inside, but it takes longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |
