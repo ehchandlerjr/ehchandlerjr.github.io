@@ -12,6 +12,8 @@ is not the same as possible.
 | Twisting spacetime (Einstein-Cartan) | Below about 10^32 K | Above it | `torsion_boundary` proves the crossing point; the formulas for spin and hot matter are assumed |
 | Any theory with the reshaping symmetry, one space dimension: its number `a` | `a < 0`: an infinite battery. `a = 0`: no negative energy at all | `a > 0`: negative energy unavoidable, with an exact limit | `Theory.number_nonneg`, `nonneg_of_zero`, `exists_negative`, `limit`, `limit_sharp`, proved |
 | How long a bubble's deepest negative energy lasts, any shape (`C`: the theory's strength) | Longer than about `3 C^(1/4) √(Planck length × R / v)`: for radius 100 m and one simple free field, 2e-16 m of light travel | Shorter flickers, or a theory with far larger `C` | `duration_allowed`, proved from an assumed limit on density held for a time |
+| A light ray that stays fastest for ever, any law of gravity | Any limit of the light-ray kind, however weak, unless nothing at all happens along the ray | No such limit, and a strictly negative total | `what_must_fail`, proved |
+| A shortcut between two doors a finite distance apart, any law of gravity | Nothing negative between the doors | A negative stretch between them, with positive energy close by. No limit of that kind is strong enough to forbid it | `door_to_door`, `finite_survives`, `payback`, proved |
 | Quantum negative energy | Walls thicker than about 100 Planck lengths (times speed over c), for the Alcubierre shape | Thinner walls | Known estimate (Pfenning and Ford) |
 | Extra dimension, our space a sheet in it (gravity signals only) | Compact object: sheet level in every direction far away, static, flat larger space, no negative energy | **Shortcuts proved to exist** past a straight wall of matter, or wherever energy is positive everywhere | `fold_shortcut`, `shortcut_of_positive_energy`, `flat_of_rayEnergy_nonneg` |
 | Extra dimension, size against trip length | Nothing | The saving is tiny but not zero for trips much longer than the dimension's curvature length | Rough estimate |
@@ -105,6 +107,66 @@ for only 6e-25 seconds. Holding it for the time light takes to travel 100 m woul
 That last number shows the size of the gap and is not a design: flat-space limits fail at that size. This
 assumes gravity responds to the average energy. It is a cost for one class of bubble at any speed. It
 neither permits nor rules out faster than light in general.
+
+## The light-ray question
+
+`Warp/FastestRay.lean`. Follow one light ray. Rays starting beside it spread apart or come together at a
+rate `θ`. The ray can be the fastest route only while it does not cross its neighbours (known; Olum,
+gr-qc/9805003, uses this). Let `r` be how strongly the geometry focuses light along the ray. **No law of
+gravity is used**, only the geometry of neighbouring straight rays (`focusing_rule`).
+
+The answer depends on what is meant by a shortcut.
+
+| | Between two doors | Fastest for ever, in both directions |
+|---|---|---|
+| Needs | A negative total of `r` between the doors (`door_to_door`) | A negative total along the whole ray, or nothing happening at all (`forever_rigid`) |
+| Does a limit on negative energy forbid it? | **No**, however strong the limit (`finite_survives`) | **Yes**, however weak the limit (`no_forever_fastest`) |
+| The price | Positive energy nearby (`payback`) | Every limit of this kind must fail (`what_must_fail`) |
+
+A "limit" here means `∫ r g² ≥ -κ ∫ g'²` for every smooth weight `g`, with any strength `κ`. Freivogel and
+Krommydas proposed this form for quantum fields with gravity (1807.03808, eq. 37). They propose it
+only for stretches shorter than the curvature of space, and the "for ever" column needs it at every length.
+
+Neither column is empty: `forever_possible` gives a ray that stays fastest for ever. Its profile is the one a
+light ray meets going straight through Ellis's wormhole.
+
+**What would have to fail for a shortcut that lasts for ever.** One of these:
+
+1. The limit on negative energy, at every strength. On a fixed curved background, quantum fields are known
+   to break even the averaged version (Urban and Olum, 1002.4689). With gravity responding properly no
+   violation is known to us, and it is conjectured that there is none (Graham and Olum, 0705.3193). It is proved for
+   one simple field when curvature is small (Kontou and Olum, 1507.00297).
+2. The link between energy and geometry. In another law of gravity the extra terms must then have a negative
+   total themselves (`extra_must_pay`).
+3. The ray is not complete: it ends, or began, at an edge of spacetime.
+4. The total does not converge, as when something is met again and again along the ray.
+
+**For doors a finite distance apart there is no such obstacle.** What is not shown is that a real field can supply
+the negative stretch, or that a whole spacetime can be built around it. A profile along one ray is not a device.
+Freivogel and Krommydas estimate that their limit keeps the effect small.
+
+These arguments are the classical focusing arguments (Raychaudhuri, Penrose, Tipler, Borde, Olum). What we
+add is a checked version with no law of gravity, and the comparison of the two columns. We have not searched
+for earlier versions of that comparison.
+
+## Is string theory, M-theory or K-theory useful here?
+
+**K-theory: yes in real physics, but not for this question.** It sorts shapes that cannot be deformed into each other.
+- The whole-number steps in the quantum Hall effect can be derived with it (Bellissard and others,
+  cond-mat/9411052).
+- It gives the periodic table of topological insulators for electrons that do not interact (Kitaev, 0901.2686).
+  Such materials are observed, for example Bi2Se3.
+- It cannot set the sizes here: `κ` and `r` vary continuously, and K-theory is blind to continuous change.
+- For adsorption on surfaces it may matter. Calculations suggest that the surface electrons of Bi2Se3
+  change how strongly CO and O2 bind to a gold layer on it (Chen and others, Phys. Rev. Lett. 107, 056804). Experiments are fewer.
+
+**String theory: borrow results, do not assume it.** It has not been confirmed by experiment. Two parts bear on this map:
+- *A test for other laws of gravity.* Changing how gravitons interact at short distance generally lets signals
+  arrive early. Repairing this takes an infinite tower of new heavy particles, as string theory has (Camanho, Edelstein,
+  Maldacena and Zhiboedov, 1407.5597).
+- *Extra dimensions.* The sheet model above came from that work, but our theorems use only geometry.
+
+**M-theory:** nothing we need from it yet. Its extra dimension is already covered by the sheet theorems.
 
 ## Which theories are still credible
 

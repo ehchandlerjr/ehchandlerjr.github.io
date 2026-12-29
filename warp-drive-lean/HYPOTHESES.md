@@ -159,6 +159,19 @@ See `BOUNDARIES.md` for the map.
 | The set of hypotheses is consistent | `theory_exists`, for every `a ≥ 0` |
 | The limit in `duration_allowed` | hypothesis, not derived for four dimensions |
 
+## Light rays: `FastestRay.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Neighbouring straight rays obey `B' = -B² - R` | geometry; taken as the starting point, not derived from a metric in Lean |
+| The front has no twist | used (`focusing_rule`); true of wavefronts |
+| A fastest ray never crosses its neighbours, so a front exists along it | known, not proved here |
+| The front leaves flat and arrives opening (`door_to_door`) | Olum's definition of superluminal travel gives this |
+| `r` is continuous with a finite total | used for the "for ever" theorems |
+| The limit holds at every length (`Limited`) | hypothesis; proposed for quantum fields only over short lengths |
+| No law of gravity | none used; `extra_must_pay` names what another law must supply |
+| Not vacuous | `forever_possible`, `finite_survives` |
+
 ## Thermodynamics: `Thermo/`
 
 | Hypothesis | Used for | Evidence |

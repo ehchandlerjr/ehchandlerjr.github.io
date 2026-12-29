@@ -15,5 +15,6 @@ import Warp.Boundaries
 import Warp.ExtraDimension
 import Warp.NegativeEnergy
 import Warp.Price
+import Warp.FastestRay
 import Warp.Integration
 import Warp.Tests
