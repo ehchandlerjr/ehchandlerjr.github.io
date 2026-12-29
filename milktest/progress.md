@@ -9,3 +9,4 @@
 - 2026-12-29T02:48:43Z strikes_other.csv received (352 rows) and key onsets checked; Cuba 2026-12-28 confirmed by several outlets; Ecuador row corrected. Context file sent back for a leader_meeting parser error.
 - 2026-12-29T02:57:22Z epstein_scandals.csv received (451 rows). Fixed CBS contamination and one malformed date.
 - 2026-12-29T02:58:14Z controls.csv received (644 rows, 631 dated) and checked. Waiting on: iran, military_2017_2024, executive_context; House votes and DOJ downloads.
+- 2026-12-29T03:01:16Z House votes complete (5,148 roll calls, no numbering gaps). official_events rebuilt: 442,739 events. DOJ at 2026-01 and continuing.

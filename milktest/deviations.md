@@ -16,3 +16,6 @@
 - 2026-12-29T02:58:14Z controls.csv: McDonald's launches are PARTIAL, not "every" launch: menu items were found by item search, so publicized launches are over-represented. Happy Meals (near complete, by rule) are scored as their own series beside all launches. No control row is rated high confidence and pages were not opened, so controls join the source audit. 2026 movie ranks are provisional.
 - 2026-12-29T02:58:14Z Process error: the controls collector kept retrying Wikipedia after repeated rate-limit refusals, against our own rules. It has stopped; Wikipedia is not queried again in this project.
 - 2026-12-29T02:58:14Z Added before any scan: every series on the leaderboards is shown beside its base coverage (share of all days that fall in its look-back window), since pooling frequent series fills long windows by itself.
+
+- 2026-12-29T03:01:16Z GDELT has no files for 2025-06-14 to 2025-07-01 (404 at the source), which spans the June 2025 Iran strikes. Masked. The headline archive covers those days (without CBS through 06-14), so it is the only news-volume source for that onset; GDELT is the only one after 2026-11-24. Neither alone covers every onset, so news-volume results are reported per source and never spliced.
+- 2026-12-29T03:01:16Z DOJ releases are downloading newest first. Until complete, DOJ days before the oldest fetched page are masked.
