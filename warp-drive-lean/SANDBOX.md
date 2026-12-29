@@ -98,6 +98,10 @@ extra part of the law must pay the full amount (`extra_pays`).
 
 Competitive adsorption from no model upwards, with a test for measured data: `ADSORPTION.md`.
 
+## Ordinary matter only
+
+Slow clocks, their price, and heat engines between places with different clock rates: `POSITIVE_ENERGY.md`.
+
 ## Not explored yet
 
 - Bubbles in curved space with a pull outside, tested by every observer.
