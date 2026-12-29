@@ -1,7 +1,8 @@
-"""Correlation network over all pairs at the primary lag: communities, hubs, and bursts. Usage: network.py (needs pairs_table outputs)."""
+"""Correlation network over all pairs, using each pair's strongest window (only 20 links exist at 1-14 days alone): communities, hubs, and bursts. Usage: network.py (needs pairs_table outputs)."""
 import csv, gzip, pathlib, numpy as np, pandas as pd, networkx as nx
 R = pathlib.Path(__file__).resolve().parents[1]; K = pd.read_csv(R / "results/series_key.csv"); d = pd.read_csv(R / "results/pairs_top.csv.gz")
-q = d[(d.null_both <= .001) & (d.same_family == 0) & (d.sparse == 0) & (d.lag == "1-14") & (d.lift > 1)]; q = q[~q.precursor.str.startswith(("OUTCOME", "us_strike")) & ~q.outcome.str.startswith("OUTCOME_A")]
+q = d[(d.null_both <= .001) & (d.same_family == 0) & (d["sparse"] == 0) & (d.lift > 1)]; q = q[~q.precursor.str.startswith(("OUTCOME", "us_strike")) & ~q.outcome.str.startswith("OUTCOME_A")]
+q = q.sort_values("null_both").drop_duplicates(["precursor", "outcome"])
 def build(q):
     G = nx.DiGraph(); [G.add_edge(a, b, w=z) for a, b, z in zip(q.precursor, q.outcome, q.z)]; return G
 G = build(q); U = G.to_undirected(); com = nx.community.louvain_communities(U, weight="w", seed=20250120); com = sorted(com, key=len, reverse=True); c = {n: i for i, s in enumerate(com) for n in s}; ctl = dict(zip(K.name, K.is_control)); fam = dict(zip(K.name, K.family)); pr = nx.pagerank(G.reverse(), weight="w")

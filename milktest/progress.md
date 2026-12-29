@@ -15,3 +15,5 @@
 - 2026-12-29T03:17:12Z Prelim outcome A: no series survives maxT (min 0.148, a random series). Epstein document_release is the strongest real lead at 0-1 and 1-3 days; fragile. Final run waits for DOJ data.
 - 2026-12-29T03:33:58Z Final outcome scan done: nothing real survives maxT in any outcome definition. All-pairs search, independent stats review and source audit running.
 - 2026-12-29T03:35:03Z hazard.py and holdout.py done for the core window. Holdout has only 3 test onsets, so it is weak; pool with 2017-2024 when that file arrives.
+- 2026-12-29T05:01:09Z All-pairs search done and fixed (third calibration stop). Tables, network, dashboard and report complete. Remaining: publish.
+- 2026-12-29T05:01:24Z Dashboard published (private artifact). All stages complete.

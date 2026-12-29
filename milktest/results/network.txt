@@ -1,0 +1,21 @@
+161 series, 192 links, 37 communities; controls among nodes 19% (all series 36%)
+                          name            family  is_control  leads  follows  hub_score  community
+44                  doj:guilty               doj           0     11        1    0.02194          0
+3      rollcall_senate:cloture   rollcall_senate           0      8        6    0.05206          1
+0              rollcall_senate   rollcall_senate           0      7        6    0.04709          1
+75                doj:sentence               doj           0      7        0    0.01487          0
+2           bill:passed_senate              bill           0      6        4    0.03414          1
+14           bill:passed_house              bill           0      5        2    0.04091          5
+11              bill:discharge              bill           0      5        2    0.02390          1
+9              bill:introduced              bill           0      4        2    0.02005          1
+10       rollcall_senate:other   rollcall_senate           0      4        3    0.01419          1
+1                 bill:cloture              bill           0      4        4    0.02020          1
+91        economic_release:cpi  economic_release           0      4        1    0.01142          2
+4   rollcall_senate:nomination   rollcall_senate           0      4        5    0.01856          1
+0 17 ['doj:guilty', 'doj:sentence', 'doj:other', 'fr:notice', 'doj:indictment', 'fr:commerce_department:notice', 'fr:securities_and_exchange_commission:notice', 'fr:energy_department:notice', 'doj:settlement']
+1 16 ['rollcall_senate:cloture', 'rollcall_senate', 'bill:passed_senate', 'bill:discharge', 'bill:introduced', 'rollcall_senate:other', 'bill:cloture', 'rollcall_senate:nomination', 'bill']
+2 16 ['economic_release:cpi', 'fr:farm_credit_administration:notice', 'fr:federal_deposit_insurance_corporation:notice', 'fr:defense_department:notice', 'fr:federal_retirement_thrift_investment_board:notice', 'economic_release:jobs_report', 'fr:farm_credit_system_insurance_corporation:notice', 'fr:housing_and_urban_development_department:notice', 'fr:commission_of_fine_arts:notice']
+3 14 ['foreign_trip:presidential', 'foreign_trip', 'leader_meeting:international_organization', 'leader_call', 'sports_final', 'fr:special_counsel_office:notice', 'leader_call:head_of_state_or_government', 'random_088', 'leader_meeting']
+4 12 ['attack_on_us_forces:iran', 'attack_on_us_forces', 'attack_on_us_forces:iraq', 'fr:neighborhood_reinvestment_corporation:notice', 'fr:government_accountability_office:notice', 'oil_jump', 'fr:veterans_affairs_department:rule', 'random_104', 'fr:federal_housing_finance_agency:notice']
+5 8 ['bill:passed_house', 'rollcall_house', 'rollcall_house:passage', 'bill:hearing', 'bill:markup', 'recess', 'rollcall_house:other', 'recess:house_recess_of_7_or_more_days']
+busy-week threshold (95% of shifted calendars) 9 of 51 series; weeks above: []

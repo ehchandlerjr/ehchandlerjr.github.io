@@ -85,7 +85,7 @@ Dotted lines have no documentary support. Timing alone cannot tell these paths a
 - **For new military actions:** no real series. One made-up random series passed one version of the correction, which shows how easily that can happen.
 - **In two side definitions:** Cabinet confirmations came just before 4 of 21 "first strike after 30 quiet days" events, and 4 of 16 under a looser definition of a new action. Each passed one of four corrections and failed three. It failed for the main definition. We call it unstable.
 - **For ongoing strikes:** attacks on U.S. forces cluster with strike days (72 of 202 strike days had an attack the same day or the next, against 44 expected). This passed in one direction only, attacks *after* strikes. That is what a fight looks like.
-- **Across all pairs of events:** @@PAIRS@@
+- **Across all pairs of events:** we tested 3,210,342 pair-and-window combinations, each under two chance models (6,420,684 tests). Between different kinds of events, 25 links passed correction under both. None involves a control and none involves new military action. They are Senate votes with bills, House passage with House votes, stock moves with market volatility, Iran talks with failed talks, presidential trips with leader meetings, and Epstein events with Epstein headlines. Another 135 links passed inside the same family, such as one kind of bill action with another.
 
 ## What didn't survive
 - **Military buildups:** 9 of 11 within 14 days, 6.3 expected.
@@ -101,7 +101,7 @@ Buildups and attacks have documented mechanisms. Failing here shows how weak thi
 - Federal health department notices came before 11 of 11 new actions, on average 1.7 days ahead. They also come before every other day.
 - Post office naming ran 9 actions in a row.
 - Post office bill, then an attack on U.S. forces, then a buildup: 6 of 11 actions, against about 1 expected. It fails correction.
-- Dairy bills passing the House came before 3 of 11 actions, against 0.2 expected. The bills passed on so few days that we flag it as too sparse to use.
+- **One milk vote, three strikes.** The House passed the [Whole Milk for Healthy Kids Act](https://www.congress.gov/bill/119th-congress/senate-bill/222) on December 15, 2025. New military action followed in Syria, Venezuela and Nigeria within 10 days. It happened once, and the strikes came in a cluster, so one coincidence counts three times. The same cluster drives part of the Epstein document result.
 - Merit Systems Protection Board rules had stronger evidence than any Epstein series.
 
 All 25 joke timelines, with their misses, are in `results/spurious_timelines.md`.
@@ -120,6 +120,7 @@ In the last 12 months, 2 of 5 actions followed a document release by 0 to 1 days
 - **Source check:** an independent reviewer checked 100 events and found an error in 6. It was 4 of 37 for hand-collected events and 2 of 63 for official feeds.
 - **Statistics check:** a second reviewer recomputed 348 counts with no mismatches and found real flaws in our chance model. We fixed them and reran everything.
 - **Controls:** made-up series pass the raw test 2% to 7% of the time for new actions, close to the 5% they should.
+- **All pairs:** our first version let 173 links with made-up series through, because evenly spaced events like full moons fooled it. We added a second test, and no control passes now.
 - **Planted effects:** the pipeline finds a strong planted signal at 1 to 3 days and misses one at 1 to 14 days.
 - **Size of effect we could see:** an event that covers 10% of days would need to come before new actions about 6.6 times as often as chance. At 30% of days, about 3 times. At 50% or more, no effect is large enough to pass.
 - **We were not blind.** We knew many of the strike dates when writing the plan, and the document-release finding was singled out after seeing results.
