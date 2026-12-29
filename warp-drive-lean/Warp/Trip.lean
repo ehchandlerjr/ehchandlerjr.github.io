@@ -67,6 +67,7 @@ theorem ship_time {y : ℝ → ℝ} (cy : Continuous y) {T D R : ℝ} (hT : 0 �
   have := intervalIntegral.integral_mono_on (μ := volume) hT ((Real.continuous_sinh.comp cy).intervalIntegrable _ _)
     (continuous_const.intervalIntegrable _ _) bound
   rw [intervalIntegral.integral_const, smul_eq_mul, sub_zero] at this
+  have h : D ≤ T * ((√R - 1 / √R) / 2) := dist.trans this
   rw [div_le_iff₀ hpos]
   linarith
 
