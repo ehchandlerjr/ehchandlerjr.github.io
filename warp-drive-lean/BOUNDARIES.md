@@ -242,6 +242,39 @@ exception to `forever_route`. That does not remove the need for negative energy.
 space, gravity without it only delays light (Visser, Bassett and Liberati, gr-qc/9810026); Gao and Wald object that this depends on the
 comparison. Olum (gr-qc/9805003) has a result without the weak-field limit, for signals that beat their neighbours.
 
+## What does a head start cost?
+
+In `Warp/HeadStart.lean`. `A` is the head start over light crossing the same distance in flat space. Masses, energies and times are all given as lengths (`GM/c²`, `c t`).
+Distance is circumference over `2π`, and time is by clocks at the doors' distance `D`, corrected for the outside mass.
+
+**1. Round, unchanging devices, any strength of gravity** (`ledger`, `price`, `no_head_start`). With the signal going straight through
+the centre, `m(r)` the mass inside radius `r`, and `f = 1 - 2m/r > 0`:
+
+`∫ 4π r² (ρ + p) / f dr  ≤  - A/2 - 2 ∫ m / r dr`
+
+- The left side is the net null energy: energy density `ρ` plus radial pressure `p`, so tension counts as negative.
+- If `m(r)` is never negative and equals `M` outside radius `R`, the net has to be below `-(A/2 + 2M log(D/R))`. Positive mass is an extra
+  cost, and it grows with distance.
+- If neither `m(r)` nor `ρ + p` is ever negative, there is no head start at all, however strong gravity is.
+- The factor `1/2` cannot be improved for small head starts (`numerics/head_start.py`).
+- For other laws of gravity the same inequality holds with the null curvature in place of `ρ + p`. Einstein's equation only translates one into the other.
+
+**2. Any shape, weak gravity** (`price_any_shape`, `ring_average`). For an unchanging device of radius `R`, with negative parts no closer than `w` to
+the path and total mass `M`:
+
+`negative energy  ≥  (A + 4M log(2√(D₁D₂) / R)) / (4 log(R / w))`
+
+A thin thread of negative energy along the path is cheaper than a round device, but only by a logarithm. The signal gains nothing from a thread thinner
+than itself, on average over its edge.
+
+| `R = 100 m`, no net mass | negative energy for a head start of 1 m (3 billionths of a second) |
+|---|---|
+| round, `m(r)` never negative | 0.35 Jupiter masses |
+| thread 1 m wide | 0.04 Jupiter masses |
+| thread one atom wide | 0.006 Jupiter masses, 2 Earth masses |
+
+**These are costs, not recipes.** They say what is needed at least, not that any matter can provide it or hold it in place.
+
 ## Is string theory, M-theory or K-theory useful here?
 
 **K-theory: yes in real physics, but not for this question.** It sorts shapes that cannot be deformed into each other.

@@ -213,6 +213,16 @@ contexts, Chu spaces and institutions.
 | Distance is circumference over `2π`, time is by far-away clocks | matters for `through_le_flat_iff` only |
 | Head start `G`: crossing the device's width takes `2ρ - G` | definition; whether any device has `G > 0` is not addressed |
 
+## Price of a head start: `HeadStart.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Round and unchanging, no horizon (`u < 1`), signal through the centre | used in part 1 |
+| `Φ' = 4π r (ρ + p) / f` | Einstein's equation, put in by hand; checked symbolically in `numerics/head_start.py` |
+| `m(r) ≥ 0` at every radius | needed for `price` and `no_head_start`, not for `ledger` |
+| Any shape: delay is a sum with kernel `4 log(2√(D₁D₂)/b)` | **put in by hand**: weak, unchanging Einstein gravity, distant doors |
+| Any shape: positive minus negative part equals the total mass `M` | holds in weak gravity because the stresses of an isolated unchanging body add up to zero |
+
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 
 | Hypothesis | Evidence |
