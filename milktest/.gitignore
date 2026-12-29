@@ -1,1 +1,5 @@
 __pycache__/
+results/pairs.log
+results/pairs_session.npz
+results/pairs_trend.npz
+results/outcome_scan_30k_prelim.csv
