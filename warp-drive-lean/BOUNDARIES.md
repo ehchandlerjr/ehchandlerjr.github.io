@@ -288,6 +288,56 @@ The last row only shows how slowly the price falls: a signal that narrow over 20
 
 **These are minimum costs, not recipes.** They do not say that any matter can provide this or hold it in place.
 
+## Moving and switched-on devices
+
+In `Warp/Moving.lean`, weak gravity only. The device may move, change, start or stop in any way.
+
+**Only the light front counts.** Call the plane that travels with the signal the light front. For a device of limited size and doors far away, the
+delay depends only on the matter as that plane sweeps over it. The quantity that counts is
+
+`T_kk` = energy density + pressure along the path - 2 × momentum density along the path.
+
+So the price for any shape above holds for moving devices too, with this in place of `ρ + p`, added up over the front
+(`price_moving`, `plane_full`), and with energy minus momentum along the path in place of the total mass `M`. `numerics/moving.py` tests the formula on made-up devices moving at up
+to 1.5 times the speed of light: it gives the true delay to about 0.1%.
+
+- **The device only has to be right while the signal passes.** Before and after, it can be anything energy conservation allows.
+- **Positive energy that moves along with the signal at nearly light speed costs almost nothing** (`counts_between`).
+- **No head start without a ray whose total is negative** (`no_head_start_weak`). Add up `T_kk` along each ray of the front. If no total is
+  negative, the signal is not early, however the device moves.
+
+**The last point is a strong "no".** For ordinary quantum fields in flat space, without fixed boundaries, those totals are proved never to be negative (Faulkner, Leigh,
+Parrikar and Wang, 1605.08072; Hartman, Kundu and Tajdini, 1610.05308). So to first order in gravity, no isolated device made of such matter gives a
+head start between distant doors, moving or not. What is left: strong gravity, matter outside those proofs, or a different law of gravity or space.
+
+## Solving it: contradictions
+
+Genrich Altshuller, working with Soviet patents, claimed that inventions come from finding the exact contradiction and removing it, not from a compromise. His method
+is called TRIZ. It suggests candidates; it proves nothing, and we found no controlled study of how well it works. Used here, it gives a list to test.
+
+**The contradiction:** the light front must meet a negative total along some ray, and matter as we know it does not allow that.
+
+| Way to separate the two demands | Idea | What the map says |
+|---|---|---|
+| In time | Borrow negative energy now, pay back later | Fails in weak gravity with known quantum matter: the payback has to fall on the same ray, and at least cancels the debt |
+| In space | Negative energy near the path, positive further out | The cheapest arrangement, but each ray is judged alone, so the same rule forbids it |
+| By motion | Let the positive energy travel along with the signal | Removes the cost of positive mass, not the need for a negative ray |
+| By direction | Matter with tension greater than its energy density | Counts as negative; no known ordinary matter does this |
+| Between part and whole | Each region obeys ordinary rules, the whole space does not: a shortcut through a sheet or tunnel | **Open for sheets** (`ExtraDimension.lean`): positive energy *creates* shortcuts, for gravity signals only. Tunnels are known on paper but take longer than going around (Maldacena, Milekhin and Popov, 1807.04726) |
+| By changing the rule | A law of gravity with an extra term that pays | **Open** (`extra_must_pay`): the term's total along the ray must be negative |
+| By changing the goal | Arrive within a lifetime, not before light | **Allowed by known physics.** See below |
+
+**Changing the goal.** Altshuller asked for the result wanted, not the machine imagined. If the goal is that travellers arrive alive, slow clocks do it with no
+new physics. Speeding up at 1 g halfway and slowing down at 1 g:
+
+| Distance | Years for the travellers | Years at home |
+|---|---|---|
+| 4.25 light years, the nearest star | 3.5 | 5.9 |
+| 100 light years | 9 | 102 |
+| 2.5 million light years, Andromeda | 29 | 2.5 million |
+
+The energy needed is enormous and no engine we know can do it, but no law of physics is in the way. It does not help anyone waiting at home.
+
 ## Is string theory, M-theory or K-theory useful here?
 
 **K-theory: yes in real physics, but not for this question.** It sorts shapes that cannot be deformed into each other.

@@ -226,6 +226,15 @@ contexts, Chu spaces and institutions.
 | Any shape: `w` can be the signal's radius | from `ring_average`, for the average over the signal's edge; the link is not in Lean |
 | Any shape: positive minus negative part equals the total mass `M` | holds in weak gravity because the stresses of an isolated unchanging body add up to zero |
 
+## Moving devices: `Moving.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Weak gravity, no waves coming in; delay = sum of `2 T_kk / v` | **put in by hand**: linearized Einstein gravity. The change of variable is proved (`plane_rate`); the whole formula is tested in `numerics/moving.py` |
+| Every plane `v = const` carries the same total `M` | energy and momentum conservation for an isolated source; put in by hand |
+| Distant doors: only the light front counts | leading order in device size over distance |
+| Quantum matter has no negative ray total | cited results for flat space without boundaries; not in Lean |
+
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 
 | Hypothesis | Evidence |

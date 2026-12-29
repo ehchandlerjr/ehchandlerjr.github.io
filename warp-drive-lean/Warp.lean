@@ -24,3 +24,4 @@ import Warp.Forever
 import Warp.ForeverExample
 import Warp.Range
 import Warp.HeadStart
+import Warp.Moving
