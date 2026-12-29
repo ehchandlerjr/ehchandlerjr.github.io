@@ -1,7 +1,7 @@
 """For every series and lag: does it add anything beyond buildup, failed talks, attacks on U.S. forces, recess, weekend, trend and days since the last strike?
 Firth penalized likelihood-ratio p for outcome A_primary. Opaque ids only."""
 import csv, sys, io, contextlib, numpy as np
-from multiprocessing import Pool
+from multiprocessing import get_context
 with contextlib.redirect_stdout(io.StringIO()): import hazard as h
 from scan import LAGS, covered
 from scipy.stats import chi2
@@ -29,6 +29,6 @@ def prof(Z, y):
         if abs(d) < 1e-9: break
     return cur, b
 if __name__ == "__main__":
-    with Pool(3) as P: rows = [r for q in P.imap(job, use, 8) for r in q]
+    with get_context("spawn").Pool(2) as P: rows = [r for q in P.imap(job, use, 8) for r in q]
     with open(h.R / "results/added_value.csv", "w", newline="") as f: w = csv.writer(f); w.writerow("id lag onsets OR OR_lo OR_hi p_added".split()); w.writerows(rows)
     q = [float(r[-1]) for r in rows]; print(len(rows), "fits; share p<=.05", round(np.mean(np.array(q) <= .05), 3)); C = {k["id"]: k for k in h.K}; r = [float(r[-1]) <= .05 for r in rows if C[r[0]]["family"] == "ctl_random"]; print("random controls", round(np.mean(r), 3))

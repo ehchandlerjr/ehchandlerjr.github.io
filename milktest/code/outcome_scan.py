@@ -25,7 +25,7 @@ def run(y, cy, F, FC, strata, seed, reverse=False, block=1, seg=None, LAGS=LAGS,
         if m:  # Westfall-Young minP on the first m calendars: gives frequent series a fair chance, which maxT on z does not
             for i in np.flatnonzero(d): _, inv, ct = np.unique(np.round(H[:m, i], 3), return_inverse=True, return_counts=True); best = np.minimum(best, (np.cumsum(ct[::-1])[::-1] / m)[inv])
     mx.sort(); mx5.sort(); pm = (1 + NS - np.searchsorted(mx, z - 1e-4)) / (NS + 1); pm5 = (1 + NS - np.searchsorted(mx5, z - 1e-4)) / (NS + 1); extra = []
-    if m: best.sort(); q = np.where(ok & dense, (1 + np.searchsorted(best, p + 1e-9, side="right")) / (m + 1), np.nan); extra = [q]
+    if m: best.sort(); q = np.where(ok & dense, (1 + np.searchsorted(best, np.maximum(p, 1 / m) + 1e-9, side="right")) / (m + 1), np.nan); extra = [q]
     run.crit = float(np.quantile(mx5, .95)); run.sd = sd.reshape(L, A).T; run.pbar = pbar.reshape(L, A).T
     if m: run.pcrit = float(np.quantile(best, .05))
     return [v.reshape(L, A).T for v in (h, e, e * pbar, p, np.where(ok, pm, 1), z, np.where(ok & dense, pm5, np.nan), *extra)]

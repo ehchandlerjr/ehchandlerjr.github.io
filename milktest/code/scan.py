@@ -120,5 +120,5 @@ def even_weights(strata, seg):
         _ACC[k] = acc
     return _ACC[k]
 def sim_segments(days, strata, seg, nsim, seed, block, even=True):
-    """See _segs. even=False gives the original nearest-day version (kept for comparison)."""
-    strata, seg = np.asarray(strata, np.int64), np.asarray(seg, np.int64); return _segs(np.asarray(days, np.int64), strata, seg, nsim, seed, block, even_weights(strata, seg) if even else np.ones(len(strata)))
+    """See _segs. Even day weights are used only with block=1: for dense campaigns they scattered strike days and failed the control check. even=False gives the original nearest-day version (kept for comparison)."""
+    strata, seg = np.asarray(strata, np.int64), np.asarray(seg, np.int64); return _segs(np.asarray(days, np.int64), strata, seg, nsim, seed, block, even_weights(strata, seg) if even and block == 1 else np.ones(len(strata)))

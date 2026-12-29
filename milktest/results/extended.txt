@@ -1,0 +1,11 @@
+last strike before the core window, by theater: {'Yemen': '2025-01-17', 'Syria': '2024-12-23', 'Pakistan': '2018-07-04', 'Afghanistan': '2022-07-30', 'Somalia': '2024-12-31', 'Libya': '2019-09-29', 'Niger': '2017-12-06', 'Iraq': '2024-08-29', 'Nigeria': '2020-10-30', 'Red Sea': '2023-12-31'}
+OUT_primary trump1: 8 onset days in 1461 | raw p<=.05 at 1-14d: controls 0.0%, real 0.0% | corrected survivors: []
+OUT_primary biden: 11 onset days in 1461 | raw p<=.05 at 1-14d: controls 1.6%, real 1.8% | corrected survivors: []
+OUT_primary trump2: 12 onset days in 708 | raw p<=.05 at 1-14d: controls 4.5%, real 7.9% | corrected survivors: []
+OUT_primary before_2025: 19 onset days in 2922 | raw p<=.05 at 1-14d: controls 0.0%, real 1.6% | corrected survivors: []
+OUT_primary pooled: 31 onset days in 3630 | raw p<=.05 at 1-14d: controls 1.2%, real 6.2% | corrected survivors: []
+OUT_all_major trump1: 21 onset days in 1461 | raw p<=.05 at 1-14d: controls 4.1%, real 5.4% | corrected survivors: []
+OUT_all_major biden: 18 onset days in 1461 | raw p<=.05 at 1-14d: controls 0.0%, real 1.8% | corrected survivors: []
+OUT_all_major trump2: 12 onset days in 708 | raw p<=.05 at 1-14d: controls 4.5%, real 7.9% | corrected survivors: []
+OUT_all_major before_2025: 39 onset days in 2922 | raw p<=.05 at 1-14d: controls 0.0%, real 4.8% | corrected survivors: []
+OUT_all_major pooled: 51 onset days in 3630 | raw p<=.05 at 1-14d: controls 1.2%, real 9.2% | corrected survivors: [('epstein:document_release', '0-1', 6, 51), ('epstein:document_release', '1-3', 7, 51)]

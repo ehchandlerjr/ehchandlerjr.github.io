@@ -8,7 +8,7 @@ PRIM = [x[0] for x in json.load(open(R / "data/clean/outcomes.json"))["A_primary
 # earliest reported planning or authorization step, from date_earliest_planning in the research files; onsets with none keep their own date
 PLAN = {"2025-03-15": "2025-03-14", "2025-06-21": "2025-06-17", "2025-12-24": "2025-10-15", "2025-12-25": "2025-11-01", "2026-02-28": "2026-01-12", "2026-12-28": "2026-12-17"}
 def vec(ds): v = np.zeros(n, np.uint8); v[[ix(d) for d in ds]] = 1; return v
-outs = {k: X[nm["OUTCOME_" + k]] for k in ("A_primary", "A_alt_dates", "A_loose", "A_quiet30")}
+outs = {k: X[nm["OUTCOME_" + k]] for k in ("A_primary", "A_clustered", "A_alt_dates", "A_loose", "A_quiet30")}
 outs["A_planning"] = vec([PLAN.get(d, d) for d in PRIM]); outs["A_planning_known_only"] = vec([PLAN[d] for d in set(PRIM) if d in PLAN]); outs["A_announced"] = vec([{"2025-12-24": "2025-12-26"}.get(d, d) for d in PRIM])
 seg = np.arange(n) * 4 // n; tr = (M["strata"] % 7 >= 5).astype(np.int64) + 2 * (M["strata"] // 7) + 4 * seg; one = np.ones(n, np.uint8); l12 = one.copy(); l12[:ix("2025-12-29")] = 0
 jobs = [(k, "session", "core", y, one) for k, y in outs.items()] + [(k, "trend", "core", y, one) for k, y in outs.items()] + [(k, "session", "last12", y * l12, l12) for k, y in outs.items() if k in ("A_primary", "A_quiet30", "A_planning")]

@@ -5,7 +5,7 @@ R = pathlib.Path(__file__).resolve().parents[1]; K = {r["id"]: r for r in csv.Di
 rows = list(csv.DictReader(open(R / "results/outcome_scan.csv")))
 grp = lambda k: "random" if k["family"] == "ctl_random" else "silly" if k["is_control"] == "1" else "real"
 print("Primary lag 1-14 days, series with 5+ days: share with raw p<=.05 | any maxT p<=.05 at any lag")
-for o in ("OUTCOME_A_primary", "OUTCOME_A_loose", "OUTCOME_A_quiet30", "OUTCOME_B", "OUTCOME_B_no_somalia"):
+for o in ("OUTCOME_A_primary", "OUTCOME_A_clustered", "OUTCOME_A_loose", "OUTCOME_A_quiet30", "OUTCOME_B", "OUTCOME_B_no_somalia"):
     for nul in ("session", "trend"):
         for dr in ("forward", "reversed"):
             out = []

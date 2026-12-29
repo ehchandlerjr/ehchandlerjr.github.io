@@ -22,8 +22,12 @@ def ep(rows, f):
     if not any(r["date_occurred"] == "2026-07-09" and "Torrez" in r["actor"] for r in rows):
         n = dict.fromkeys(rows[0], ""); n.update(date_occurred="2026-07-09", date_first_reported="2026-07-09", scheduled_in_advance="no", actor="New Mexico AG Raul Torrez", department="DOJ", type="epstein", subtype="executive_statement", country="US", description="New Mexico attorney general accuses the Justice Department of impeding the Epstein ranch inquiry (allegation, first made public in a letter)", source_url="https://www.aljazeera.com/news/2026/7/9/new-mexico-accuses-us-justice-department-of-impeding-epstein-investigation", source_type="news", confidence="low: single source")
         rows.append(n); rows.sort(key=lambda r: r["date_occurred"]); log.append([f, n["description"][:90], "new row", "", "2026-07-09", "audit 71: the July 16 row is a follow-up interview"]); return rows
+def mil(rows, f):
+    for r in rows:
+        if r["date_occurred"] == "2017-09-22" and r["country"] == "Libya" and r["type"] == "us_strike": ch(f, r, "subtype", "major_escalation", "first Libya strikes since January 2017; collector flagged that the upgrade had not been saved")
 if __name__ == "__main__":
+    edit("military_2017_2024", mil)
     edit("iran", iran); edit("executive_context", ctx); edit("epstein_scandals", ep)
     if log:
-        with open(R / "data/clean/corrections.csv", "w", newline="", encoding="utf-8") as h: w = csv.writer(h); w.writerow("file description field old new reason".split()); w.writerows(log)
+        with open(R / "data/clean/corrections.csv", "a", newline="", encoding="utf-8") as h: w = csv.writer(h); w.writerows(log)
     print(len(log), "changes"); [print("  ", l[0], l[1][:60], l[2], l[3][:20], "->", l[4][:20]) for l in log if "photo only" not in l[3]]
