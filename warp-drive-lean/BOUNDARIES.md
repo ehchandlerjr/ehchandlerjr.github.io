@@ -299,7 +299,8 @@ it sits in the shared trunk (`Trunk/Peak.lean`).
 
 **What this does not close:**
 
-- **It compares with the ruler, not with flat space.** Strong gravity also bends space, and a path's ruler length need not equal the distance in flat space.
+- **It compares with the ruler, not with flat space.** Strong gravity also bends space, and a path's ruler length need not equal the distance in flat space. For round devices with
+  no negative mass inside, the next section closes this.
 - **The condition is easier to break than the others.** Energy plus all pressures is negative for a positive vacuum energy, like the dark energy that speeds up
   the expansion of the universe. That breaks no rule about light rays, so clocks inside a device can run fast without negative energy. It does not follow that
   the device beats flat-space light.
@@ -308,6 +309,21 @@ it sits in the shared trunk (`Trunk/Peak.lean`).
 
 For strong gravity with flat surroundings, `forever_route` still applies, so what is missing there is a proof that quantum matter obeys the ray rule in
 curved space. For the rays that matter (fastest ones) this is conjectured (0705.3193), not proved.
+
+## Every implication at once
+
+A Galois connection pairs sets of conditions with sets of devices: some conditions force another exactly when no device has the first without the second. For round,
+unchanging devices in weak gravity all our conditions are linear, so a computer can settle every such statement. `numerics/implications.py` does this for 11 conditions,
+with up to three assumed at a time. It is a check on a grid, not a proof. What came out:
+
+- **No fast clocks and no negative mass inside: no head start over flat-space light.** Now proved at any strength of gravity (`no_head_start_clocks`). With the section above, for round
+  devices this turns the comparison with the ruler into one with flat space.
+- **The null energy condition in every direction is enough, with no condition on the mass.** Proved in weak gravity with doors at the surface (`no_head_start_null`), from an exact
+  formula in which every weight is positive (`null_ledger`). Along the radius alone it is not enough. In strong gravity this is open.
+- **Nothing on the list can be dropped for free.** Positive energy density alone, or ray totals alone, do not force "no head start" for doors at the surface.
+- **Negative energy density is not needed to beat the ruler, or to have fast clocks.** Strong enough tension does it.
+
+What the method did not do: it found no new way to get a head start. It works here only because the problem is linear, and it covers round devices only.
 
 ## Moving and switched-on devices
 

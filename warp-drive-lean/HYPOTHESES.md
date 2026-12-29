@@ -248,6 +248,14 @@ contexts, Chu spaces and institutions.
 | `Δ N = 4π N (ρ + p₁ + p₂ + p₃)` | Einstein's equation for unchanging devices, put in by hand; round case checked in `numerics/strong.py` |
 | Clock rate at most 1 on the edge | true far away if the total mass is not negative |
 
+## Implications: `Implied.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| `no_head_start_clocks`: clock rate at most 1, `0 ≤ 2m/r < 1` | used; no matter equation needed |
+| `null_ledger`: `m' = 4π r² ρ` and force balance `p' = 2 (p_side - p) / r` | first order in gravity, put in by hand; the weight of the pressure gradient is dropped |
+| `null_ledger`: pressure zero at the surface, doors at the surface | used; the listing says the total mass is then not negative, so farther doors only lose more |
+
 ## Slow-clock trip: `Trip.lean`
 
 | Hypothesis | Evidence |
