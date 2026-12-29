@@ -169,7 +169,8 @@ See `BOUNDARIES.md` for the map.
 | The front leaves flat and arrives opening (`door_to_door`) | Olum's definition gives only "arrives not closing"; strict opening, or his generic condition, is extra |
 | `r` is continuous with a finite total | used for the "for ever" theorems |
 | The limit holds at every length (`Limited`) | hypothesis; proposed for quantum fields only over short lengths |
-| Beating light going around flat surroundings forces a ray that is fastest for ever | known type of argument, not in Lean |
+| Beating light going around flat surroundings forces a route that is fastest for ever | **proved**, `forever_route`, from the list below |
+| That route is a complete light ray with a front along it | textbook, not in Lean |
 | No law of gravity | none used; `extra_must_pay` names what another law must supply |
 | Not vacuous | `forever_possible`, `finite_survives` |
 
@@ -186,6 +187,20 @@ Situations, statements, and "this statement is true of this situation". No axiom
 Uses: `Warp/Unsettled.lean` (a limit on negative energy neither forces nor forbids an opening front),
 `Stats/Questions.lean` (an average effect does not determine individual effects). The idea is known, as formal
 contexts, Chu spaces and institutions.
+
+## Routes that are fastest for ever: `Forever.lean`
+
+| Hypothesis | Evidence |
+|---|---|
+| Events are `ℝ × E`: one outside clock everywhere, space finite-dimensional | used; excludes space with holes or a different shape, such as most wormholes |
+| Influence passes along (`trans`), and time to spare on one leg is time to spare overall (`push`) | used |
+| Limits of influences are influences (`closed`) | used; fails in spacetimes with edges or holes |
+| Time to spare survives small changes (`isOpen`) | used |
+| A top speed, uniform in time (`speed`) | used; also rules out time machines |
+| Influence travels along routes (`route`) | used |
+| Flat outside radius `ρ` for all time (`flat`, `light`) | used; so the device has no mass seen from outside |
+| Doors in line with the device (`before`, `after`) | used |
+| Not vacuous | `example_world`, `example_shortcut` |
 
 ## Round trips: `Trunk/Clock.lean`, `Warp/TimeMachine.lean`, `Thermo/Cycles.lean`
 

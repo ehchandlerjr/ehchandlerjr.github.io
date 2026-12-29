@@ -20,3 +20,5 @@ import Warp.Unsettled
 import Warp.TimeMachine
 import Warp.Integration
 import Warp.Tests
+import Warp.Forever
+import Warp.ForeverExample

@@ -13,6 +13,7 @@ is not the same as possible.
 | Any theory with the reshaping symmetry, one space dimension: its number `a` | `a < 0`: an infinite battery. `a = 0`: no negative energy at all | `a > 0`: negative energy unavoidable, with an exact limit | `Theory.number_nonneg`, `nonneg_of_zero`, `exists_negative`, `limit`, `limit_sharp`, proved |
 | How long a bubble's deepest negative energy lasts, any shape (`C`: the theory's strength) | Longer than about `3 C^(1/4) √(Planck length × R / v)`: for radius 100 m and one simple free field, 2e-16 m of light travel | Shorter flickers, or a theory with far larger `C` | `duration_allowed`, proved from an assumed limit on density held for a time |
 | A light ray that stays fastest for ever, any law of gravity | Any limit of the light-ray kind, however weak, unless `r = 0` all along the ray | No such limit, and a strictly negative total | `what_must_fail`, proved |
+| Beating light that goes around a device in flat surroundings | Without a route through the device that is fastest for ever | With one, which itself gains at least the whole head start | `forever_route`, proved from listed assumptions about influence; no curvature or law of gravity |
 | A signal that beats its neighbours between two doors, any law of gravity | Nothing negative between the doors; or no positive focusing outside them to pay it back, if any limit of that kind holds | A negative stretch paid back outside | `door_to_door`, `flat_outside`, `finite_survives`, proved |
 | Time machines from shortcuts, unchanging network | Clocks can be reset so that nothing arrives before it leaves | A round trip with negative total, for example two shortcuts close together | `no_time_machine_iff`, `two_shortcuts`, proved |
 | Quantum negative energy | Walls thicker than about 100 Planck lengths (times speed over c), for the Alcubierre shape | Thinner walls | Known estimate (Pfenning and Ford) |
@@ -127,12 +128,23 @@ neighbouring straight rays (`focusing_rule`). So `r` is focusing, not energy, un
 A "limit" here means `∫ r g² ≥ -κ ∫ g'²` for every smooth weight `g`. For a finite limit, the payback comes within a
 distance of about `2κ/θ` of the doors, `θ` the opening rate (`payback`), and in full over the whole ray (`full_payback`).
 
-**In ordinary surroundings the first column leads to the second.** Suppose space is flat and empty away from
-the device, spacetime is complete and has no time machines or edges, and the signal beats light going
-around. Then the head start stays the same however far away the trip begins and ends, so the fastest rays between more and more
-distant points must keep using the device. In the limit there is a ray that is fastest for ever, and
-the right-hand column applies. This is a known type of argument (Penrose, Sorkin and Woolgar, gr-qc/9301015; Gao and Wald); **it is
-not in Lean.**
+**Beating light that goes around leads to the second column.** This is proved in `Warp/Forever.lean`
+(`forever_route`). The idea: start the trip further back and aim further on. The head start stays the same, so
+the fastest route must keep using the device, always within the same time window. Trips of growing
+length then have a limiting route, from the endless past to the endless future, on which nothing could have arrived
+with time to spare. **That route goes through the device and gains at least the whole head start there.**
+
+The proof uses only events, "can influence", clocks and outside light. It assumes:
+- outside a fixed radius, light behaves as in empty flat space, for all time;
+- inside, some top speed exists, as large as we like, the same at all times;
+- influence travels along routes, limits of influences are influences, and time to spare survives small changes;
+- the doors are outside the device, and the line through them leads away from it on both sides.
+
+`Warp/ForeverExample.lean` shows that these can all hold together with a shortcut, so the theorem is not empty.
+
+**What is still not in Lean** is the step from such a route to the right-hand column: that in a smooth spacetime it is
+a light ray, that it is complete, and that a front exists along it. These are textbook facts (Hawking and Ellis;
+Penrose, Sorkin and Woolgar, gr-qc/9301015, argue in this way with positive mass outside).
 
 **So a shortcut that beats light going around needs one of these:**
 
@@ -146,10 +158,13 @@ not in Lean.**
      holds for them is open (same paper).
 2. **Another law of gravity**, whose extra terms then have a negative total themselves (`extra_must_pay`).
 3. **`r = 0` all along the fastest ray.** Then nothing focuses, and a finer condition is needed to exclude it.
-4. **No fastest ray exists**, because spacetime has edges, holes or time machines.
+4. **No fastest ray exists**, because spacetime has edges, holes or time machines, or no top speed in the device.
 5. **The ray is incomplete, the total does not converge, or `r` is not a continuous function** (thin shells).
 6. **Signals do not follow the light of one spacetime**, as with the extra-dimension sheet above.
-7. **The device never ends**, or its surroundings are not flat.
+7. **The device has net mass**, so its surroundings are not exactly flat. Positive mass delays light more and more on
+   longer trips, so a head start over a short distance can be lost over a long one, and `forever_route` does not apply.
+   This is the exception most relevant to a real device.
+8. **The device never ends**, or space has another shape, as with most wormholes.
 
 **Known example of the first column:** between the plates of a Casimir device light rays spread apart, and the
 middle ray beats its neighbours (Olum). The plates' own mass was left out, and it is not shown that this beats light going around.
