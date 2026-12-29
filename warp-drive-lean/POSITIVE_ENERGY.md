@@ -26,14 +26,33 @@ the temperature far away, and the energy left in it adds to its mass.
 
 This needs no law of gravity, only clock rates.
 
+## Cancelling tides: `Warp/Tides.lean`, `numerics/tides.py`
+
+In free fall the pull of a planet is gone, but its tide stays: it stretches things along one direction and squeezes them across it. Ordinary masses placed around a room can undo that.
+
+- **Any tide in an empty room can be undone at a point** (`undo_any`).
+- **The least mass is exactly `e R³ / G`**, with `e` the largest stretch and `R` the distance of the masses (`price_mass`; `undo_any` reaches it). For a planet's tide, the best place is a belt around the room.
+- **Not only at a point.** Spread the mass over a sphere around the room and the tide of a distant planet goes away everywhere inside, for 2.5 times the least mass. (Standard potential theory; checked numerically, not in Lean.)
+- **What cannot be undone:** the squeeze from matter inside the room (`sum_zero`). And this is cancelling, not shielding: a different tide needs a different arrangement, and a turning ship must keep its belt aligned.
+
+| Room of 1 m radius | Stretch | Least mass |
+|---|---|---|
+| At the space station's height | 2.6 × 10⁻⁶ per s² | 38 tonnes |
+| 100 km from a neutron star's centre | 3.7 × 10⁵ per s² | 5.6 × 10¹² tonnes |
+
+Real matter takes up space. For the space station, a solid lead belt from 1 m out to 2 m does it at the centre, with 196 tonnes. So this is possible in low orbit with known materials, and hopeless near a neutron star.
+
+The idea is Robert Forward's (*Flattening spacetime near the Earth*, 1982). We have not compared our numbers with that paper, nor looked for an earlier proof of the least mass.
+
 ## Put in by hand
 
 | Hypothesis | Evidence |
 |---|---|
+| Tides: Newton's law, small masses, tides add | weak gravity; the room falls freely and does not turn |
 | Slowing = sum of mass over distance | weak gravity |
 | Clock rate `√(1 - 2M/R)` in a round shell | Einstein's equation; `R` from the shell's circumference, `M` including the energy of its walls. Whether a real wall can hold it up is not checked |
 | Moving cabin's energy `(1/c - 1) m` | special relativity; the cost of the drive is left out |
 | Energy is worth `c Q` far away | unchanging spacetime |
 | Only the heat's worth and entropy are counted | the engine itself is unchanged after a cycle |
 
-Not treated: lenses, tides and energy storage.
+Not treated: lenses and energy storage.

@@ -100,7 +100,7 @@ Competitive adsorption from no model upwards, with a test for measured data: `AD
 
 ## Ordinary matter only
 
-Slow clocks, their price, and heat engines between places with different clock rates: `POSITIVE_ENERGY.md`.
+Slow clocks and their price, cancelling tides, and heat engines between places with different clock rates: `POSITIVE_ENERGY.md`.
 
 ## Not explored yet
 
